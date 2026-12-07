@@ -1,0 +1,82 @@
+{
+ "about": "Producer price indexes by industry from the US Bureau of Labor Statistics public API (not seasonally adjusted). Written by scripts/refresh_feeds.py; 'fetched' is the UTC date the figures were last read and found changed.",
+ "publisher": "US Bureau of Labor Statistics",
+ "fetched": "2026-12-07",
+ "series": [
+  {
+   "id": "PCU335311335311",
+   "label": "Power, distribution and specialty transformers",
+   "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/PCU335311335311",
+   "latest": {
+    "value": 483.91,
+    "period": "October 2026",
+    "preliminary": true
+   },
+   "year_earlier": {
+    "value": 458.356,
+    "period": "October 2025"
+   },
+   "yoy_pct": 5.6
+  },
+  {
+   "id": "PCU335313335313",
+   "label": "Switchgear and switchboard apparatus",
+   "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/PCU335313335313",
+   "latest": {
+    "value": 413.606,
+    "period": "October 2026",
+    "preliminary": true
+   },
+   "year_earlier": {
+    "value": 364.494,
+    "period": "October 2025"
+   },
+   "yoy_pct": 13.5
+  },
+  {
+   "id": "PCU335312335312",
+   "label": "Motors and generators",
+   "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/PCU335312335312",
+   "latest": {
+    "value": 317.049,
+    "period": "October 2026",
+    "preliminary": true
+   },
+   "year_earlier": {
+    "value": 310.762,
+    "period": "October 2025"
+   },
+   "yoy_pct": 2.0
+  },
+  {
+   "id": "PCU333611333611",
+   "label": "Turbines and turbine generator sets",
+   "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/PCU333611333611",
+   "latest": {
+    "value": 290.34,
+    "period": "October 2026",
+    "preliminary": true
+   },
+   "year_earlier": {
+    "value": 280.323,
+    "period": "October 2025"
+   },
+   "yoy_pct": 3.6
+  },
+  {
+   "id": "PCU333415333415",
+   "label": "Air-conditioning, refrigeration and forced-air heating equipment",
+   "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/PCU333415333415",
+   "latest": {
+    "value": 326.064,
+    "period": "October 2026",
+    "preliminary": true
+   },
+   "year_earlier": {
+    "value": 311.97,
+    "period": "October 2025"
+   },
+   "yoy_pct": 4.5
+  }
+ ]
+}

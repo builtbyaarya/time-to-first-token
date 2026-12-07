@@ -1,0 +1,441 @@
+{
+ "version": "2026.12.06",
+ "read": "2026-12-06",
+ "about": "Long-lead data for Time to First Token: market lead times by equipment package and public facts about named projects. Every value was read from the cited page on the read date. Project registers built from this file are models from public facts, not any company's own data.",
+ "install_assumption_weeks": 8,
+ "sources": {
+  "terrapin_elec": {
+   "title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-06-10, updated 2026-11-06",
+   "read": "2026-12-06"
+  },
+  "terrapin_mech": {
+   "title": "Data Center Chiller Cost and Lead Times in 2026",
+   "url": "https://terrapincg.com/news/data-center-chiller-cost-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-08",
+   "read": "2026-12-06"
+  },
+  "woodmac": {
+   "title": "Making the Connection, executive summary (September 2025)",
+   "url": "https://www.powermag.com/wp-content/uploads/2026/01/making-the-connection-executive-summary-september-2025.pdf",
+   "publisher": "Wood Mackenzie with American Clean Power",
+   "published": "2025-09",
+   "read": "2026-12-06"
+  },
+  "hut8_riverbend": {
+   "title": "Hut 8 Signs 15-Year, 245 MW AI Data Center Lease at River Bend Campus with Total Contract Value of $7.0 Billion",
+   "url": "https://www.prnewswire.com/news-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-7-0-billion-302644600.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2025-12-17",
+   "read": "2026-12-06"
+  },
+  "hut8_bp1": {
+   "title": "Hut 8 Commercializes First Phase of 1 GW Beacon Point AI Data Center Campus with 15-Year, 352 MW IT Lease",
+   "url": "https://www.prnewswire.com/news-releases/hut-8-commercializes-first-phase-of-1-gw-beacon-point-ai-data-center-campus-with-15-year-352-mw-it-lease-with-base-term-contract-value-of-9-8-billion-302763484.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-05-06",
+   "read": "2026-12-06"
+  },
+  "hut8_bp2": {
+   "title": "Hut 8 Fully Commercializes 1 GW Beacon Point AI Data Center Campus with Second 352 MW IT Lease",
+   "url": "https://www.prnewswire.com/news-releases/hut-8-fully-commercializes-1-gw-beacon-point-ai-data-center-campus-with-second-352-mw-it-lease-bringing-campus-level-base-term-contract-value-to-19-6-billion-302829514.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-07-20",
+   "read": "2026-12-06"
+  },
+  "hut8_q3": {
+   "title": "Hut 8 Reports Third Quarter 2026 Results",
+   "url": "https://www.prnewswire.com/news-releases/hut-8-reports-third-quarter-2026-results-302928583.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-11",
+   "read": "2026-12-06"
+  },
+  "hut8_200": {
+   "title": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out",
+   "url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-12-01",
+   "read": "2026-12-06"
+  }
+ },
+ "lead_times": [
+  {
+   "id": "lpt",
+   "package": "Large power transformers, 50 MVA and up",
+   "group": "Power",
+   "low": 100,
+   "high": 150,
+   "unit": "weeks",
+   "source": "terrapin_elec",
+   "quote": "Generator step-up (GSU) 50-150 MVA: 100-150+ weeks",
+   "open_high": true,
+   "planner_task": "lpt",
+   "note": "Wood Mackenzie's survey average for power transformers is 128 weeks (Q2 2025), read the same day.",
+   "central": 128
+  },
+  {
+   "id": "sub_tx",
+   "package": "Substation transformers, 25 to 50 MVA",
+   "group": "Power",
+   "low": 85,
+   "high": 110,
+   "unit": "weeks",
+   "source": "terrapin_elec",
+   "quote": "Substation 25-50 MVA: 85-110 weeks"
+  },
+  {
+   "id": "hv_swgr",
+   "package": "38 kV switchgear",
+   "group": "Power",
+   "low": 78,
+   "high": 104,
+   "unit": "weeks",
+   "source": "terrapin_elec",
+   "quote": "38 kV switchgear: 78-104 weeks"
+  },
+  {
+   "id": "mv_swgr",
+   "package": "Medium-voltage switchgear, 15 to 27 kV",
+   "group": "Electrical",
+   "low": 52,
+   "high": 80,
+   "unit": "weeks",
+   "source": "terrapin_elec",
+   "quote": "MV switchgear, 15 to 27 kV (52-80 wk)",
+   "planner_task": "switchgear",
+   "note": "Wood Mackenzie's survey average for switchgear is 44 weeks (Q2 2025)."
+  },
+  {
+   "id": "padmount",
+   "package": "Pad-mount transformers, up to 5 MVA",
+   "group": "Electrical",
+   "low": 40,
+   "high": 65,
+   "unit": "weeks",
+   "source": "terrapin_elec",
+   "quote": "Pad-mount 0-5 MVA: 40-65 weeks"
+  },
+  {
+   "id": "genset",
+   "package": "Standby generators, diesel 2.5 to 3.5 MW",
+   "group": "Electrical",
+   "low": 62,
+   "high": 82,
+   "unit": "weeks",
+   "source": "terrapin_elec",
+   "quote": "Diesel 2,500-3,500 kW: 62-82 weeks",
+   "planner_task": "genset",
+   "note": "Units of 3.5 to 4.5 MW run 90 to 110 weeks on the same page."
+  },
+  {
+   "id": "ups",
+   "package": "Modular UPS, 2,000 kVA and up",
+   "group": "Electrical",
+   "low": 40,
+   "high": 60,
+   "unit": "weeks",
+   "source": "terrapin_elec",
+   "quote": "Modular UPS 2,000+ kVA: 40-60 weeks",
+   "planner_task": "switchgear"
+  },
+  {
+   "id": "ats",
+   "package": "Automatic transfer switches",
+   "group": "Electrical",
+   "low": 24,
+   "high": 40,
+   "unit": "weeks",
+   "source": "terrapin_elec",
+   "quote": "Automatic transfer switches (ATS): 24-40 weeks"
+  },
+  {
+   "id": "chiller",
+   "package": "Air-cooled chillers, data center frame",
+   "group": "Mechanical",
+   "low": 24,
+   "high": 40,
+   "unit": "weeks",
+   "source": "terrapin_mech",
+   "quote": "Air-cooled screw, data center frame: 24 to 40",
+   "planner_task": "chiller"
+  },
+  {
+   "id": "chiller_w",
+   "package": "Water-cooled chillers, 1,000 to 2,000 tons",
+   "group": "Mechanical",
+   "low": 30,
+   "high": 52,
+   "unit": "weeks",
+   "source": "terrapin_mech",
+   "quote": "Water-cooled centrifugal (1,000 to 2,000 tons): 30 to 52"
+  },
+  {
+   "id": "drycooler",
+   "package": "Dry and adiabatic coolers",
+   "group": "Mechanical",
+   "low": 20,
+   "high": 30,
+   "unit": "weeks",
+   "source": "terrapin_mech",
+   "quote": "Dry coolers and adiabatic coolers: 20 to 30",
+   "planner_task": "reject"
+  },
+  {
+   "id": "tower",
+   "package": "Cooling towers",
+   "group": "Mechanical",
+   "low": 14,
+   "high": 26,
+   "unit": "weeks",
+   "source": "terrapin_mech",
+   "quote": "Cooling towers: 14 to 26"
+  },
+  {
+   "id": "cdu",
+   "package": "Coolant distribution units (CDUs)",
+   "group": "Mechanical",
+   "low": 16,
+   "high": 26,
+   "unit": "weeks",
+   "source": "terrapin_mech",
+   "quote": "Coolant distribution units (CDUs): 16 to 26",
+   "planner_task": "cdu"
+  },
+  {
+   "id": "fanwall",
+   "package": "CRAH and fan wall units",
+   "group": "Mechanical",
+   "low": 11,
+   "high": 20,
+   "unit": "weeks",
+   "source": "terrapin_mech",
+   "quote": "CRAH and fan wall units: 11 to 20",
+   "planner_task": "fanwall"
+  }
+ ],
+ "projects": [
+  {
+   "id": "river-bend",
+   "name": "River Bend",
+   "where": "West Feliciana Parish, Louisiana",
+   "developer": "Hut 8, the Miami company that builds AI data center campuses and leases them",
+   "it_mw": 245,
+   "utility_mw": 330,
+   "delivery": {
+    "label": "Initial data hall",
+    "quarter": "Q2 2027",
+    "date": "2027-06-30"
+   },
+   "contract_busd": 7.0,
+   "term_years": 15,
+   "facts": [
+    {
+     "label": "Lease",
+     "value": "245 MW IT, 15 years, $7.0 billion",
+     "source": "hut8_riverbend",
+     "quote": "15-year 245 MW IT lease valued at $7.0 billion over the base term"
+    },
+    {
+     "label": "Utility capacity",
+     "value": "330 MW, Entergy Louisiana",
+     "source": "hut8_riverbend",
+     "quote": "secured an initial 330 MW of utility capacity for the campus"
+    },
+    {
+     "label": "First delivery",
+     "value": "Initial data hall, Q2 2027",
+     "source": "hut8_riverbend",
+     "quote": "Initial data hall at River Bend scheduled for completion and commissioning in Q2 2027"
+    },
+    {
+     "label": "Delivery partners",
+     "value": "Jacobs (EPCM) with Vertiv",
+     "source": "hut8_riverbend",
+     "quote": "engaged as EPCM (Engineering, Procurement and Construction Management) partner"
+    },
+    {
+     "label": "Progress",
+     "value": "Steel and foundations done on all four halls; substation first energized",
+     "source": "hut8_q3",
+     "quote": "completion of structural steel and building foundations across all four data halls and initial energization of the campus substation"
+    }
+   ],
+   "public_status": {
+    "lpt": {
+     "text": "Campus substation first energized (Q3 2026 results)",
+     "source": "hut8_q3"
+    },
+    "sub_tx": {
+     "text": "Campus substation first energized (Q3 2026 results)",
+     "source": "hut8_q3"
+    },
+    "hv_swgr": {
+     "text": "Campus substation first energized (Q3 2026 results)",
+     "source": "hut8_q3"
+    }
+   }
+  },
+  {
+   "id": "beacon-point-1",
+   "name": "Beacon Point, Phase 1",
+   "where": "Nueces County, Texas",
+   "developer": "Hut 8",
+   "it_mw": 352,
+   "utility_mw": 500,
+   "delivery": {
+    "label": "Initial data hall",
+    "quarter": "Q3 2027",
+    "date": "2027-09-30"
+   },
+   "contract_busd": 9.8,
+   "term_years": 15,
+   "facts": [
+    {
+     "label": "Lease",
+     "value": "352 MW IT, 15 years, $9.8 billion",
+     "source": "hut8_bp1",
+     "quote": "Total contract value of $9.8 billion over a 15-year base lease term"
+    },
+    {
+     "label": "Utility capacity",
+     "value": "1,000 MW campus, AEP Texas; first energization Q1 2027",
+     "source": "hut8_bp1",
+     "quote": "1,000 MW of utility capacity with initial energization expected in Q1 2027"
+    },
+    {
+     "label": "First delivery",
+     "value": "Initial data hall, Q3 2027",
+     "source": "hut8_bp1",
+     "quote": "Initial data hall delivery expected in Q3 2027"
+    },
+    {
+     "label": "Delivery partners",
+     "value": "Jacobs (EPCM) with Vertiv; NVIDIA DSX reference design",
+     "source": "hut8_bp1",
+     "quote": "Jacobs ... is retained as EPCM (Engineering, Procurement and Construction Management) lead"
+    },
+    {
+     "label": "Progress",
+     "value": "Substation construction, foundations and underground utilities under way",
+     "source": "hut8_q3",
+     "quote": "commencement of construction of the campus substation, foundation work and underground utility work at Phase 1"
+    }
+   ],
+   "utility_note": "Phase 1 share of the 1,000 MW campus, from the Phase 2 release's 500 MW per phase.",
+   "public_status": {
+    "lpt": {
+     "text": "First energization expected Q1 2027 (public schedule)",
+     "source": "hut8_bp1"
+    },
+    "sub_tx": {
+     "text": "First energization expected Q1 2027 (public schedule)",
+     "source": "hut8_bp1"
+    },
+    "hv_swgr": {
+     "text": "First energization expected Q1 2027 (public schedule)",
+     "source": "hut8_bp1"
+    }
+   }
+  },
+  {
+   "id": "beacon-point-2",
+   "name": "Beacon Point, Phase 2",
+   "where": "Nueces County, Texas",
+   "developer": "Hut 8",
+   "it_mw": 352,
+   "utility_mw": 500,
+   "delivery": {
+    "label": "Initial Phase 2 data hall",
+    "quarter": "Q2 2028",
+    "date": "2028-06-30"
+   },
+   "contract_busd": 9.8,
+   "term_years": 15,
+   "facts": [
+    {
+     "label": "Lease",
+     "value": "352 MW IT, 15 years, $9.8 billion",
+     "source": "hut8_bp2",
+     "quote": "$9.8 billion over a 15-year base lease term, inclusive of a 3.0% annual base rent escalator"
+    },
+    {
+     "label": "Utility capacity",
+     "value": "500 MW of the 1,000 MW campus",
+     "source": "hut8_bp2",
+     "quote": "supported by 500 MW of utility capacity"
+    },
+    {
+     "label": "First delivery",
+     "value": "Initial Phase 2 data hall, Q2 2028",
+     "source": "hut8_bp2",
+     "quote": "Initial Phase 2 data hall delivery expected in Q2 2028"
+    },
+    {
+     "label": "Progress",
+     "value": "Civil design",
+     "source": "hut8_q3",
+     "quote": "and civil design for Phase 2"
+    }
+   ],
+   "public_status": {}
+  },
+  {
+   "id": "in-house-200",
+   "name": "200 MW in-house build",
+   "where": "Site not disclosed",
+   "developer": "Hut 8",
+   "it_mw": null,
+   "utility_mw": 200,
+   "delivery": {
+    "label": "Completion of the AI build-out",
+    "quarter": "Q2 2027",
+    "date": "2027-06-30"
+   },
+   "contract_busd": 7.2,
+   "term_years": 18,
+   "facts": [
+    {
+     "label": "Lease",
+     "value": "18 years, $7.2 billion; IT load not disclosed",
+     "source": "hut8_200",
+     "quote": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models"
+    },
+    {
+     "label": "Utility capacity",
+     "value": "About 200 MW, already energized and interconnected",
+     "source": "hut8_200",
+     "quote": "Approximately 200 MW of energized, interconnected utility capacity"
+    },
+    {
+     "label": "Target",
+     "value": "Completion of the build-out, Q2 2027",
+     "source": "hut8_200",
+     "quote": "supports a target of Q2 2027 for completion of the AI build-out"
+    },
+    {
+     "label": "Build approach",
+     "value": "Self-performed by a Hut 8 affiliate",
+     "source": "hut8_200",
+     "quote": "Hut 8 will self-perform the AI build-out"
+    }
+   ],
+   "public_status": {
+    "lpt": {
+     "text": "Utility capacity already energized (1 Dec 2026 release)",
+     "source": "hut8_200"
+    },
+    "sub_tx": {
+     "text": "Utility capacity already energized (1 Dec 2026 release)",
+     "source": "hut8_200"
+    },
+    "hv_swgr": {
+     "text": "Utility capacity already energized (1 Dec 2026 release)",
+     "source": "hut8_200"
+    }
+   }
+  }
+ ]
+}
