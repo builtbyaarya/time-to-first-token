@@ -137,6 +137,20 @@ Each lever re-runs the plan with one change and reports the difference in first 
 
 `scripts/make_report.py` runs the same model through `scripts/plan.mjs` and writes the LaTeX study from the result and the pack. Every figure carries a source number that resolves in the appendix; derived and assumed values say so; the first mention of a company, agency or programme says in a few words what it is. The study is built with a fixed preamble so every study looks the same.
 
+## 8a. Long-lead risk
+
+The Long-lead tab is an addition on top of the planner and changes nothing in it. It has its own dated file, `data/longlead.json` (14 market lead times and the public facts for four named projects, all read on 6 December 2026), and reads the planner's pack and plan for the rest.
+
+Your plan. One row per long-lead task in the plan. Order date, arrival and need date are the task's early start, early finish and early finish plus float from the critical-path calculation in section 2, so the register and the Gantt chart cannot disagree. A package is "critical" when the planner says so and "tight" under 13 weeks of float.
+
+Named projects. The public record gives a delivery quarter, not a schedule, so the page works backwards from it. The last day of the quarter is used. Required on site = that date less a commissioning allowance, which defaults to the planner's Level 3 to Level 5 commissioning time for a 100 MW hall (21 weeks) and can be changed with a slider. Latest order date = required on site less the market lead time, at each end of the range. A package is marked "must already be on order" when even the short end of the range is longer than the time left. This says the package cannot be bought new at market lead times; it does not say anyone is late. Where a release shows the grid connection is already energized or dated, the power packages are marked "public record" and no margin is worked out. The allowance leaves out the time to set and connect equipment, so the page understates the risk.
+
+Rent at risk per week = contract value over the base term / term in years / 52.18. For "Your plan" it is the planner's rent a year / 52.18.
+
+Order lines. Slip = forecast ex-works less promised ex-works. Float = need on site less (forecast ex-works plus transit days). Red below zero, amber under 28 days. Rent at risk on a line = weeks late x rent per week; for the project it is the worst line. The example lines are invented and labelled; a CSV replaces them. Order lines stay in the browser.
+
+The brief is written by fixed rules from those tables. The price watch reads `data/feeds.json`, which `scripts/refresh_feeds.py` writes from the US Bureau of Labor Statistics public API; a GitHub Action re-runs it weekly. `docs/long-lead-data-model.md` gives the tables and the SQL.
+
 ## 9. What the model does not do
 
 It does not know your queue position, your utility's tariff, your county's board or your vendor's slot. It does not model phased energization in detail, demand response, or the time value of money. It uses national or state averages where the pack has nothing closer. It is a planning model; re-run it as the real figures come in, and verify every figure against its source before relying on it.

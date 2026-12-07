@@ -24,7 +24,7 @@ async function boot() {
   if (!res.ok) throw new Error("data pack missing");
   pack = new Pack(await res.json());
   const q = new URLSearchParams(location.search);
-  const hasPlan = Object.keys(URLKEYS).some(k => q.has(k)) || q.has("l");
+  const hasPlan = Object.keys(URLKEYS).some(k => q.has(k)) || q.has("l") || q.get("v") === "longlead";
   mode = q.get("m") === "e" ? "engineer" : q.get("m") === "b" ? "beginner" : (store("ttft-mode") || "beginner");
   inp = readUrl({ ...DEFAULT_INPUTS, ...(pack.json.defaults || {}) });
   fillInputs(); bindChrome(); bindOutputs(); renderData();
@@ -176,6 +176,7 @@ function recompute() {
   renderRail();
   if (R) setTime(Math.min(curTime(), R.end), true);
   if (pack.missing.size && debug) console.warn("missing pack ids", [...pack.missing]);
+  document.dispatchEvent(new Event("ttft:plan"));
 }
 
 function build(scroll = true) {
@@ -531,8 +532,10 @@ function bindChrome() {
 }
 function showTab(tab) {
   for (const b of $$(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.tab === tab));
-  $("#view-planner").hidden = tab !== "planner"; $("#view-data").hidden = tab !== "data";
+  $("#view-planner").hidden = tab !== "planner"; $("#view-data").hidden = tab !== "data"; $("#view-longlead").hidden = tab !== "longlead";
   if (tab === "planner" && built && mode === "engineer") renderGantt();
+  const on = $(`.tabs button[data-tab="${tab}"]`); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+  document.dispatchEvent(new CustomEvent("ttft:tab", { detail: tab }));
   scrollTo({ top: 0 });
 }
 
@@ -654,6 +657,7 @@ function writeUrl() {
   const l = Object.entries(inp.levers || {}).filter(([k, v]) => v).map(([k]) => k).join(","); if (l) q.set("l", l);
   if (mode === "engineer") q.set("m", "e");
   if (debug) q.set("debug", "1");
+  const cur = new URLSearchParams(location.search); for (const k of ["v", "proj", "view", "al", "asof"]) if (cur.has(k)) q.set(k, cur.get(k)); // the long-lead view's own keys
   history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
 }
 
