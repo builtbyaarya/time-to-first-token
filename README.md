@@ -48,6 +48,19 @@ Every number comes from a dated, versioned data pack in `data/` with its source,
 |---|---|---|
 | ![Phone](docs/assets/phone-live.png) | ![Section](docs/assets/section.png) | ![Desktop](docs/assets/desktop.png) |
 
+## Long-lead risk
+
+The planner works out the dates before anything is ordered. The Long-lead tab tracks the equipment against them.
+
+- Register. One row per long-lead package. For your own plan, the order date, arrival, need date and float come from the planner's critical path. For a public project, the page works backwards from the published delivery quarter to a required-on-site date and the latest order date at market lead times, and marks the packages that can no longer be bought new and still arrive.
+- Public projects. River Bend, Beacon Point Phase 1 and Phase 2, and the 200 MW in-house build, from the public releases of Hut 8, which builds AI data center campuses and leases them. Each fact carries its source and read date. These registers are models from public facts. They are not Hut 8's schedule or order data, and this project is independent of the company.
+- Order tracker. One row per order line, with slip, float against the need date and the rent at risk if it lands late. Edit a forecast date, load a CSV or save one. A supplier table shows on-time share and average slip. The example rows are invented and labelled.
+- Views. Supply chain, Project team and Executive, each a link that opens on the same project and view.
+- Brief. A weekly brief written by fixed rules from the tables, and a button that copies the data as JSON with instructions for an AI assistant.
+- Kept current. `data/feeds.json` holds five producer price indexes from the US Bureau of Labor Statistics; a GitHub Action with no secret keys re-reads them weekly and commits only when a figure changed. `data/longlead.json` holds the lead times and project facts with the date each was read.
+
+`docs/long-lead-data-model.md` gives the tables, the SQL and the query behind each figure.
+
 ## What it answers
 
 - How many months from project start to first token, and to full grid power, for this site and this power strategy.
@@ -62,6 +75,7 @@ Every number comes from a dated, versioned data pack in `data/` with its source,
 - `js/scene.js`: the 3D site in three.js (served from `js/vendor/three`, so nothing loads from an outside CDN). One fixed sun; the camera moves, the light never does, so every shadow lands in the same place from the first stage to the last. Soft shadows, a section view that cuts the building open, racks that light up as they are commissioned, heat haze over the coolers when the site goes live. Render-on-demand, instanced racks and fence posts, a flat 2D fallback without WebGL, and no animation under `prefers-reduced-motion`.
 - `js/model.js`: the planner. A critical-path calculation over the tasks a build really has, with lagged starts where fit-outs overlap, plus the cost, energy and water arithmetic. `docs/methodology.md` explains every formula.
 - `data/pack.json`: the data pack. `scripts/build_pack.py` assembles it from the research files in `data/research/` and records every unit conversion and derivation. `docs/sources.md` lists the sources.
+- `js/longlead.js`: the Long-lead tab. It reads the pack and the plan from the planner and its own file, `data/longlead.json`; `scripts/refresh_feeds.py` and `.github/workflows/refresh-feeds.yml` keep `data/feeds.json` current.
 - `scripts/plan.mjs` runs the same model from the command line; `scripts/make_report.py` turns a request into the LaTeX feasibility study (executive summary and recommendation, site and grid, power strategy, permitting path, design basis, schedule and critical path, capex and opex, sensitivities, risks and mitigations, source appendix). Every figure in it carries a source number.
 
 ## Running it

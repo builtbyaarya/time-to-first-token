@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.2.0, 7 December 2026
+
+A third tab, Long-lead, added on top of the planner. The planner, its data pack (2026.11.13) and every result are unchanged: the default 100 MW Texas plan is still 55.8 months.
+
+Long-lead risk. Pick "Your plan" and the tab lists each long-lead package with its order date, arrival, need date and float, taken from the planner's own critical path. Pick a public project and it works backwards from the published delivery quarter: required on site, the latest order date at each end of the market lead-time range, and which packages can no longer be bought new and still arrive. Four projects are included from Hut 8's public releases (Hut 8 builds AI data center campuses and leases them): River Bend, Beacon Point Phase 1 and Phase 2, and the 200 MW in-house build announced on 1 December 2026. These are models from public facts, not the company's data, and the site is independent of it.
+
+Order tracker. One row per order line: promised and forecast ex-works dates, slip, float against the need date, and the rent at risk if it lands late. Forecast dates can be edited on the page, a CSV can be loaded and saved, and a supplier table shows on-time share and average slip. The example rows are invented and labelled.
+
+Views and sharing. Supply chain, Project team and Executive views, each a link that opens on the same project and view.
+
+Brief. A weekly brief written by fixed rules from the tables, with a button that copies the same data as JSON with instructions for an AI assistant.
+
+Data. `data/longlead.json`: 14 lead times and the project facts, read on 6 December 2026 (Terrapin Construction Group's November 2026 lead-time pages, Wood Mackenzie's survey, Hut 8's releases). `data/feeds.json`: five producer price indexes from the US Bureau of Labor Statistics, refreshed weekly by a GitHub Action that needs no keys. `docs/long-lead-data-model.md` and `scripts/sql/long_lead_schema.sql` give the tables and the queries.
+
+Checked before release: 98 side-by-side comparisons of the old and new site (text, numbers, links and screenshots at laptop and phone size) and 135 checks of the new tab.
+
 ## 2.1.0, 13 November 2026
 
 Climate-aware cooling and finished sourcing. Data pack 2026.11.13: 257 values (169 sourced, 70 derived, 18 assumptions).
