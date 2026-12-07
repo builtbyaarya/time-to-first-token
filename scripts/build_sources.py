@@ -8,7 +8,7 @@ by = {}
 for v in P["values"]:
     key = v.get("source_url") or ("assumption:" + v["id"])
     by.setdefault(key, []).append(v)
-out = [f"# Sources\n", f"Data pack {P['version']}, every value read on {P['accessed']}. {len(P['values'])} values from {sum(1 for k in by if not k.startswith('assumption:'))} sources. "
+out = [f"# Sources\n", f"Data pack {P['version']}, read dates of the sourced and derived values: {', '.join(f'{n} values on {d}' for d, n in sorted(P['reads'].items(), reverse=True))}; a read date moves only when the page was opened again and the passage the value rests on was still there, word for word. {len(P['values'])} values from {sum(1 for k in by if not k.startswith('assumption:'))} sources. "
        "Each value in `data/pack.json` carries `kind`: `sourced` (read off the page), `derived` (arithmetic on sourced values; the note says the arithmetic) or `assumption` (ours, no public figure).\n",
        "| # | Publisher | Title | Published | Values |", "|---|---|---|---|---|"]
 n = 0
@@ -23,6 +23,6 @@ out.append("\n## Assumptions\n")
 for v in P["values"]:
     if v["kind"] == "assumption":
         out.append(f"- `{v['id']}`: {v['value']} {v.get('unit', '')}. {v['note']}")
-out.append("\n## Research files\n\nThe raw research behind the pack, with every fetched page, is in `data/research/` (three files, one per topic, plus notes on what could not be found). `scripts/build_pack.py` turns them into the pack and records every conversion and derivation.\n")
+out.append("\n## Research files\n\nThe raw research behind the pack, with every fetched page, is in `data/research/` (one file per research pass, the dated re-read logs, and notes on what could not be found). `scripts/build_pack.py` turns them into the pack and records every conversion and derivation.\n")
 (ROOT / "docs" / "sources.md").write_text("\n".join(out) + "\n")
 print("docs/sources.md:", n, "sources")

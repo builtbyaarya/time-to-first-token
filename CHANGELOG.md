@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.3.0, 7 December 2026
+
+One product instead of two tabs, on a re-read data pack. Data pack 2026.12.06: 284 values (191 sourced, 75 derived, 18 assumptions).
+
+One page. The Long-lead tab is gone and its contents sit in the Planner, below the cost model, under "What has to be ordered, and when": the register, the order tracker, the supplier table, the three views and the weekly brief. The flow now reads plan the site, see what has to be ordered when, track the orders, share the right view. Beginner mode gets a short "Order first" card with the three tightest orders. The price watch moved to Data & Sources. The 14 lead times and the four public projects moved into the data pack, so every figure on the page comes from one file. Links from 2.2.0 still open the same project and view.
+
+Data. 146 of the 266 sourced and derived values now carry a read date of 6 December 2026: for 94 the page was fetched again and the quoted passage the value rests on was still there word for word, 25 were updated and 27 are new. The other 120 keep their earlier read date, and Data & Sources shows the date on every row. Twelve values whose quoted passage was found but is only loosely tied to the figure (chart readings and the like) were left on their earlier date. The 18 assumptions have no source to re-read. What moved:
+
+- Electrical lead times now come from Terrapin Construction Group's November 2026 pages: medium-voltage switchgear 52 to 80 weeks, modular UPS 40 to 60, diesel standby generators 62 to 82, gas generator sets 54 to 78. These orders start earlier and have less float, but none of them is on the critical path of the default plan.
+- Industrial electricity prices for 18 states and the US average are the US Energy Information Administration's September 2026 figures (Texas 6.99 cents per kWh). The gas price is the 2027 Henry Hub forecast from the November 2026 Short-Term Energy Outlook, $2.88 per MMBtu.
+- Hut 8's leases: Beacon Point Phase 1 ($9.8 billion, 352 MW of IT load), Phase 2 and the 200 MW in-house build ($7.2 billion over 18 years) are in the pack beside River Bend.
+- The default start month is December 2026.
+
+Results. The default 100 MW Texas plan is still 55.8 months, because large power transformers and the utility wait still set the date and neither figure moved. First token is now August 2031 only because the start month moved by one. Build cost ($1,462M to $1,762M) and rent ($190.5M a year) are unchanged; running costs follow the new energy prices.
+
+The 3D site. More colour and a cleaner finish in the same style: green transformers, amber generators, teal CDUs, a warm return pipe beside the blue supply pipe, and a light metal finish on steel.
+
+Checked before release: 216 automatic checks at laptop and phone size (the page against the command-line model for five plans, every long-lead figure against the data pack, every export, view and link) and three independent audits of the numbers, the page and the documents.
+
 ## 2.2.0, 7 December 2026
 
 A third tab, Long-lead, added on top of the planner. The planner, its data pack (2026.11.13) and every result are unchanged: the default 100 MW Texas plan is still 55.8 months.

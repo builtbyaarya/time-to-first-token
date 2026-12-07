@@ -1,4 +1,4 @@
--- Long-lead risk: the tables behind the Long-lead tab, written in plain SQL and tested on SQLite; the comments say what changes for PostgreSQL.
+-- Long-lead risk: the tables behind the order book in the planner, written in plain SQL and tested on SQLite; the comments say what changes for PostgreSQL.
 -- One table per thing; float and slip are worked out in one view, so every report reads the same numbers.
 
 CREATE TABLE project (

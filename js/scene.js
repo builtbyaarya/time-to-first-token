@@ -5,10 +5,12 @@ import * as THREE from "three";
 import { STAGES } from "./model.js";
 
 const C = {
-  bg: 0xf7f5f0, ground: 0xefece4, earth: 0xdcd4c3, pad: 0xe7e3d9, grid: 0xd8d3c7, road: 0xb7b2a6,
-  concrete: 0xd3d2cd, steel: 0x8f949c, wall: 0xf6f6f4, roof: 0xe4e4e1, dark: 0x3a3d44, cab: 0x5d6168,
-  rack: 0x2b2e34, rackFace: 0x3e424a, cooler: 0xc9ccd2, pipe: 0x7f8892, accent: 0x2f9a7e, glass: 0xdfe6f5,
-  panel: 0x2f3a55, gravel: 0xe2e0d8, fence: 0xa9aba7, flag: 0xff5a1f, tower: 0x9a9ea5, line: 0x6b6f76,
+  bg: 0xf7f5f0, ground: 0xeef0e4, earth: 0xdacba9, pad: 0xe7e1d0, grid: 0xd7d6c6, road: 0x9a9892,
+  concrete: 0xd0cbc0, steel: 0x7a8794, wall: 0xf5f2ea, roof: 0xd3dadb, dark: 0x3a3d44, cab: 0x4a7389,
+  rack: 0x2b2e34, rackFace: 0x3e424a, cooler: 0xbdd1d6, pipe: 0x3b82b0, accent: 0x2f9a7e, glass: 0xc7e0ee,
+  panel: 0x2a4a78, gravel: 0xdcd4c0, fence: 0xa3a99f, flag: 0xff5a1f, tower: 0x87909a, line: 0x6b6f76,
+  // equipment colours, so each trade reads at a glance: transformers, generators, UPS, CDUs, the return pipe, turbines, fans
+  xfmr: 0x6a8576, gen: 0xd6aa52, ups: 0x566580, cdu: 0x2f9488, pipeHot: 0xc4614a, turbine: 0xcbbb93, fan: 0x59646d,
 };
 const ease = (x) => x <= 0 ? 0 : x >= 1 ? 1 : (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -74,7 +76,8 @@ export class Site {
   // ---------------------------------------------------------------------------------------------------
   _mat(color, extra = {}) {
     const { clipped, ...rest } = extra; // "clipped" is ours, not a three.js material property
-    const m = new THREE.MeshStandardMaterial({ color, roughness: 0.92, metalness: 0.0, ...rest });
+    const finish = (color === C.steel || color === C.fan || color === C.tower) ? { roughness: 0.55, metalness: 0.35 } : (color === C.gen || color === C.xfmr || color === C.cab || color === C.ups || color === C.cdu || color === C.cooler || color === C.turbine) ? { roughness: 0.7, metalness: 0.05 } : { roughness: 0.92, metalness: 0.0 };
+    const m = new THREE.MeshStandardMaterial({ color, ...finish, ...rest });
     if (clipped) { m.clippingPlanes = [this.clip]; m.clipShadows = true; }
     return m;
   }
@@ -153,7 +156,7 @@ export class Site {
     this.transformers = [];
     for (let i = 0; i < 3; i++) {
       const tr = new THREE.Group();
-      const tank = this._box(1.8, 2.2, 1.4, C.cab); tr.add(tank);
+      const tank = this._box(1.8, 2.2, 1.4, C.xfmr); tr.add(tank);
       for (const s of [-1, 1]) { const fin = this._box(0.5, 1.8, 1.3, C.steel); fin.position.set(s * 1.15, 0.15, 0); tr.add(fin); }
       for (let b = 0; b < 3; b++) { const bush = this._cyl(0.1, 0.9, C.wall, {}, 6); bush.position.set(-0.5 + b * 0.5, 2.2, 0); tr.add(bush); }
       tr.position.set(-3 + i * 3, 0, 1.5); tr.scale.setScalar(0.001); yard.add(tr); this.transformers.push(tr);
@@ -165,8 +168,8 @@ export class Site {
     // onsite generation (which one shows depends on the choice)
     this.onsite = {};
     const mk = (name, fn) => { const grp = new THREE.Group(); grp.position.set(-30, 0, -8); grp.visible = false; fn(grp); power.add(grp); this.onsite[name] = grp; };
-    mk("gas_turbine", (grp) => { for (let i = 0; i < 3; i++) { const u = new THREE.Group(); const body = this._box(9, 2.6, 2.6, C.cooler); u.add(body); const st = this._cyl(0.7, 6, C.steel, {}, 10); st.position.set(3.2, 2.6, 0); u.add(st); const filt = this._box(2.6, 3.4, 2.8, C.cab); filt.position.set(-4.4, 0, 0); u.add(filt); u.position.set(0, 0, -4 + i * 4); grp.add(u); } });
-    mk("recip", (grp) => { for (let i = 0; i < 8; i++) { const u = this._box(6, 2.4, 2.2, C.cooler); u.position.set(((i % 2) ? 3.5 : -3.5), 0, -7 + Math.floor(i / 2) * 3.2); grp.add(u); const ex = this._cyl(0.18, 3.4, C.steel, {}, 6); ex.position.set(u.position.x + 2.4, 2.4, u.position.z); grp.add(ex); } });
+    mk("gas_turbine", (grp) => { for (let i = 0; i < 3; i++) { const u = new THREE.Group(); const body = this._box(9, 2.6, 2.6, C.turbine); u.add(body); const st = this._cyl(0.7, 6, C.steel, {}, 10); st.position.set(3.2, 2.6, 0); u.add(st); const filt = this._box(2.6, 3.4, 2.8, C.cab); filt.position.set(-4.4, 0, 0); u.add(filt); u.position.set(0, 0, -4 + i * 4); grp.add(u); } });
+    mk("recip", (grp) => { for (let i = 0; i < 8; i++) { const u = this._box(6, 2.4, 2.2, C.gen); u.position.set(((i % 2) ? 3.5 : -3.5), 0, -7 + Math.floor(i / 2) * 3.2); grp.add(u); const ex = this._cyl(0.18, 3.4, C.steel, {}, 6); ex.position.set(u.position.x + 2.4, 2.4, u.position.z); grp.add(ex); } });
     mk("fuel_cell", (grp) => { for (let r = 0; r < 4; r++) for (let i = 0; i < 6; i++) { const u = this._box(1.6, 2.0, 1.1, C.cab); u.position.set(-5 + i * 2, 0, -6 + r * 3); grp.add(u); } });
     mk("solar_bess", (grp) => { const pg = new THREE.BoxGeometry(3.6, 0.06, 1.6); pg.rotateX(-0.45); pg.translate(0, 0.9, 0); const pv = this._inst(pg, C.panel, 60); grp.add(pv); const mtx = new THREE.Matrix4(); let k = 0; for (let r = 0; r < 5; r++) for (let i = 0; i < 12; i++) { mtx.makeTranslation(-20 + i * 3.8, 0, -8 + r * 3.2); pv.setMatrixAt(k++, mtx); } pv.count = 60; pv.instanceMatrix.needsUpdate = true; this.pvMesh = pv; for (let i = 0; i < 4; i++) { const b = this._box(6, 2.6, 2.4, C.wall); b.position.set(-16 + i * 7, 0, 10); grp.add(b); } });
 
@@ -193,21 +196,21 @@ export class Site {
     const elec = this.elec = new THREE.Group(); bld.add(elec);
     this.elecCabs = [];
     for (let i = 0; i < 6; i++) { const c = this._box(1.2, 2.3, 0.9, C.cab, { clipped: true }); c.position.set(-BW / 2 + 1.5 + i * 1.5, 0, -BD / 2 + 1.2); c.scale.y = 0.001; elec.add(c); this.elecCabs.push(c); }
-    for (let i = 0; i < 4; i++) { const u = this._box(1.0, 2.0, 0.9, C.cab, { clipped: true }); u.position.set(-BW / 2 + 11.5 + i * 1.3, 0, -BD / 2 + 1.2); u.scale.y = 0.001; elec.add(u); this.elecCabs.push(u); }
+    for (let i = 0; i < 4; i++) { const u = this._box(1.0, 2.0, 0.9, C.ups, { clipped: true }); u.position.set(-BW / 2 + 11.5 + i * 1.3, 0, -BD / 2 + 1.2); u.scale.y = 0.001; elec.add(u); this.elecCabs.push(u); }
     this.busway = []; for (let k = 0; k < 2; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(BW - 3, 0.18, 0.3), this._mat(C.accent, { clipped: true })); b.position.set(0.5, BH - 0.9, -3.5 + k * 7); b.castShadow = true; b.scale.x = 0.001; elec.add(b); this.busway.push(b); }
     // standby generators along the far side of the building
     this.gens = []; const gens = this.genGroup = new THREE.Group(); gens.position.set(0, 0, -BD / 2 - 3.2); bld.add(gens);
-    const nGen = 6; for (let i = 0; i < nGen; i++) { const u = new THREE.Group(); const b = this._box(4.4, 2.6, 1.9, C.wall); u.add(b); const ex = this._cyl(0.22, 1.4, C.steel, {}, 6); ex.position.set(1.4, 2.6, 0.3); u.add(ex); u.position.set(-BW / 2 + 2.6 + i * 4.9, 0, 0); u.scale.setScalar(0.001); gens.add(u); this.gens.push(u); }
+    const nGen = 6; for (let i = 0; i < nGen; i++) { const u = new THREE.Group(); const b = this._box(4.4, 2.6, 1.9, C.gen); u.add(b); const ex = this._cyl(0.22, 1.4, C.steel, {}, 6); ex.position.set(1.4, 2.6, 0.3); u.add(ex); u.position.set(-BW / 2 + 2.6 + i * 4.9, 0, 0); u.scale.setScalar(0.001); gens.add(u); this.gens.push(u); }
     // ---- stage 6: cooling ----
     this.coolYard = new THREE.Group(); this.coolYard.position.set(BW / 2 + 5, 0, 0); bld.add(this.coolYard);
     this.coolUnits = {};
     const mkCool = (name, fn) => { const grp = new THREE.Group(); grp.visible = false; fn(grp); this.coolYard.add(grp); this.coolUnits[name] = grp; };
-    mkCool("liquid", (grp) => { for (let i = 0; i < 5; i++) { const u = new THREE.Group(); const b = this._box(3.0, 2.2, 2.2, C.cooler); u.add(b); const fan = this._cyl(0.95, 0.25, C.steel, {}, 16); fan.position.set(0, 2.2, 0); u.add(fan); u.position.set(0, 0, -6.4 + i * 3.2); grp.add(u); } });
-    mkCool("liquid_tower", (grp) => { for (let i = 0; i < 3; i++) { const u = new THREE.Group(); const b = this._box(4.0, 3.6, 4.0, C.cooler); u.add(b); const fan = this._cyl(1.5, 0.3, C.steel, {}, 18); fan.position.set(0, 3.6, 0); u.add(fan); u.position.set(0, 0, -5 + i * 5); grp.add(u); } });
-    mkCool("air", (grp) => { for (let i = 0; i < 4; i++) { const u = new THREE.Group(); const b = this._box(3.2, 2.4, 2.4, C.cooler); u.add(b); const fan = this._cyl(1.0, 0.25, C.steel, {}, 16); fan.position.set(0, 2.4, 0); u.add(fan); u.position.set(0, 0, -5.2 + i * 3.5); grp.add(u); } });
+    mkCool("liquid", (grp) => { for (let i = 0; i < 5; i++) { const u = new THREE.Group(); const b = this._box(3.0, 2.2, 2.2, C.cooler); u.add(b); const fan = this._cyl(0.95, 0.25, C.fan, {}, 16); fan.position.set(0, 2.2, 0); u.add(fan); u.position.set(0, 0, -6.4 + i * 3.2); grp.add(u); } });
+    mkCool("liquid_tower", (grp) => { for (let i = 0; i < 3; i++) { const u = new THREE.Group(); const b = this._box(4.0, 3.6, 4.0, C.cooler); u.add(b); const fan = this._cyl(1.5, 0.3, C.fan, {}, 18); fan.position.set(0, 3.6, 0); u.add(fan); u.position.set(0, 0, -5 + i * 5); grp.add(u); } });
+    mkCool("air", (grp) => { for (let i = 0; i < 4; i++) { const u = new THREE.Group(); const b = this._box(3.2, 2.4, 2.4, C.cooler); u.add(b); const fan = this._cyl(1.0, 0.25, C.fan, {}, 16); fan.position.set(0, 2.4, 0); u.add(fan); u.position.set(0, 0, -5.2 + i * 3.5); grp.add(u); } });
     // inside: CDUs at row ends and the liquid loop
-    this.cdus = []; for (let i = 0; i < 4; i++) { const c = this._box(0.9, 2.0, 1.2, C.cooler, { clipped: true }); c.position.set(BW / 2 - 1.6, 0, -5 + i * 3.2); c.scale.y = 0.001; bld.add(c); this.cdus.push(c); }
-    this.pipes = []; for (let k = 0; k < 2; k++) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, BW - 4, 8), this._mat(C.pipe, { clipped: true })); p.rotation.z = Math.PI / 2; p.position.set(0, BH - 1.4, -BD / 2 + 1.0 + k * 0.5); p.castShadow = true; p.scale.y = 0.001; bld.add(p); this.pipes.push(p); }
+    this.cdus = []; for (let i = 0; i < 4; i++) { const c = this._box(0.9, 2.0, 1.2, C.cdu, { clipped: true }); c.position.set(BW / 2 - 1.6, 0, -5 + i * 3.2); c.scale.y = 0.001; bld.add(c); this.cdus.push(c); }
+    this.pipes = []; for (let k = 0; k < 2; k++) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, BW - 4, 8), this._mat(k ? C.pipeHot : C.pipe, { clipped: true })); p.rotation.z = Math.PI / 2; p.position.set(0, BH - 1.4, -BD / 2 + 1.0 + k * 0.5); p.castShadow = true; p.scale.y = 0.001; bld.add(p); this.pipes.push(p); }
     // ---- stage 7 and 8: white space and racks ----
     const nRows = 4, perRow = 16; this.rackN = nRows * perRow;
     const rowGeo = new THREE.BoxGeometry(BW - 8, 0.06, 1.3); rowGeo.translate(0, 0.03, 0);

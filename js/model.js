@@ -34,7 +34,7 @@ export class Pack {
 
 export const DEFAULT_INPUTS = {
   state: "TX", mw: 100, power: "grid", bridge: "gas_turbine", redund: "n1", cool: "liquid", ts: null, ta: null,
-  gpu: "gb200", density: 120, start: "2026-11", target: "2028-06", stress: null, levers: {},
+  gpu: "gb200", density: 120, start: "2026-12", target: "2028-06", stress: null, levers: {},
 };
 
 export function monthsBetween(a, b) { // "YYYY-MM" strings

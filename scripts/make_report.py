@@ -454,7 +454,7 @@ def build_tex(R, inp, pdflatex=False):
     isod = ISO_DESC.get(iso, tex(isov['text']))
     A(f"The site is in {tex(st['metro'])}, {tex(st['name'])}, in the footprint of {isod} ({tex(isov['text'])}) according to {C.who('iso__' + inp['state'])}{C.c('iso__' + inp['state'])}. {tex(st['note'])}")
     price_id = f"industrial_price_c_per_kwh__{inp['state']}" if f"industrial_price_c_per_kwh__{inp['state']}" in V else "industrial_price_c_per_kwh"
-    A(f"Industrial electricity in {tex(st['name'])} cost {C.val(price_id, 2)} in August 2026, preliminary, as reported by {C.who(price_id)}{C.c(price_id)}; the US average is {C.val('industrial_price_c_per_kwh', 2)}.")
+    A(f"Industrial electricity in {tex(st['name'])} cost {C.val(price_id, 2)} in September 2026, preliminary, as reported by {C.who(price_id)}{C.c(price_id)}; the US average is {C.val('industrial_price_c_per_kwh', 2)}.")
     wait_id = f"utility_energization_wait_months__{inp['state']}" if f"utility_energization_wait_months__{inp['state']}" in V else "utility_energization_wait_months"
     study_id = f"large_load_study_months__{iso}" if f"large_load_study_months__{iso}" in V else "large_load_study_months"
     A(f"Two grid figures set the pace of the plan. The large-load study takes {C.val(study_id)} ({note(study_id)}), and the wait from request to energization is {C.val(wait_id)} ({note(wait_id)}). "

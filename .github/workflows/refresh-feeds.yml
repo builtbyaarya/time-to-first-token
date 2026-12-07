@@ -1,5 +1,5 @@
 name: Refresh price feeds
-# Reads the public price indexes shown on the Long-lead tab and commits data/feeds.json only when a figure changed.
+# Reads the public price indexes shown on the Data & Sources tab and commits data/feeds.json only when a figure changed.
 # No secrets: the Bureau of Labor Statistics API used here needs no key.
 on:
   schedule:

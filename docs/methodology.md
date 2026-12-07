@@ -139,7 +139,7 @@ Each lever re-runs the plan with one change and reports the difference in first 
 
 ## 8a. Long-lead risk
 
-The Long-lead tab is an addition on top of the planner and changes nothing in it. It has its own dated file, `data/longlead.json` (14 market lead times and the public facts for four named projects, all read on 6 December 2026), and reads the planner's pack and plan for the rest.
+The planner page carries an order book below the cost model ("What has to be ordered, and when"). It reads the same data pack and the same plan as everything above it: 14 market lead times (pack values with a range in weeks) and the public facts for four named projects (pack values of category `project`), each with its source and read date.
 
 Your plan. One row per long-lead task in the plan. Order date, arrival and need date are the task's early start, early finish and early finish plus float from the critical-path calculation in section 2, so the register and the Gantt chart cannot disagree. A package is "critical" when the planner says so and "tight" under 13 weeks of float.
 
@@ -149,7 +149,7 @@ Rent at risk per week = contract value over the base term / term in years / 52.1
 
 Order lines. Slip = forecast ex-works less promised ex-works. Float = need on site less (forecast ex-works plus transit days). Red below zero, amber under 28 days. Rent at risk on a line = weeks late x rent per week; for the project it is the worst line. The example lines are invented and labelled; a CSV replaces them. Order lines stay in the browser.
 
-The brief is written by fixed rules from those tables. The price watch reads `data/feeds.json`, which `scripts/refresh_feeds.py` writes from the US Bureau of Labor Statistics public API; a GitHub Action re-runs it weekly. `docs/long-lead-data-model.md` gives the tables and the SQL.
+Beginner mode shows only the three orders with the least float. The brief is written by fixed rules from those tables. The price watch on the Data & Sources tab reads `data/feeds.json`, which `scripts/refresh_feeds.py` writes from the US Bureau of Labor Statistics public API; a GitHub Action re-runs it weekly. `docs/long-lead-data-model.md` gives the tables and the SQL.
 
 ## 9. What the model does not do
 

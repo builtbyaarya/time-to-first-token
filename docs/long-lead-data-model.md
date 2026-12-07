@@ -1,6 +1,6 @@
 # Long-lead data model
 
-The Long-lead tab is a small procurement tracker. This page says what it stores, how each figure is worked out, and how the same layout would sit in a company database. The SQL is in `scripts/sql/long_lead_schema.sql`; it was run on SQLite, and its comments say what changes for PostgreSQL.
+The order book inside the planner ("What has to be ordered, and when") is a small procurement tracker. This page says what it stores, how each figure is worked out, and how the same layout would sit in a company database. The SQL is in `scripts/sql/long_lead_schema.sql`; it was run on SQLite, and its comments say what changes for PostgreSQL.
 
 ## The tables
 
@@ -28,7 +28,7 @@ For "Your plan" the page does not use an allowance. Order, arrival and need date
 
 ## The files
 
-- `data/longlead.json`: market lead times by package and public facts about named projects, each with its source, the date it was published and the date it was read. A read date changes only when the page is read again.
+- `data/pack.json`: the planner's data pack. `packages` lists the 14 long-lead packages and points each at a lead-time value; `projects` lists the named projects and points each fact at a value. Every value has its source, the date it was published and the date it was read. A read date changes only when the page is read again.
 - `data/feeds.json`: producer price indexes from the US Bureau of Labor Statistics public API, written by `scripts/refresh_feeds.py`. A scheduled GitHub Action (`.github/workflows/refresh-feeds.yml`) re-runs the script each week and commits the file only when a figure changed.
 - Order lines live in the browser only. The page reads and writes a CSV with these columns: `line, package, description, supplier, po_date, promised_ex_works, forecast_ex_works, transit_days, need_on_site`. Dates are written YYYY-MM-DD. Nothing typed or loaded there leaves the device.
 

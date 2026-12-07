@@ -32,7 +32,7 @@ Open a GitHub issue on this repo: a number you dispute (with the source), a piec
 
 ## What it does
 
-The page opens on a short welcome where you pick Beginner or Engineer (you can switch any time from the top bar). The planner then walks through seven steps; each moves on by itself once you choose, and closes to a one-line summary: location, IT load, power (strategy and onsite plant), redundancy (with the Uptime tier it corresponds to), cooling (with the annual PUE and WUE for that state's weather shown live), compute (GPU generation and rack density) and schedule. Press Build it and the site builds itself in 3D: land, permits, power, shell, electrical, cooling, white space, compute, commissioning Level 1 to Level 5, first token. Beginner shows the first-output date, the months, the build cost and one plain sentence on what sets the date. Engineer adds the key landlord figures, the full critical path, the cost model laid out like a balance sheet (low, mid, high and a running total) with energy and water, and an Explore section: a look-up box that finds any figure in the plan, and tabs for a short ranked list of levers ("saves 8 months for $107M more"), stress tests, the risk register and the developer view. Hover or tap any "derived" tag to see how the value was worked out. The Data & Sources tab lists every value in the pack with its source, searchable. The Share menu holds the link, CSV, JSON, the share card and the request for a full feasibility study for your exact inputs, emailed as a PDF.
+The page opens on a short welcome where you pick Beginner or Engineer (you can switch any time from the top bar). The planner then walks through seven steps; most move on by themselves once you choose, and each closes to a one-line summary: location, IT load, power (strategy and onsite plant), redundancy (with the Uptime tier it corresponds to), cooling (with the annual PUE and WUE for that state's weather shown live), compute (GPU generation and rack density) and schedule. Press Build it and the site builds itself in 3D: land, permits, power, shell, electrical, cooling, white space, compute, commissioning Level 1 to Level 5, first token. Beginner shows the first-output date, the months, the build cost and one plain sentence on what sets the date. Engineer adds the key landlord figures, the full critical path, the cost model laid out like a balance sheet (low, mid, high and a running total) with energy and water, and an Explore section: a look-up box that finds any figure in the plan, and tabs for a short ranked list of levers ("saves 8 months for $107M more"), stress tests, the risk register and the developer view. Hover or tap any "derived" tag to see how the value was worked out. The Data & Sources tab lists every value in the pack with its source, searchable. The Share menu holds the link, CSV, JSON, the share card and the request for a full feasibility study for your exact inputs, emailed as a PDF.
 
 Two rules come from the hardware. Rack density stays inside the published range of the chosen rack, and air cooling cannot be chosen above the 50 kW per rack ceiling that the Uptime Institute, the data center standards body, gives, or for a rack NVIDIA sells liquid cooled only. GB200, GB300 and Vera Rubin are liquid-only; the DGX B200, NVIDIA's air-cooled eight-GPU system, runs at 28.6 to 57.2 kW a rack, so air can be compared at 50 kW or less. Vera Rubin's rack power is marked uncertain, because NVIDIA has not published one and second-hand reports range from 120 to 230 kW. Liquid halls still send about 10% of their heat to air, so the plan sizes the fan walls for it.
 
@@ -48,16 +48,18 @@ Every number comes from a dated, versioned data pack in `data/` with its source,
 |---|---|---|
 | ![Phone](docs/assets/phone-live.png) | ![Section](docs/assets/section.png) | ![Desktop](docs/assets/desktop.png) |
 
-## Long-lead risk
+## From the plan to the purchase orders
 
-The planner works out the dates before anything is ordered. The Long-lead tab tracks the equipment against them.
+The planner works out the dates. The same page then turns them into an order book, under the heading "What has to be ordered, and when".
 
 - Register. One row per long-lead package. For your own plan, the order date, arrival, need date and float come from the planner's critical path. For a public project, the page works backwards from the published delivery quarter to a required-on-site date and the latest order date at market lead times, and marks the packages that can no longer be bought new and still arrive.
 - Public projects. River Bend, Beacon Point Phase 1 and Phase 2, and the 200 MW in-house build, from the public releases of Hut 8, which builds AI data center campuses and leases them. Each fact carries its source and read date. These registers are models from public facts. They are not Hut 8's schedule or order data, and this project is independent of the company.
 - Order tracker. One row per order line, with slip, float against the need date and the rent at risk if it lands late. Edit a forecast date, load a CSV or save one. A supplier table shows on-time share and average slip. The example rows are invented and labelled.
 - Views. Supply chain, Project team and Executive, each a link that opens on the same project and view.
 - Brief. A weekly brief written by fixed rules from the tables, and a button that copies the data as JSON with instructions for an AI assistant.
-- Kept current. `data/feeds.json` holds five producer price indexes from the US Bureau of Labor Statistics; a GitHub Action with no secret keys re-reads them weekly and commits only when a figure changed. `data/longlead.json` holds the lead times and project facts with the date each was read.
+- Kept current. Lead times and project facts sit in the data pack with the date each was read. `data/feeds.json` holds five producer price indexes from the US Bureau of Labor Statistics, shown as a price watch on the Data & Sources tab; a GitHub Action with no secret keys re-reads them weekly and commits only when a figure changed.
+
+Beginner mode shows the short version: the three orders to place first.
 
 `docs/long-lead-data-model.md` gives the tables, the SQL and the query behind each figure.
 
@@ -75,14 +77,14 @@ The planner works out the dates before anything is ordered. The Long-lead tab tr
 - `js/scene.js`: the 3D site in three.js (served from `js/vendor/three`, so nothing loads from an outside CDN). One fixed sun; the camera moves, the light never does, so every shadow lands in the same place from the first stage to the last. Soft shadows, a section view that cuts the building open, racks that light up as they are commissioned, heat haze over the coolers when the site goes live. Render-on-demand, instanced racks and fence posts, a flat 2D fallback without WebGL, and no animation under `prefers-reduced-motion`.
 - `js/model.js`: the planner. A critical-path calculation over the tasks a build really has, with lagged starts where fit-outs overlap, plus the cost, energy and water arithmetic. `docs/methodology.md` explains every formula.
 - `data/pack.json`: the data pack. `scripts/build_pack.py` assembles it from the research files in `data/research/` and records every unit conversion and derivation. `docs/sources.md` lists the sources.
-- `js/longlead.js`: the Long-lead tab. It reads the pack and the plan from the planner and its own file, `data/longlead.json`; `scripts/refresh_feeds.py` and `.github/workflows/refresh-feeds.yml` keep `data/feeds.json` current.
+- `js/longlead.js`: the order book inside the planner (register, tracker, views, brief). It reads the pack and the plan from the planner; `scripts/refresh_feeds.py` and `.github/workflows/refresh-feeds.yml` keep `data/feeds.json` current.
 - `scripts/plan.mjs` runs the same model from the command line; `scripts/make_report.py` turns a request into the LaTeX feasibility study (executive summary and recommendation, site and grid, power strategy, permitting path, design basis, schedule and critical path, capex and opex, sensitivities, risks and mitigations, source appendix). Every figure in it carries a source number.
 
 ## Running it
 
 Open `index.html` through any static server (the page fetches `data/pack.json`, which a `file://` URL cannot do). For example `python3 -m http.server` in the folder, then `http://localhost:8000/`.
 
-A link carries the inputs (`?s=VA&mw=300&p=hybrid&b=gas_turbine&r=n1&c=liquid&g=gb200&d=120&t=2028-06&st=2026-11`), so two people can look at the same plan.
+A link carries the inputs (`?s=VA&mw=300&p=hybrid&b=gas_turbine&r=n1&c=liquid&g=gb200&d=120&t=2028-06&st=2026-12`), so two people can look at the same plan.
 
 To build a study: `python3 scripts/make_report.py request.txt out/` where `request.txt` is the text the page writes when you ask for the study (or a JSON object of inputs). It needs `node`, and `xelatex` with the TeX Gyre Pagella fonts (it falls back to `pdflatex` with Palatino).
 
@@ -92,7 +94,7 @@ The page posts the email address and the inputs to a form; a scheduled job reads
 
 ## What is real and what is a model
 
-The pack holds 216 values, read from 102 source pages, from the Lawrence Berkeley National Laboratory, the US Energy Information Administration, the EPA, ERCOT, PJM, MISO, SPP, FERC, Dominion, state and county permitting pages, the Uptime Institute, Cushman & Wakefield, Turner & Townsend, JLL, Hut 8's lease and financing releases, Lenovo and Vertiv product documents, Wood Mackenzie, NVIDIA and vendor spec sheets, company filings and the trade press. Where a figure exists only in a secondary source, the pack says so. Where no public figure exists at all (eighteen values: a civil-works duration, a bring-up month, the construction scaling exponent, a GPU allocation delay and a few sizing ratios), the pack labels it an assumption and the UI shows the label.
+The pack holds 284 values, read from 122 source pages, from the Lawrence Berkeley National Laboratory, the US Energy Information Administration, the EPA, ERCOT, PJM, MISO, SPP, FERC, Dominion, state and county permitting pages, the Uptime Institute, Cushman & Wakefield, Turner & Townsend, JLL, Hut 8's lease and financing releases, Lenovo and Vertiv product documents, Wood Mackenzie, Terrapin Construction Group, NVIDIA and vendor spec sheets, company filings and the trade press. Where a figure exists only in a secondary source, the pack says so. Where no public figure exists at all (eighteen values: a civil-works duration, a bring-up month, the construction scaling exponent, a GPU allocation delay and a few sizing ratios), the pack labels it an assumption and the UI shows the label.
 
 The model is a planning model. It does not know your utility's queue position, your county's board, or your turbine slot. It is meant to show what sets the date and the money, and to be re-run as the real figures come in.
 

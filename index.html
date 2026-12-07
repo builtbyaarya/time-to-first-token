@@ -46,7 +46,6 @@
       <nav class="tabs" role="tablist" aria-label="Views">
         <button type="button" role="tab" id="tab-planner" aria-controls="view-planner" aria-selected="true" data-tab="planner">Planner</button>
         <button type="button" role="tab" id="tab-data" aria-controls="view-data" aria-selected="false" data-tab="data">Data &amp; Sources</button>
-        <button type="button" role="tab" id="tab-longlead" aria-controls="view-longlead" aria-selected="false" data-tab="longlead">Long-lead</button>
       </nav>
       <div class="bar-r">
         <div class="seg seg-mode" id="mode" role="group" aria-label="View mode">
@@ -74,7 +73,6 @@
   <!-- ---------------- planner ---------------- -->
   <main class="view planner" id="view-planner" role="tabpanel" aria-labelledby="tab-planner">
     <div class="col-steps">
-      <button type="button" class="ll-entry" id="ll-entry"><span>Long-lead risk: equipment by project</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="steps-head">
         <p class="eyebrow">Plan</p>
         <h2>Set up the project</h2>
@@ -170,7 +168,7 @@
           <button type="button" class="step-h" aria-expanded="false"><span class="step-n" aria-hidden="true">7</span><span class="step-t">Schedule</span><span class="step-s" data-sum></span><i class="chev" aria-hidden="true"></i></button>
           <div class="step-b">
             <div class="two">
-              <div><label class="lbl" for="in-start">Project start</label><input id="in-start" type="month" value="2026-11" placeholder="YYYY-MM" pattern="[0-9]{4}-[0-9]{2}"></div>
+              <div><label class="lbl" for="in-start">Project start</label><input id="in-start" type="month" value="2026-12" placeholder="YYYY-MM" pattern="[0-9]{4}-[0-9]{2}"></div>
               <div><label class="lbl" for="in-target">Target go-live</label><input id="in-target" type="month" value="2028-06" placeholder="YYYY-MM" pattern="[0-9]{4}-[0-9]{2}"></div>
             </div>
             <p class="hint">The plan counts months from the start; the target is only compared against.</p>
@@ -246,6 +244,74 @@
             <div class="tbl-wrap"><table class="tbl" id="energy-table"></table></div>
           </section>
 
+          <article class="card beg-only" id="ll-beg">
+            <p class="eyebrow">Order first</p>
+            <h3>What has to be ordered, and when</h3>
+            <ol class="ll-beg-list" id="ll-beg-list"></ol>
+            <p class="note">Order dates come from the same plan as the date above. Engineer view lists every package, tracks each order against the date the site needs it, and does the same for public projects.</p>
+          </article>
+
+          <section class="orders eng" id="orders" data-view="supply" aria-labelledby="orders-t">
+            <div class="orders-head">
+              <div class="card-h"><div><p class="eyebrow">Long-lead equipment</p><h3 class="orders-t" id="orders-t">What has to be ordered, and when</h3></div><span class="count" id="ll-asof"></span></div>
+              <p class="sub">The plan above sets the dates. This part follows the equipment against them: one row per package, one row per order, and a warning before a late delivery reaches the schedule.</p>
+              <p class="note" id="ll-error" hidden>The long-lead data could not be read from the data pack. The rest of the plan is unaffected.</p>
+              <div class="ll-tools">
+                <div class="ll-pick"><label class="lbl" for="ll-proj">Project</label><select id="ll-proj"></select></div>
+                <div class="ll-pick"><span class="lbl" id="ll-view-l">View</span>
+                  <div class="seg" id="ll-view" role="group" aria-labelledby="ll-view-l">
+                    <button type="button" data-v="supply" aria-pressed="true">Supply chain</button>
+                    <button type="button" data-v="project" aria-pressed="false">Project team</button>
+                    <button type="button" data-v="exec" aria-pressed="false">Executive</button>
+                  </div>
+                </div>
+                <button type="button" class="btn-quiet ll-link" id="ll-link">Copy link to this view</button>
+              </div>
+              <p class="note ll-viewnote">Each view is a link, so a project team can be sent its own project and nothing else. On a public page that is a convenience, not security: in a company system the same views sit behind sign-in, with access set per project.</p>
+            </div>
+
+            <section class="card ll-kpi-card"><div class="dev-grid ll-kpis" id="ll-kpis"></div></section>
+
+            <section class="card" id="ll-facts" data-ll="supply project"></section>
+
+            <section class="card" id="ll-reg-card" data-ll="supply project exec">
+              <div class="card-h"><div><p class="eyebrow">Register</p><h3>Long-lead packages</h3></div>
+                <div class="ll-actions"><div class="legend"><span><i class="k-red"></i>Act now</span><span><i class="k-amber"></i>Watch</span><span><i class="k-green"></i>Clear</span></div><button type="button" class="pill" id="ll-x-reg">CSV</button></div></div>
+              <div class="ll-allow" id="ll-allow" hidden>
+                <label class="lbl" for="ll-al">Commissioning allowance before handover</label>
+                <div class="range-row"><input id="ll-al" type="range" min="0" max="52" step="1"><b id="ll-al-v"></b></div>
+                <p class="hint" id="ll-al-note"></p>
+              </div>
+              <div class="ll-timeline" id="ll-timeline" hidden></div>
+              <div id="ll-regwrap"><div class="tbl-wrap"><table class="tbl ll-tbl"><thead id="ll-reg-head"></thead><tbody id="ll-reg"></tbody></table></div>
+              <p class="note" id="ll-reg-note"></p></div>
+            </section>
+
+            <section class="card" id="ll-lines-card" data-ll="supply project">
+              <div class="card-h"><div><p class="eyebrow">Tracker</p><h3>Order lines</h3></div>
+                <div class="ll-actions"><button type="button" class="pill" data-ll-pick>Load CSV</button><button type="button" class="pill" id="ll-x-lines">Save CSV</button><button type="button" class="pill" id="ll-ex">Example rows</button><button type="button" class="pill" id="ll-clear">Clear</button><input type="file" id="ll-file" accept=".csv,text/csv" hidden></div></div>
+              <p class="ll-banner" id="ll-ex-banner" hidden>Example rows. The suppliers, orders and dates below are invented to show how the tracker works. They are not real orders from any company.</p>
+              <div class="empty" id="ll-lines-empty"><p id="ll-lines-empty-t"></p></div>
+              <div id="ll-lines-wrap" hidden>
+                <div class="tbl-wrap"><table class="tbl ll-tbl ll-lines"><thead><tr><th>Line</th><th>Supplier</th><th>Stage</th><th>Promised ex-works</th><th>Forecast ex-works</th><th>Need on site</th><th>Float</th><th class="r">Rent at risk</th></tr></thead><tbody id="ll-lines"></tbody></table></div>
+                <p class="note" id="ll-lines-note"></p>
+              </div>
+            </section>
+
+            <section class="card" id="ll-sup-card" data-ll="supply" hidden>
+              <div class="card-h"><div><p class="eyebrow">Suppliers</p><h3>Delivery performance</h3></div></div>
+              <div class="tbl-wrap"><table class="tbl ll-tbl"><thead><tr><th>Supplier</th><th class="r">Lines</th><th class="r">On or ahead of promise</th><th class="r">Average slip</th><th class="r">Worst line</th></tr></thead><tbody id="ll-sup"></tbody></table></div>
+              <p class="note">Slip is the forecast ex-works date less the promised one. Worked out from the order lines above, so it is only as real as they are.</p>
+            </section>
+
+            <section class="card" id="ll-brief-card" data-ll="supply project exec">
+              <div class="card-h"><div><p class="eyebrow">Report</p><h3>This week's brief</h3></div>
+                <div class="ll-actions"><button type="button" class="pill" id="ll-copy">Copy brief</button><button type="button" class="pill" id="ll-prompt">Copy as AI prompt</button><button type="button" class="pill" id="ll-x-json">JSON</button></div></div>
+              <pre class="ll-brief" id="ll-brief"></pre>
+              <p class="note">Written by fixed rules from the tables above, so it never says more than the data. "Copy as AI prompt" copies the same data with instructions, ready to paste into an AI assistant for a longer report. The register, the order lines and this data download as CSV and JSON in one layout, set out with its SQL in <a href="https://github.com/builtbyaarya/time-to-first-token/blob/main/docs/long-lead-data-model.md">the data model</a>.</p>
+            </section>
+          </section>
+
           <section class="card eng" id="more">
             <div class="card-h"><div><p class="eyebrow">Explore</p><h3>Look anything up</h3></div></div>
             <div class="ask">
@@ -290,90 +356,17 @@
       <span class="count" id="q-count"></span>
     </div>
     <div class="pack-table" id="pack-table" role="table" aria-label="Data pack values"></div>
+    <section class="card ll-feeds" id="ll-feeds-card" hidden>
+      <div class="card-h"><div><p class="eyebrow">Refreshed automatically</p><h3>Equipment price watch</h3></div></div>
+      <div class="tbl-wrap"><table class="tbl ll-tbl"><thead><tr><th>Producer price index</th><th class="r">Latest</th><th>Month</th><th class="r">Change in 12 months</th></tr></thead><tbody id="ll-feeds"></tbody></table></div>
+      <p class="note" id="ll-feeds-note"></p>
+    </section>
     <section class="src-list">
       <h3>Sources</h3>
       <ol class="sources" id="sources"></ol>
     </section>
   </main>
 
-
-  <!-- ---------------- long-lead risk ---------------- -->
-  <main class="view longlead" id="view-longlead" role="tabpanel" aria-labelledby="tab-longlead" data-view="supply" hidden>
-    <div class="data-head">
-      <div>
-        <p class="eyebrow">Long-lead risk</p>
-        <h2>What has to be ordered, by when, and what is at risk</h2>
-        <p class="sub">The planner works out the dates before anything is ordered. This view tracks the equipment against them: one row per package, one row per order, and a warning before a late delivery reaches the schedule.</p>
-      </div>
-      <span class="count" id="ll-asof"></span>
-    </div>
-    <p class="note" id="ll-error" hidden>The long-lead data could not be loaded. The rest of the site is unaffected.</p>
-    <div class="ll-tools">
-      <div class="ll-pick"><label class="lbl" for="ll-proj">Project</label><select id="ll-proj"></select></div>
-      <div class="ll-pick"><span class="lbl" id="ll-view-l">View</span>
-        <div class="seg" id="ll-view" role="group" aria-labelledby="ll-view-l">
-          <button type="button" data-v="supply" aria-pressed="true">Supply chain</button>
-          <button type="button" data-v="project" aria-pressed="false">Project team</button>
-          <button type="button" data-v="exec" aria-pressed="false">Executive</button>
-        </div>
-      </div>
-      <button type="button" class="btn-quiet ll-link" id="ll-link">Copy link to this view</button>
-    </div>
-    <p class="note ll-viewnote">Each view is a link, so a project team can be sent its own project and nothing else. On a public page that is a convenience, not security: in a company system the same views sit behind sign-in, with access set per project.</p>
-
-    <section class="card ll-kpi-card"><div class="dev-grid ll-kpis" id="ll-kpis"></div></section>
-
-    <section class="card" id="ll-facts" data-ll="supply project"></section>
-
-    <section class="card" data-ll="supply project exec">
-      <div class="card-h"><div><p class="eyebrow">Register</p><h3>Long-lead packages</h3></div>
-        <div class="legend"><span><i class="k-red"></i>Act now</span><span><i class="k-amber"></i>Watch</span><span><i class="k-green"></i>Clear</span></div></div>
-      <div class="ll-allow" id="ll-allow" hidden>
-        <label class="lbl" for="ll-al">Commissioning allowance before handover</label>
-        <div class="range-row"><input id="ll-al" type="range" min="0" max="52" step="1"><b id="ll-al-v"></b></div>
-        <p class="hint" id="ll-al-note"></p>
-      </div>
-      <div class="ll-timeline" id="ll-timeline" hidden></div>
-      <div id="ll-regwrap"><div class="tbl-wrap"><table class="tbl ll-tbl"><thead id="ll-reg-head"></thead><tbody id="ll-reg"></tbody></table></div>
-      <p class="note" id="ll-reg-note"></p></div>
-    </section>
-
-    <section class="card" data-ll="supply project">
-      <div class="card-h"><div><p class="eyebrow">Tracker</p><h3>Order lines</h3></div>
-        <div class="ll-actions"><button type="button" class="pill" data-ll-pick>Load CSV</button><button type="button" class="pill" id="ll-ex">Example rows</button><button type="button" class="pill" id="ll-clear">Clear</button><input type="file" id="ll-file" accept=".csv,text/csv" hidden></div></div>
-      <p class="ll-banner" id="ll-ex-banner" hidden>Example rows. The suppliers, orders and dates below are invented to show how the tracker works. They are not real orders from any company.</p>
-      <div class="empty" id="ll-lines-empty"><p id="ll-lines-empty-t"></p></div>
-      <div id="ll-lines-wrap" hidden>
-        <div class="tbl-wrap"><table class="tbl ll-tbl ll-lines"><thead><tr><th>Line</th><th>Supplier</th><th>Stage</th><th>Promised ex-works</th><th>Forecast ex-works</th><th>Need on site</th><th>Float</th><th class="r">Rent at risk</th></tr></thead><tbody id="ll-lines"></tbody></table></div>
-        <p class="note" id="ll-lines-note"></p>
-      </div>
-    </section>
-
-    <section class="card" id="ll-sup-card" data-ll="supply" hidden>
-      <div class="card-h"><div><p class="eyebrow">Suppliers</p><h3>Delivery performance</h3></div></div>
-      <div class="tbl-wrap"><table class="tbl ll-tbl"><thead><tr><th>Supplier</th><th class="r">Lines</th><th class="r">On or ahead of promise</th><th class="r">Average slip</th><th class="r">Worst line</th></tr></thead><tbody id="ll-sup"></tbody></table></div>
-      <p class="note">Slip is the forecast ex-works date less the promised one. Worked out from the order lines above, so it is only as real as they are.</p>
-    </section>
-
-    <section class="card" data-ll="supply project exec">
-      <div class="card-h"><div><p class="eyebrow">Report</p><h3>This week's brief</h3></div>
-        <div class="ll-actions"><button type="button" class="pill" id="ll-copy">Copy brief</button><button type="button" class="pill" id="ll-prompt">Copy as AI prompt</button></div></div>
-      <pre class="ll-brief" id="ll-brief"></pre>
-      <p class="note">Written by fixed rules from the tables above, so it never says more than the data. "Copy as AI prompt" copies the same data as JSON with instructions, ready to paste into an AI assistant for a longer report.</p>
-    </section>
-
-    <section class="card" id="ll-feeds-card" data-ll="supply" hidden>
-      <div class="card-h"><div><p class="eyebrow">Refreshed automatically</p><h3>Equipment price watch</h3></div></div>
-      <div class="tbl-wrap"><table class="tbl ll-tbl"><thead><tr><th>Producer price index</th><th class="r">Latest</th><th>Month</th><th class="r">Change in 12 months</th></tr></thead><tbody id="ll-feeds"></tbody></table></div>
-      <p class="note" id="ll-feeds-note"></p>
-    </section>
-
-    <section class="card" data-ll="supply">
-      <div class="card-h"><div><p class="eyebrow">Data</p><h3>One table per thing, ready for other tools</h3></div>
-        <div class="ll-actions"><button type="button" class="pill" id="ll-x-reg">Register CSV</button><button type="button" class="pill" id="ll-x-lines">Order lines CSV</button><button type="button" class="pill" id="ll-x-json">JSON</button></div></div>
-      <p class="sub">The same layout a company database would use: projects, packages, suppliers, order lines and lead-time references, with float and slip worked out in one place. <a href="https://github.com/builtbyaarya/time-to-first-token/blob/main/docs/long-lead-data-model.md">The data model</a> gives each table and column, the SQL to build them and the query behind every figure on this page. The files <a href="data/longlead.json">data/longlead.json</a> and <a href="data/feeds.json">data/feeds.json</a> sit at fixed addresses, so Excel Power Query or Power BI can read them straight from the web.</p>
-    </section>
-  </main>
 
   <footer class="foot">
     <div class="foot-in">

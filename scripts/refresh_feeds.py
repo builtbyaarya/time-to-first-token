@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh data/feeds.json: the public price indexes shown on the Long-lead tab.
+"""Refresh data/feeds.json: the public price indexes shown on the Data & Sources tab.
 
 Source: the US Bureau of Labor Statistics public API, version 1 (no key, no sign-up). For each series it reads
 the latest month and the same month a year earlier and works out the change. Nothing is typed in by hand.

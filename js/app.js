@@ -24,7 +24,7 @@ async function boot() {
   if (!res.ok) throw new Error("data pack missing");
   pack = new Pack(await res.json());
   const q = new URLSearchParams(location.search);
-  const hasPlan = Object.keys(URLKEYS).some(k => q.has(k)) || q.has("l") || q.get("v") === "longlead";
+  const hasPlan = Object.keys(URLKEYS).some(k => q.has(k)) || q.has("l") || q.has("m") || q.has("proj") || q.has("view") || q.get("v") === "longlead";
   mode = q.get("m") === "e" ? "engineer" : q.get("m") === "b" ? "beginner" : (store("ttft-mode") || "beginner");
   inp = readUrl({ ...DEFAULT_INPUTS, ...(pack.json.defaults || {}) });
   fillInputs(); bindChrome(); bindOutputs(); renderData();
@@ -191,7 +191,7 @@ function build(scroll = true) {
 // ---------------------------------------------------------------------------------------------------------
 // results
 // ---------------------------------------------------------------------------------------------------------
-function renderResults() { renderSummary(); if (mode === "engineer") { renderGantt(); renderCosts(); renderDev(); renderLevers(); renderStress(); renderRisks(); buildIndex(); renderAsk(); } }
+function renderResults() { renderSummary(); if (mode === "engineer") { renderGantt(); renderCosts(); renderDev(); renderLevers(); renderStress(); renderRisks(); buildIndex(); renderAsk(); } document.dispatchEvent(new Event("ttft:results")); }
 
 function renderSummary() {
   $("#k-live").textContent = fmtMonth(R.liveDate);
@@ -218,14 +218,14 @@ function whatSetsDate() {
   if (onsite) {
     const p = t("geninst"); const permit = t("air");
     if (p && p.critical && p.ef > bldg - 0.5) {
-      const why = permit && permit.critical ? "the air permit and the onsite plant" : `the ${genLabel(inp.bridge).toLowerCase()}, which have to arrive and be installed`;
+      const why = permit && permit.critical ? "the air permit and the onsite plant" : `the ${genLabel(inp.bridge).toLowerCase()}, which have to arrive and be installed,`;
       return `The onsite power plant sets the date. The building is ready for its final tests around ${at(bldg)}, but ${why} hold first output until ${fmtMonth(R.liveDate)}.`;
     }
   } else {
     const u = t("utility"); const power = u?.ef ?? 0;
     if (power > bldg + 0.5) {
       const wait = u.months > 0.5; const lpt = t("lpt"); const what = wait ? "the utility's own queue to connect large loads" : lpt?.critical ? "the large power transformers" : "the grid study and the substation";
-      return `Power sets the date, not the building. The building could be ready around ${at(bldg)}, but ${what} keeps the site waiting until ${at(power)}, about ${Math.round(power - bldg)} months later.`;
+      return `Power sets the date, not the building. The building could be ready around ${at(bldg)}, but ${what} ${wait ? "keeps" : "keep"} the site waiting until ${at(power)}, about ${Math.round(power - bldg)} months later.`;
     }
   }
   if (gpu && gpu.critical) return `The GPUs set the date: the racks ship around ${at(gpu.ef)}, after the building and power are ready.`;
@@ -462,6 +462,7 @@ function buildIndex() {
   for (const l of R.costs.lines) add(l.label, musd((l.lo + l.hi) / 2), `${musd(l.lo)} to ${musd(l.hi)}, part of the build cost.`, "cost capex line", "costs");
   add("Tenant's GPUs", musd(mid(R.costs.compute)), `${musd(R.costs.compute[0])} to ${musd(R.costs.compute[1])}, brought and paid for by the tenant.`, "gpu racks tenant cost compute nvidia", "costs");
   add("All-in to first token", musd(mid(R.costs.total)), "Build cost plus the tenant's GPUs.", "cost total all-in", "costs");
+  for (const t of R.tasks.filter(t => t.lead && t.id !== "gpulead")) add(`Order: ${t.label.replace(/, order and lead time$/, "").toLowerCase()}`, `by ${at(t.es)}`, `Arrives ${at(t.ef)}. ${t.critical ? "On the critical path, so a slip moves first token." : `${Math.round(t.float * 52.1775 / 12)} weeks of float before it moves first token.`}`, "order long-lead equipment procurement lead time float supplier", "orders");
   add("Rent a year", musd(L.rentYear), `${(L.share * 100).toFixed(1)}% of build cost each year, on a ${L.termYears}-year triple-net lease, at Hut 8's River Bend rent.`, "rent income developer lease landlord", "dev");
   add("Rent lost per month late", musd(L.perMonth), L.lateMonths >= 0.5 ? `${L.lateMonths.toFixed(0)} months late at this date: about ${musd(L.lostVsTarget)} of rent.` : "The plan is on or ahead of its target.", "rent delay late lost developer", "dev");
   add("Simple payback", `${(L.buildMid / L.rentYear).toFixed(1)} years`, "Build cost divided by rent a year, before financing.", "payback rent return developer", "costs");
@@ -532,9 +533,8 @@ function bindChrome() {
 }
 function showTab(tab) {
   for (const b of $$(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.tab === tab));
-  $("#view-planner").hidden = tab !== "planner"; $("#view-data").hidden = tab !== "data"; $("#view-longlead").hidden = tab !== "longlead";
+  $("#view-planner").hidden = tab !== "planner"; $("#view-data").hidden = tab !== "data";
   if (tab === "planner" && built && mode === "engineer") renderGantt();
-  const on = $(`.tabs button[data-tab="${tab}"]`); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
   document.dispatchEvent(new CustomEvent("ttft:tab", { detail: tab }));
   scrollTo({ top: 0 });
 }
@@ -617,7 +617,7 @@ let toastT = 0; function toast(msg, ms = 2200) { const t = $("#toast"); t.textCo
 let kindF = "";
 function renderData() {
   const vals = pack.json.values; const kinds = vals.reduce((a, v) => (a[v.kind] = (a[v.kind] || 0) + 1, a), {});
-  $("#pack-meta").textContent = `Version ${pack.json.version}: ${vals.length} values. ${kinds.sourced || 0} read straight off a source, ${kinds.derived || 0} worked out from sourced values (the note says how), ${kinds.assumption || 0} our own assumptions, labelled. Each value carries its source, publisher and the date it was read.`;
+  $("#pack-meta").textContent = `Version ${pack.json.version}: ${vals.length} values. ${kinds.sourced || 0} read straight off a source, ${kinds.derived || 0} worked out from sourced values (the note says how), ${kinds.assumption || 0} our own assumptions, labelled. Each value carries its source, publisher and the date it was read.${pack.json.reads ? ` Read dates of the sourced and derived values: ${Object.entries(pack.json.reads).sort((x, y) => y[0].localeCompare(x[0])).map(([d, n]) => `${n} on ${d}`).join(", ")}. A read date moves only when the page was opened again and the passage the value rests on was still there, word for word.` : ""}`;
   const q = $("#q"); q.addEventListener("input", drawRows);
   for (const b of $$("#kind-filter button")) b.addEventListener("click", () => { kindF = b.dataset.k; for (const o of $$("#kind-filter button")) o.setAttribute("aria-pressed", String(o === b)); drawRows(); });
   $("#pack-table").addEventListener("click", (e) => { const n = e.target.closest(".nt"); if (n) n.classList.toggle("open"); });
@@ -655,10 +655,10 @@ function writeUrl() {
   const q = new URLSearchParams();
   for (const [k, key] of Object.entries(URLKEYS)) if (inp[key] != null && inp[key] !== "" && inp[key] !== DEFAULT_INPUTS[key]) q.set(k, inp[key]);
   const l = Object.entries(inp.levers || {}).filter(([k, v]) => v).map(([k]) => k).join(","); if (l) q.set("l", l);
-  if (mode === "engineer") q.set("m", "e");
+  q.set("m", mode === "engineer" ? "e" : "b"); // always present once a plan is built, so the link reopens the plan and not the welcome screen
   if (debug) q.set("debug", "1");
-  const cur = new URLSearchParams(location.search); for (const k of ["v", "proj", "view", "al", "asof"]) if (cur.has(k)) q.set(k, cur.get(k)); // the long-lead view's own keys
-  history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+  const cur = new URLSearchParams(location.search); for (const k of ["proj", "view", "al", "asof"]) if (cur.has(k)) q.set(k, cur.get(k)); // the long-lead part's own keys
+  history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
 }
 
 // test hooks

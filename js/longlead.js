@@ -1,14 +1,13 @@
-// Long-lead risk: the procurement view of a project. An addition on top of the planner; it reads the planner's
-// pack and plan through window.TTFT and its own dated file, data/longlead.json. Nothing here changes the planner.
+// Long-lead equipment: the procurement part of the planner. It reads the plan and the data pack through
+// window.TTFT (packages and public projects live in the pack) and never changes the plan itself.
 import { plan, DEFAULT_INPUTS, addMonths, fmtMonth } from "./model.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const HASH0 = location.hash; // read before the planner rewrites the address
 const DAY = 86400000, WEEK = 7 * DAY, W_PER_M = 52.1775 / 12;
-const KEEP = ["v", "proj", "view", "al", "asof"]; // url keys this view owns
 const VIEWS = { supply: "Supply chain", project: "Project team", exec: "Executive" };
 const PLAN_ID = "your-plan";
-const PLAN_TASKS = { lpt: "lpt", switchgear: "mv_swgr", genset: "genset", chiller: "chiller", reject: "drycooler", cdu: "cdu", fanwall: "fanwall" };
 
 let D = null, FEEDS = null, booted = false;
 const S = { proj: PLAN_ID, view: "supply", allow: {}, lines: [], example: false };
@@ -22,21 +21,24 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const fd = (d) => `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
 const fmy = (d) => `${MON[d.getMonth()]} ${d.getFullYear()}`;
-const addW = (d, w) => new Date(d.getTime() + w * WEEK);
-const addD = (d, n) => new Date(d.getTime() + n * DAY);
-const weeks = (a, b) => (b - a) / WEEK;
-const ymToDate = (ym, months) => { const [y, m] = ym.split("-").map(Number); const whole = Math.floor(months); const d = new Date(y, m - 1 + whole, 1, 12); return addD(d, Math.round((months - whole) * 30.44)); };
+// whole calendar days, so a daylight-saving hour never shifts a date or a week count
+const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + Math.round(n)); return x; };
+const addW = (d, w) => addD(d, w * 7);
+const days = (a, b) => Math.round((b - a) / DAY);
+const weeks = (a, b) => days(a, b) / 7;
+// same month rounding as the planner (addMonths), so an exported date always falls in the month shown on screen
+const ymToDate = (ym, months) => { const [y, m] = addMonths(ym, months).split("-").map(Number); return new Date(y, m - 1, 1, 12); };
 const wk = (n) => `${Math.abs(Math.round(n))} ${Math.abs(Math.round(n)) === 1 ? "week" : "weeks"}`;
 const money = (m) => m >= 1000 ? `$${(m / 1000).toFixed(2)}B` : m >= 100 ? `$${m.toFixed(0)}M` : `$${m.toFixed(1)}M`;
 const fread = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) ? fd(pd(s)) : s;
-const short = (n) => n.split(",")[0];
+const short = (n) => n.split(/,| \(/)[0];
 
 // ---------------------------------------------------------------------------------------------------------
 // the register: one row per long-lead package
 // ---------------------------------------------------------------------------------------------------------
 function project() { return S.proj === PLAN_ID ? null : D.projects.find(p => p.id === S.proj) || null; }
-function src(id) { return D.sources[id]; }
-function srcTip(id, quote) { const s = src(id); return `${quote ? `"${quote}" ` : ""}${s.publisher}, ${s.title}. Published ${s.published}; read ${fread(s.read)}.`; }
+function val(id) { return window.TTFT.pack.byId.get(id); }
+function srcTip(id) { const v = val(id); return `${v.quote ? `"${v.quote}" ` : ""}${v.publisher}, ${v.source_title}. Published ${v.published}; read ${fread(v.accessed)}.`; }
 function tip(kind, text, label) { return ` <button type="button" class="tag ${kind} has-tip" data-tip="${esc(text)}">${label || kind}</button>`; }
 
 // commissioning allowance before handover, in weeks: the planner's own Level 3 to Level 5 durations for a 100 MW hall
@@ -51,21 +53,21 @@ function buildRegister() {
   const today = asOf(); const p = project();
   if (p) {
     const delivery = pd(p.delivery.date), al = allowance(p), ros = addW(delivery, -al), left = weeks(today, ros);
-    const rows = D.lead_times.map(L => {
-      const pub = p.public_status[L.id];
+    const rows = D.packages.map(L => {
+      const pub = L.group === "Power" ? p.public_status.power : null;
       const mHi = left - L.high, mLo = left - L.low;
       const status = pub ? "public" : mLo < 0 ? "order" : mHi < 0 ? "closing" : "open";
-      return { id: L.id, name: L.package, group: L.group, low: L.low, high: L.high, open: !!L.open_high, lead: L, need: ros, orderBy: addW(ros, -L.high), orderLast: addW(ros, -L.low), margin: mHi, marginLo: mLo, status, pub };
+      return { id: L.id, name: L.name, group: L.group, low: L.low, high: L.high, open: !!L.open_high, lead: L, need: ros, orderBy: addW(ros, -L.high), orderLast: addW(ros, -L.low), margin: mHi, marginLo: mLo, status, pub };
     });
     return { kind: "public", p, today, delivery, al, ros, left, rows, rentWeek: p.contract_busd * 1000 / p.term_years / 52.1775, title: p.name };
   }
   const R = window.TTFT.plan, inp = R.inputs;
   const rows = R.tasks.filter(t => t.lead).map(t => {
-    const L = D.lead_times.find(x => x.id === PLAN_TASKS[t.id]) || null;
+    const L = D.packages.find(x => x.task === t.id) || null;
     const order = ymToDate(inp.start, t.es), arrive = ymToDate(inp.start, t.ef), need = ymToDate(inp.start, t.ef + t.float);
     const lab = { order: fmtMonth(addMonths(inp.start, t.es)), arrive: fmtMonth(addMonths(inp.start, t.ef)), need: fmtMonth(addMonths(inp.start, t.ef + t.float)) };
     const fl = t.float * W_PER_M, tenant = t.id === "gpulead";
-    const status = tenant ? "tenant" : t.critical ? "critical" : fl < 13 ? "tight" : "float";
+    const status = tenant ? "tenant" : t.critical ? "critical" : fl < 0.5 ? "gate" : fl < 13 ? "tight" : "float";
     return { id: t.id, name: t.label.replace(/, order and lead time$/, "").replace(/ order and allocation$/, ""), group: t.stage, weeksLead: t.months * W_PER_M, lead: L, order, arrive, need, lab, float: fl, status, critical: t.critical, tenant };
   });
   const live = ymToDate(inp.start, R.firstToken);
@@ -74,7 +76,7 @@ function buildRegister() {
 
 const STATUS = {
   public: ["st-pub", "Public record"], order: ["st-red", "Must already be on order"], closing: ["st-amber", "Order window closing"], open: ["st-green", "Can still be ordered"],
-  critical: ["st-red", "Critical, no float"], tight: ["st-amber", "Tight"], float: ["st-green", "Has float"], tenant: ["st-pub", "Tenant's order"],
+  critical: ["st-red", "Critical, no float"], tight: ["st-amber", "Tight"], gate: ["st-amber", "Gates full power"], float: ["st-green", "Has float"], tenant: ["st-pub", "Tenant's order"],
 };
 function chip(k, extra) { const [c, t] = STATUS[k]; return `<span class="chip ${c}">${t}${extra ? `<i>${esc(extra)}</i>` : ""}</span>`; }
 
@@ -98,7 +100,7 @@ function exampleLines(reg) {
 function lineCalc(l, reg) {
   const today = reg.today, po = pd(l.po_date), promised = pd(l.promised_ex_works), forecast = pd(l.forecast_ex_works), transit = Number(l.transit_days) || 0;
   const need = l.need_on_site ? pd(l.need_on_site) : (reg.rows.find(r => r.id === l.package) || {}).need || reg.delivery;
-  const arrive = addD(forecast, transit), floatD = Math.round((need - arrive) / DAY), slipD = Math.round((forecast - promised) / DAY);
+  const arrive = addD(forecast, transit), floatD = days(arrive, need), slipD = days(promised, forecast);
   const stage = today < po ? "To order" : today < addD(forecast, -21) ? "In manufacture" : today < forecast ? "Factory test" : today < arrive ? "In transit" : "On site";
   const rag = floatD < 0 ? "red" : floatD < 28 ? "amber" : "green";
   return { ...l, need, arrive, floatD, slipD, stage, rag, exposure: floatD < 0 ? (-floatD / 7) * reg.rentWeek : 0 };
@@ -130,24 +132,35 @@ function importCsv(text) {
 // ---------------------------------------------------------------------------------------------------------
 function render() {
   if (!D || !window.TTFT || !window.TTFT.plan) return;
+  renderFeeds();
+  if (!window.TTFT.built) return;
+  renderBeginner();
+  if (window.TTFT.mode !== "engineer") return;
   const reg = buildRegister(), calc = S.lines.map(l => lineCalc(l, reg));
   const sel = $("#ll-proj"); if (sel.value !== S.proj) sel.value = S.proj;
   for (const b of document.querySelectorAll("#ll-view button")) b.setAttribute("aria-pressed", String(b.dataset.v === S.view));
-  $("#view-longlead").dataset.view = S.view;
+  $("#orders").dataset.view = S.view;
   $("#ll-asof").textContent = `As of ${fd(reg.today)}`;
-  renderFacts(reg); renderKpis(reg, calc); renderRegister(reg); renderLines(reg, calc); renderSuppliers(calc); renderBrief(reg, calc); renderFeeds();
+  renderFacts(reg); renderKpis(reg, calc); renderRegister(reg); renderLines(reg, calc); renderSuppliers(calc); renderBrief(reg, calc);
+}
+
+// Beginner: the three orders that leave the least room, in plain words, always for the plan on screen
+function renderBeginner() {
+  const keep = S.proj; S.proj = PLAN_ID; const reg = buildRegister(); S.proj = keep;
+  const rows = reg.rows.filter(r => !r.tenant).sort((a, b) => a.float - b.float).slice(0, 3);
+  $("#ll-beg-list").innerHTML = rows.map(r => `<li><b>${esc(r.name)}</b><span>Order by ${r.lab.order}. ${r.critical ? "No spare time: every week it is late moves the first-output date by a week." : r.status === "gate" ? "No spare time against full power: a late delivery moves the date the whole site has grid power, though not first output." : `It arrives ${r.lab.arrive} and is needed by ${r.lab.need}, so it can slip ${wk(r.float)} before the date moves.`}</span></li>`).join("");
 }
 
 function renderFacts(reg) {
   const el = $("#ll-facts");
   if (reg.kind === "public") { const p = reg.p;
     el.innerHTML = `<div class="card-h"><div><p class="eyebrow">Project</p><h3>${esc(p.name)}</h3></div><span class="ll-where">${esc(p.where)}</span></div>
-      <dl class="ll-dl">${p.facts.map(f => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}${tip("sourced", srcTip(f.source, f.quote), "source")}</dd></div>`).join("")}</dl>
-      <p class="note">Public facts only, each read from a ${esc(p.developer.split(",")[0])} release on ${esc(fread(D.read))}. The dates and risks below are worked out from those facts and market lead times. They are not ${esc(p.developer.split(",")[0])}'s own schedule or order data, and this page is independent of the company.</p>`;
+      <dl class="ll-dl">${p.facts.map(f => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}${tip("sourced", srcTip(f.id), "source")}</dd></div>`).join("")}</dl>
+      <p class="note">Public facts only, each read on ${esc(fread(val(p.facts[0].id).accessed))} from a release by ${esc(D.developerNote)}. The dates and risks below are worked out from those facts and market lead times. They are not ${esc(p.developer)}'s own schedule or order data, and this page is independent of the company.</p>`;
   } else { const i = reg.R.inputs;
-    el.innerHTML = `<div class="card-h"><div><p class="eyebrow">Project</p><h3>Your plan from the Planner tab</h3></div><span class="ll-where">${i.mw} MW of IT load, ${esc(i.state)}</span></div>
+    el.innerHTML = `<div class="card-h"><div><p class="eyebrow">Project</p><h3>Your plan</h3></div><span class="ll-where">${i.mw} MW of IT load, ${esc(i.state)}</span></div>
       <dl class="ll-dl"><div><dt>Project start</dt><dd>${fmy(ymToDate(i.start, 0))}</dd></div><div><dt>First token</dt><dd>${reg.liveLab}${tip("derived", "The end of the planner's critical path for these inputs.")}</dd></div><div><dt>Orders released</dt><dd>When the design is half done${tip("derived", "The planner releases long-lead orders from the basis of design, half way through the design package.")}</dd></div></dl>
-      <p class="note">Order, arrival and need dates come straight from the planner's critical path, so this table and the Gantt chart always agree. Change the plan on the Planner tab and this view follows.</p>`;
+      <p class="note">Order, arrival and need dates come straight from the critical path above, so this table and the Gantt chart always agree. Change a step and build again, and this part follows.</p>`;
   }
 }
 
@@ -165,10 +178,10 @@ function renderKpis(reg, calc) {
   }
   cells.push(["Order lines late against need", calc.length ? `${late.length} of ${calc.length}` : "No orders loaded", calc.length ? (late.length ? `Worst is ${wk(worst / 7)} late` : "Every line arrives before it is needed") : "Load a CSV or the example rows"]);
   cells.push(["Rent at risk per week of delay", money(reg.rentWeek), reg.kind === "public" ? "Contract value over the base term, per week" : "Planner rent a year, per week"]);
-  el.innerHTML = cells.map(([a, b, c], i) => `<div><span>${esc(a)}${i === 3 ? tip("derived", reg.kind === "public" ? `$${reg.p.contract_busd} billion over ${reg.p.term_years} years, divided by 52.18 weeks a year. It is the average over the term, with the 3% yearly escalator inside it, so first-year rent is lower.` : "The planner's rent a year for this plan, divided by 52.18.") : ""}</span><b>${esc(b)}</b><em>${esc(c)}</em></div>`).join("");
+  el.innerHTML = cells.map(([a, b, c], i) => `<div><span>${esc(a)}${i === 3 ? tip("derived", reg.kind === "public" ? `$${reg.p.contract_busd.toFixed(1)} billion over ${reg.p.term_years} years, divided by 52.18 weeks a year. It is the average over the term, with the 3% yearly escalator inside it, so first-year rent is lower.` : "The planner's rent a year for this plan, divided by 52.18.") : ""}</span><b>${esc(b)}</b><em>${esc(c)}</em></div>`).join("");
 }
 
-function leadCell(r) { const L = r.lead; if (!L) return ""; return `${L.low} to ${L.high}${L.open_high ? "+" : ""} wk${tip("sourced", srcTip(L.source, L.quote) + (L.note ? " " + L.note : ""), "source")}`; }
+function leadCell(r) { const L = r.lead; if (!L) return ""; return `${L.low} to ${L.high}${L.open_high ? "+" : ""} wk${tip("sourced", srcTip(L.value), "source")}`; }
 
 function renderRegister(reg) {
   const head = $("#ll-reg-head"), body = $("#ll-reg"), tl = $("#ll-timeline"), al = $("#ll-allow");
@@ -180,8 +193,8 @@ function renderRegister(reg) {
     let g = "";
     body.innerHTML = reg.rows.map(r => { const grp = r.group !== g ? `<tr class="grp"><td colspan="5">${esc(g = r.group)}</td></tr>` : "";
       const mar = r.status === "public" ? "" : r.margin >= 0 ? `${wk(r.margin)} spare` : r.marginLo >= 0 ? `0 to ${wk(r.marginLo)} spare` : `${wk(-r.marginLo)} to ${wk(-r.margin)} short`;
-      return `${grp}<tr><td>${esc(r.name)}</td><td>${leadCell(r)}</td><td>${r.status === "public" ? "" : `${fd(r.orderBy)}<span class="rg2">to ${fd(r.orderLast)}</span>`}</td><td class="r">${mar}</td><td>${chip(r.status)}${r.pub ? `<span class="rg2">${esc(r.pub.text)}${tip("sourced", srcTip(r.pub.source), "source")}</span>` : ""}</td></tr>`; }).join("");
-    $("#ll-reg-note").innerHTML = `Latest order date is the required-on-site date less the lead time, at the long and the short end of the range. Margin is the time left today against that range. "Must already be on order" is not a claim that anything is late: it says the package cannot be bought new at market lead times and still arrive, so it is on order, reserved or in stock. Lead times were read on ${esc(fread(D.read))}.`;
+      return `${grp}<tr><td>${esc(r.name)}</td><td>${leadCell(r)}</td><td>${r.status === "public" ? "" : `${fd(r.orderBy)}<span class="rg2">to ${fd(r.orderLast)}</span>`}</td><td class="r">${mar}</td><td>${chip(r.status)}${r.pub ? `<span class="rg2">${esc(r.pub.text)}${tip("sourced", srcTip(r.pub.fact), "source")}</span>` : ""}</td></tr>`; }).join("");
+    $("#ll-reg-note").innerHTML = `Latest order date is the required-on-site date less the lead time, at the long and the short end of the range. Margin is the time left today against that range. "Must already be on order" is not a claim that anything is late: it says the package cannot be bought new at market lead times and still arrive, so it is on order, reserved or in stock. Lead times were read on ${esc(D.readLabel)}.`;
     // timeline
     const t0 = Math.min(reg.today, ...reg.rows.filter(r => r.status !== "public").map(r => +r.orderBy)) - 3 * WEEK, t1 = +reg.delivery + 3 * WEEK, pos = (d) => `${(100 * (d - t0) / (t1 - t0)).toFixed(2)}%`;
     tl.innerHTML = `<div class="tl-axis"><span class="tl-today" style="left:${pos(+reg.today)}"><i>Today</i></span><span class="tl-ros" style="left:${pos(+reg.ros)}"><i>On site</i></span><span class="tl-del" style="left:${pos(+reg.delivery)}"><i>${esc(reg.p.delivery.quarter)}</i></span></div>` +
@@ -191,8 +204,8 @@ function renderRegister(reg) {
     $("#ll-regwrap").hidden = false;
     al.hidden = true; tl.hidden = true;
     head.innerHTML = `<tr><th>Package</th><th>Lead time</th><th>Order by</th><th>Arrives</th><th>Needed by</th><th class="r">Float</th><th>Status</th></tr>`;
-    body.innerHTML = reg.rows.map(r => `<tr><td>${esc(r.name)}</td><td>${Math.round(r.weeksLead)} wk${tip("derived", "The planner's lead time for this package, from its data pack (see Data & Sources)." + (r.lead ? ` Market range read ${fread(D.read)}: ${r.lead.low} to ${r.lead.high}${r.lead.open_high ? "+" : ""} weeks (${src(r.lead.source).publisher}).` : ""))}</td><td>${r.lab.order}</td><td>${r.lab.arrive}</td><td>${r.lab.need}</td><td class="r">${r.critical ? "None" : wk(r.float)}</td><td>${chip(r.status)}</td></tr>`).join("");
-    $("#ll-reg-note").textContent = "Float is how long a package can slip before it moves first token. Tight means under 13 weeks, about one quarter. The tenant's accelerator order is shown because it gates first token, but it is not the developer's purchase.";
+    body.innerHTML = reg.rows.map(r => `<tr><td>${esc(r.name)}</td><td>${Math.round(r.weeksLead)} wk${tip("derived", r.id === "switchgear" ? "The longer of the switchgear and UPS lead times in the data pack, since both feed the electrical fit-out (see Data & Sources)." : r.tenant ? "Our assumption, labelled in the data pack: no public allocation lead time exists for these racks." : "The lead time for this package in the data pack (see Data & Sources)." + (r.lead && r.id !== "lpt" ? ` Range: ${r.lead.low} to ${r.lead.high}${r.lead.open_high ? "+" : ""} weeks (${val(r.lead.value).publisher}), read ${fread(val(r.lead.value).accessed)}.` : ""), r.tenant ? "assumption" : "derived")}</td><td>${r.lab.order}</td><td>${r.lab.arrive}</td><td>${r.lab.need}</td><td class="r">${r.critical || r.status === "gate" ? "None" : wk(r.float)}</td><td>${chip(r.status)}</td></tr>`).join("");
+    $("#ll-reg-note").textContent = "Float is how long a package can slip before it moves first token. Tight means under 13 weeks, about one quarter." + (reg.rows.some(r => r.status === "gate") ? " \"Gates full power\" marks a package that does not hold first token in this plan, because onsite power serves the first racks, but that sets the date the whole site has grid power." : "") + " The tenant's accelerator order is shown because it gates first token, but it is not the developer's purchase.";
   }
 }
 
@@ -219,13 +232,14 @@ function briefText(reg, calc) {
   const out = []; const late = calc.filter(l => l.rag === "red").sort((a, b) => a.floatD - b.floatD), amber = calc.filter(l => l.rag === "amber");
   out.push(`Long-lead brief: ${reg.title}. As of ${fd(reg.today)}.`);
   if (reg.kind === "public") { const p = reg.p, must = reg.rows.filter(r => r.status === "order"), closing = reg.rows.filter(r => r.status === "closing"), open = reg.rows.filter(r => r.status === "open");
-    out.push(`Target: ${p.delivery.label.toLowerCase()} in ${p.delivery.quarter} (public), ${Math.max(0, Math.round(weeks(reg.today, reg.delivery)))} weeks away. With ${reg.al} weeks allowed for commissioning, equipment is required on site by ${fd(reg.ros)}.`);
-    out.push(`At market lead times read on ${fread(D.read)}, ${must.length} of ${must.length + closing.length + open.length} packages can no longer be bought new and arrive in time, so they have to be on order, reserved or in stock already${must.length ? `: ${must.slice(0, 4).map(r => short(r.name)).join("; ")}${must.length > 4 ? "; and others" : ""}` : ""}.`);
+    out.push(`Target: ${(p.delivery.label[0].toLowerCase() + p.delivery.label.slice(1))} in ${p.delivery.quarter} (public), ${Math.max(0, Math.round(weeks(reg.today, reg.delivery)))} weeks away. With ${reg.al} weeks allowed for commissioning, equipment is required on site by ${fd(reg.ros)}.`);
+    out.push(`At market lead times read on ${D.readLabel}, ${must.length} of ${must.length + closing.length + open.length} packages can no longer be bought new and arrive in time, so they have to be on order, reserved or in stock already${must.length ? `: ${must.slice(0, 4).map(r => short(r.name)).join("; ")}${must.length > 4 ? "; and others" : ""}` : ""}.`);
     if (closing.length) out.push(`Order window closing: ${closing.map(r => `${short(r.name)} (order by ${fd(r.orderLast)} at the latest)`).join("; ")}.`);
     if (open.length) out.push(`Can still be ordered: ${open.map(r => `${short(r.name)} (${wk(r.margin)} spare)`).join("; ")}.`);
   } else { const crit = reg.rows.filter(r => r.critical), tight = reg.rows.filter(r => r.status === "tight");
     out.push(`First token ${reg.liveLab}, ${reg.R.firstToken.toFixed(1)} months from start.`);
     out.push(crit.length ? `On the critical path: ${crit.map(r => `${r.name} (order by ${r.lab.order})`).join("; ")}.` : "No equipment package is on the critical path for this plan.");
+    const gate = reg.rows.filter(r => r.status === "gate"); if (gate.length) out.push(`Gates full power, no float: ${gate.map(r => `${r.name} (order by ${r.lab.order})`).join("; ")}.`);
     if (tight.length) out.push(`Under a quarter of float: ${tight.map(r => `${r.name} (${wk(r.float)})`).join("; ")}.`);
   }
   if (calc.length) {
@@ -247,19 +261,25 @@ function renderFeeds() {
   const card = $("#ll-feeds-card"); if (!FEEDS || !FEEDS.series || !FEEDS.series.length) { card.hidden = true; return; }
   card.hidden = false;
   $("#ll-feeds").innerHTML = FEEDS.series.map(s => `<tr><td>${esc(s.label)}<span class="rg2">${esc(s.id)}</span></td><td class="r">${s.latest.value.toFixed(1)}${s.latest.preliminary ? tip("", "Preliminary: the Bureau of Labor Statistics revises each index for up to four months.", "prelim") : ""}</td><td>${esc(s.latest.period)}</td><td class="r">${s.yoy_pct > 0 ? "+" : ""}${s.yoy_pct.toFixed(1)}%</td></tr>`).join("");
-  $("#ll-feeds-note").innerHTML = `US Bureau of Labor Statistics, the federal statistics agency, producer price indexes by industry (not seasonally adjusted). Fetched ${esc(fread(FEEDS.fetched))} (UTC) from the public API by <code>scripts/refresh_feeds.py</code>; a scheduled GitHub Action re-runs it each week and commits the file only when a figure changes. A price index is not a lead time, but both move with the same order books.`;
+  $("#ll-feeds-note").innerHTML = `US Bureau of Labor Statistics, the federal statistics agency, producer price indexes by industry (not seasonally adjusted). Fetched ${esc(fread(FEEDS.fetched))} (UTC) from the public API by <code>scripts/refresh_feeds.py</code>; a scheduled GitHub Action re-runs it each week and commits <a href="data/feeds.json">data/feeds.json</a> only when a figure changes. A price index is not a lead time, but both move with the same order books.`;
 }
 
 // ---------------------------------------------------------------------------------------------------------
 // url, exports, wiring
 // ---------------------------------------------------------------------------------------------------------
-function active() { return !$("#view-longlead").hidden; }
+function active() { return !!window.TTFT.built && window.TTFT.mode === "engineer" && !$("#view-planner").hidden; }
+function ownParams(q) {
+  if (S.proj !== PLAN_ID) q.set("proj", S.proj); else q.delete("proj");
+  if (S.view !== "supply") q.set("view", S.view); else q.delete("view");
+  const p = project(); if (p && S.allow[p.id] != null) q.set("al", S.allow[p.id]); else q.delete("al");
+  q.delete("v"); return q;
+}
 function writeUrl() {
-  const q = new URLSearchParams(location.search);
-  if (active()) { q.set("v", "longlead"); q.set("proj", S.proj); if (S.view !== "supply") q.set("view", S.view); else q.delete("view"); const p = project(); if (p && S.allow[p.id] != null) q.set("al", S.allow[p.id]); else q.delete("al"); }
-  else for (const k of KEEP) if (k !== "asof") q.delete(k);
+  if (!window.TTFT.built) return;
+  const q = ownParams(new URLSearchParams(location.search));
   history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
 }
+function viewLink() { const q = ownParams(new URLSearchParams(location.search)); q.set("m", "e"); return `${location.origin}${location.pathname}?${q}#orders`; }
 function readUrl() {
   const q = new URLSearchParams(location.search);
   const pr = q.get("proj"); if (pr && (pr === PLAN_ID || D.projects.some(p => p.id === pr))) S.proj = pr;
@@ -271,17 +291,17 @@ let toastT = 0; function toast(msg) { const t = $("#toast"); t.textContent = msg
 async function copy(text, done) { try { await navigator.clipboard.writeText(text); toast(done); } catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast(done); } catch (e2) { toast("Copy is blocked in this browser"); } ta.remove(); } }
 function registerCsv(reg) {
   const rows = reg.kind === "public"
-    ? [["project", "package", "group", "lead_weeks_low", "lead_weeks_high", "required_on_site", "latest_order_at_long_lead", "latest_order_at_short_lead", "margin_weeks_at_long_lead", "status", "lead_time_source", "lead_time_read"], ...reg.rows.map(r => [reg.title, r.name, r.group, r.low, r.high, iso(r.need), r.status === "public" ? "" : iso(r.orderBy), r.status === "public" ? "" : iso(r.orderLast), r.status === "public" ? "" : Math.round(r.margin), STATUS[r.status][1], src(r.lead.source).url, src(r.lead.source).read])]
+    ? [["project", "package", "group", "lead_weeks_low", "lead_weeks_high", "required_on_site", "latest_order_at_long_lead", "latest_order_at_short_lead", "margin_weeks_at_long_lead", "status", "lead_time_source", "lead_time_read"], ...reg.rows.map(r => [reg.title, r.name, r.group, r.low, r.high, iso(r.need), r.status === "public" ? "" : iso(r.orderBy), r.status === "public" ? "" : iso(r.orderLast), r.status === "public" ? "" : Math.round(r.margin), STATUS[r.status][1], val(r.lead.value).source_url, val(r.lead.value).accessed])]
     : [["project", "package", "lead_weeks", "order_by", "arrives", "needed_by", "float_weeks", "status"], ...reg.rows.map(r => [reg.title, r.name, Math.round(r.weeksLead), iso(r.order), iso(r.arrive), iso(r.need), Math.round(r.float), STATUS[r.status][1]])];
   return rows.map(r => r.map(csvCell).join(",")).join("\n") + "\n";
 }
 function linesCsv() { const ls = S.lines.length ? S.lines : [{ line: "PO-0001", package: "mv_swgr", description: "Medium-voltage switchgear, lineup A", supplier: "Supplier name", po_date: "2026-01-15", promised_ex_works: "2027-02-01", forecast_ex_works: "2027-02-15", transit_days: 14, need_on_site: "2027-04-01" }]; return [LINE_COLS, ...ls.map(l => LINE_COLS.map(c => l[c] ?? ""))].map(r => r.map(csvCell).join(",")).join("\n") + "\n"; }
 
-function setProject(id) { S.proj = id; loadLines(); if (S.proj === PLAN_ID && !S.lines.length && stored() == null) { S.lines = exampleLines(buildRegister()); S.example = true; } render(); writeUrl(); }
+function setProject(id) { S.proj = id; loadLines(); if (S.proj === PLAN_ID && (S.example || (!S.lines.length && stored() == null)) && window.TTFT.built) { S.lines = exampleLines(buildRegister()); S.example = true; } render(); writeUrl(); }
 
 function bind() {
   const sel = $("#ll-proj");
-  sel.innerHTML = `<option value="${PLAN_ID}">Your plan, from the Planner tab</option><optgroup label="Public projects, modelled from public facts">${D.projects.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.developer.split(",")[0])})</option>`).join("")}</optgroup>`;
+  sel.innerHTML = `<option value="${PLAN_ID}">Your plan, from the steps above</option><optgroup label="Public projects, modelled from public facts">${D.projects.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.developer)})</option>`).join("")}</optgroup>`;
   sel.addEventListener("change", () => setProject(sel.value));
   $("#ll-view").addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (!b) return; S.view = b.dataset.v; render(); writeUrl(); });
   $("#ll-al").addEventListener("input", () => { const p = project(); if (!p) return; S.allow[p.id] = Number($("#ll-al").value); if (S.example) S.lines = exampleLines(buildRegister()); render(); writeUrl(); });
@@ -296,23 +316,30 @@ function bind() {
   $("#ll-copy").addEventListener("click", () => { const reg = buildRegister(); copy(briefText(reg, S.lines.map(l => lineCalc(l, reg))), "Brief copied"); });
   $("#ll-prompt").addEventListener("click", () => { const reg = buildRegister(), calc = S.lines.map(l => lineCalc(l, reg));
     copy(`You are helping a supply chain team write this week's long-lead risk report for a data center project. Use only the data below. Write a short report for the project team: what changed, the three lines to act on and why, and one question for each supplier that is slipping. Do not invent dates, suppliers or numbers. Say plainly where the data is modelled or is an example.\n\nDATA (JSON):\n${JSON.stringify(briefData(reg, calc), null, 1)}`, "Prompt and data copied"); });
-  $("#ll-link").addEventListener("click", () => { writeUrl(); copy(location.href, "Link to this view copied"); });
-  $("#ll-entry").addEventListener("click", () => window.TTFT.showTab("longlead"));
-  document.addEventListener("ttft:tab", (e) => { if (e.detail === "longlead") { render(); } writeUrl(); });
-  document.addEventListener("ttft:plan", () => { if (active()) { if (S.proj === PLAN_ID && S.example) S.lines = exampleLines(buildRegister()); render(); } });
+  $("#ll-link").addEventListener("click", () => { writeUrl(); copy(viewLink(), "Link to this view copied"); });
+  const refresh = () => { if (!window.TTFT.built) return; if (S.proj === PLAN_ID && S.example) S.lines = exampleLines(buildRegister()); else if (S.proj === PLAN_ID && !S.lines.length && stored() == null) { S.lines = exampleLines(buildRegister()); S.example = true; } render(); };
+  document.addEventListener("ttft:plan", refresh);
+  document.addEventListener("ttft:results", () => { refresh(); writeUrl(); });
 }
 
+function fromPack() {
+  const P = window.TTFT.pack, j = P.json;
+  if (!Array.isArray(j.packages) || !Array.isArray(j.projects)) throw new Error("the data pack has no long-lead packages");
+  const packages = j.packages.map(p => { const v = P.byId.get(p.value); if (!v) throw new Error(`missing pack value ${p.value}`); return { id: p.id, name: p.name, group: p.trade, task: p.task || null, value: p.value, low: v.weeks_low, high: v.weeks_high, open_high: !!v.weeks_open }; });
+  const reads = [...new Set(packages.map(p => P.byId.get(p.value).accessed))].sort();
+  return { packages, projects: j.projects, developerNote: j.developer_note || "the developer", readLabel: reads.length === 1 ? fread(reads[0]) : `${fread(reads[0])} to ${fread(reads[reads.length - 1])}` };
+}
 async function boot() {
   if (booted) return; booted = true;
-  try {
-    const [a, b] = await Promise.all([fetch("data/longlead.json", { cache: "no-cache" }), fetch("data/feeds.json", { cache: "no-cache" }).catch(() => null)]);
-    if (!a.ok) throw new Error("long-lead data missing");
-    D = await a.json(); FEEDS = b && b.ok ? await b.json() : null;
-  } catch (e) { console.error(e); $("#ll-error").hidden = false; return; }
+  try { D = fromPack(); } catch (e) { console.error(e); $("#ll-error").hidden = false; $("#ll-beg").hidden = true; return; }
+  try { const b = await fetch("data/feeds.json", { cache: "no-cache" }); FEEDS = b.ok ? await b.json() : null; } catch (e) { FEEDS = null; }
   readUrl(); bind(); loadLines();
-  if (S.proj === PLAN_ID && !S.lines.length && stored() == null) { S.lines = exampleLines(buildRegister()); S.example = true; }
-  window.TTFT.longlead = { get state() { return S; }, get data() { return D; }, register: buildRegister, brief: () => { const reg = buildRegister(); return briefText(reg, S.lines.map(l => lineCalc(l, reg))); }, lines: () => { const reg = buildRegister(); return S.lines.map(l => lineCalc(l, reg)); }, setProject, ready: true };
-  if (new URLSearchParams(location.search).get("v") === "longlead") window.TTFT.showTab("longlead");
+  window.TTFT.longlead = { get state() { return S; }, get data() { return D; }, register: buildRegister, brief: () => { const reg = buildRegister(); return briefText(reg, S.lines.map(l => lineCalc(l, reg))); }, lines: () => { const reg = buildRegister(); return S.lines.map(l => lineCalc(l, reg)); }, setProject, viewLink, ready: true };
+  render();
+  // example rows are always rebuilt from the plan on screen, never reused from an earlier plan
+  if (window.TTFT.built) { if (S.proj === PLAN_ID && (S.example || (!S.lines.length && stored() == null))) { S.lines = exampleLines(buildRegister()); S.example = true; } render(); }
+  const q = new URLSearchParams(location.search);
+  if (HASH0 === "#orders" || location.hash === "#orders" || q.has("proj") || q.has("view") || q.get("v") === "longlead") { if (window.TTFT.mode !== "engineer") window.TTFT.setMode("engineer"); setTimeout(() => { const o = $("#orders"); if (o && o.offsetParent) o.scrollIntoView({ block: "start" }); }, 400); }
   document.dispatchEvent(new Event("ttft:longlead"));
 }
 if (window.TTFT && window.TTFT.ready) boot(); else document.addEventListener("ttft:ready", boot);

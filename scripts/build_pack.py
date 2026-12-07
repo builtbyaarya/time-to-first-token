@@ -17,14 +17,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "data" / "research"
-VERSION = "2026.11.13"
+VERSION = "2026.12.06"
 ACCESSED = "2026-10-24"     # read date of the values first collected on 24 Oct 2026
 ACCESSED_RUNA = "2026-11-11"  # read date of the lease, cooling and construction-cost values added on 11 Nov 2026
 ACCESSED_RUNB = "2026-11-13"  # read date of the climate, cooling-plant, lead-time and rack values added on 13 Nov 2026
 FIRST_VERSION = "2026.10.24"
+ACCESSED_DEC = "2026-12-06"   # read date of the lead-time, lease, price and project values re-read or added on 6 Dec 2026
 
 research = {}
-for f in ["pack_power.json", "pack_schedule.json", "pack_cost.json", "pack_lease_cooling.json", "pack_runb.json"]:
+for f in ["pack_power.json", "pack_schedule.json", "pack_cost.json", "pack_lease_cooling.json", "pack_runb.json", "pack_dec.json"]:
     for v in json.load(open(RES / f))["values"]:
         research[v["id"]] = v
 
@@ -95,8 +96,8 @@ ISO_OF = {}
 for code, name, metro, iso, note in STATES:
     ISO_OF[code] = iso.split(" ")[0].split("/")[0]
     put(f"iso__{code}", f"Grid region, {name}", "interconnection", 0, "", "sourced", code, (f"grid_region_{code.lower()}",), text=iso, note=f"Balancing authority or ISO for {metro}. {note}")
-    put(f"industrial_price_c_per_kwh__{code}", f"Industrial electricity price, {name}", "energy", src(f"elec_price_industrial_cents_kwh_{code.lower()}")["value"], "cents per kWh", "sourced", code, (f"elec_price_industrial_cents_kwh_{code.lower()}",), note="EIA Electric Power Monthly, August 2026, preliminary.")
-put("industrial_price_c_per_kwh", "Industrial electricity price, US average", "energy", src("elec_price_industrial_cents_kwh_us")["value"], "cents per kWh", "sourced", "US", ("elec_price_industrial_cents_kwh_us",), note="EIA Electric Power Monthly, August 2026, preliminary.")
+    put(f"industrial_price_c_per_kwh__{code}", f"Industrial electricity price, {name}", "energy", src(f"elec_price_industrial_cents_kwh_{code.lower()}")["value"], "cents per kWh", "sourced", code, (f"elec_price_industrial_cents_kwh_{code.lower()}",), note="EIA Electric Power Monthly, September 2026, preliminary.")
+put("industrial_price_c_per_kwh", "Industrial electricity price, US average", "energy", src("elec_price_industrial_cents_kwh_us")["value"], "cents per kWh", "sourced", "US", ("elec_price_industrial_cents_kwh_us",), note="EIA Electric Power Monthly, September 2026, preliminary.")
 
 # ---------------------------------------------------------------------------------------------------------
 # land and permits
@@ -145,8 +146,8 @@ put("gas_supply_months", "Gas supply: pipeline lateral and supply agreement", "c
 put("lead_accelerator_months", "Accelerator order to delivery", "lead_time", 9, "months", "assumption", "US", (), 6, 12, note="No public allocation lead time for NVL72-class racks; 9 months (6 to 12) is our assumption, released from the basis of design.")
 put("transmission_build_months", "Transmission and line works", "construction", 0, "months", "assumption", "US", note="Utility line works are counted inside the energization wait above rather than as a separate task; a dedicated 345 kV line would add years (Grid Strategies: 6 to 10 years for large builds).")
 put("lead_gas_turbine_months", "Gas turbine lead time", "lead_time", src("lead_gas_turbine_years")["value"] * 12, "months", "derived", "US", ("lead_gas_turbine_years", "eia_lead_time_ct_years", "siemens_gas_turbine_booked_out_fy"), src("eia_lead_time_ct_years")["value"] * 12, src("lead_gas_turbine_years")["value"] * 12, note="Siemens Energy, a turbine maker: 3 or more years for new turbines, where EIA's pre-shortage assumption was 2 years; Siemens is booked out to FY2028")
-m, lo, hi = wk("lead_generator_weeks")
-put("lead_recip_months", "Reciprocating engine lead time", "lead_time", m, "months", "derived", "US", ("lead_generator_weeks",), lo, hi, note="generator sets are reciprocating engines: 60 to 100 weeks per Cushman & Wakefield, a commercial real estate firm, in months")
+m, lo, hi = wk("tcg_natgas_genset_weeks")
+put("lead_recip_months", "Reciprocating engine lead time", "lead_time", m, "months", "derived", "US", ("tcg_natgas_genset_weeks", "lead_generator_weeks"), lo, hi, note="Natural gas generators of 1 to 3 MW: 54 to 78 weeks (Terrapin Construction Group, a design-build contractor, November 2026); midpoint x 12/52.18. Cushman & Wakefield's 2026 guide gives 60 to 100 weeks for generators.", weeks_low=54, weeks_high=78)
 put("lead_fuel_cell_months", "Fuel cell lead time", "lead_time", round(src("lead_fuel_cell_bloom_days")["value"] / 30.44, 1), "months", "derived", "US", ("lead_fuel_cell_bloom_days",), note="Bloom Energy, a fuel cell maker: 90 days, a vendor claim, in months")
 m, lo, hi = wk("equipment_lead_time_us_average_weeks")
 put("lead_solar_bess_months", "Solar and battery equipment lead time", "lead_time", m, "months", "derived", "US", ("equipment_lead_time_us_average_weeks",), note="no solar or battery specific lead time found; the US average equipment lead time of 42 weeks from JLL, a commercial real estate firm, is used")
@@ -178,18 +179,24 @@ put("cx_l5_ist_months_air", "Commissioning L5, integrated systems test, air-cool
 put("tier4_cx_extra_months", "Tier IV certification visit after L5", "commissioning", src("uptime_tccf_lag_after_construction_months")["value"], "months", "sourced", "US", ("uptime_tccf_lag_after_construction_months", "uptime_tccf_site_visit_days"), note="Uptime Tier Certification of Constructed Facility: site visit after commissioning.")
 put("redundancy_2n_electrical_time_factor", "Electrical fit-out time factor, 2N", "construction", 1.1, "ratio", "assumption", "US", note="A second full power path adds equipment and testing; 10% more fit-out time is our assumption.")
 put("construction_scale_exponent", "Duration scaling with load", "construction", 0.25, "exponent", "assumption", "US", note="Construction durations scale as (MW/100)^0.25, so 1 GW takes about 1.8x as long as 100 MW per task with the work phased across buildings. Our assumption, calibrated against the JLARC 12 to 18 month building and the 5-year Meta Hyperion campus.")
-m, lo, hi = wk("lead_mv_switchgear_weeks")
-put("lead_switchgear_months", "MV switchgear lead time", "lead_time", m, "months", "derived", "US", ("lead_mv_switchgear_weeks", "lead_switchgear_weeks"), lo, hi, note="38 to 63 weeks (Cushman & Wakefield) x 12/52.18; Wood Mackenzie reports 44 weeks.")
-m, lo, hi = wk("lead_ups_weeks")
-put("lead_ups_months", "UPS lead time", "lead_time", m, "months", "derived", "US", ("lead_ups_weeks",), lo, hi, note="30 to 48 weeks (contractor survey, secondary) x 12/52.18.")
-m, lo, hi = wk("lead_generator_weeks")
-put("lead_genset_months", "Standby generator lead time", "lead_time", m, "months", "derived", "US", ("lead_generator_weeks", "lead_diesel_genset_weeks"), lo, hi, note="60 to 100 weeks (Cushman & Wakefield) x 12/52.18.")
+m, lo, hi = wk("tcg_mv_swgr_weeks")
+put("lead_switchgear_months", "MV switchgear lead time", "lead_time", m, "months", "derived", "US", ("tcg_mv_swgr_weeks", "lead_mv_switchgear_weeks", "lead_switchgear_weeks"), lo, hi, note="52 to 80 weeks for 15 to 27 kV gear (Terrapin Construction Group, a design-build contractor, November 2026); midpoint x 12/52.18. Cushman & Wakefield's 2026 guide gives 38 to 63 weeks and Wood Mackenzie's 2025 survey 44.", weeks_low=52, weeks_high=80)
+m, lo, hi = wk("tcg_modular_ups_weeks")
+put("lead_ups_months", "UPS lead time", "lead_time", m, "months", "derived", "US", ("tcg_modular_ups_weeks", "lead_ups_weeks"), lo, hi, note="40 to 60 weeks for modular UPS of 2,000 kVA and up, the size a hyperscale hall uses (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Units of 500 to 1,500 kVA run 30 to 48 weeks.", weeks_low=40, weeks_high=60)
+m, lo, hi = wk("tcg_diesel_genset_weeks")
+put("lead_genset_months", "Standby generator lead time", "lead_time", m, "months", "derived", "US", ("tcg_diesel_genset_weeks", "lead_generator_weeks"), lo, hi, note="62 to 82 weeks for diesel sets of 2.5 to 3.5 MW (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Sets of 3.5 to 4.5 MW run 90 to 110 weeks; Cushman & Wakefield's 2026 guide gives 60 to 100.", weeks_low=62, weeks_high=82)
+# packages the long-lead register lists but the schedule model does not carry as separate tasks
+for k, rid, lbl in [("hv_swgr", "tcg_hv_swgr_weeks", "38 kV switchgear lead time"), ("sub_tx", "tcg_sub_tx_weeks", "Substation transformer lead time, 25 to 50 MVA"),
+                    ("padmount", "tcg_padmount_weeks", "Pad-mount transformer lead time, up to 5 MVA"), ("ats", "tcg_ats_weeks", "Automatic transfer switch lead time"),
+                    ("lpt_market", "tcg_gsu_weeks", "Large power transformer lead time, 50 MVA and up, contractor range")]:
+    m, lo, hi = wk(rid); r = src(rid)
+    put(f"lead_{k}_months", lbl, "lead_time", m, "months", "derived", "US", (rid,), lo, hi, note=f"{r['low']} to {r['high']}{'+' if r.get('open_high') else ''} weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.", weeks_low=r["low"], weeks_high=r["high"], **({"weeks_open": True} if r.get("open_high") else {}))
 # cooling lead times per equipment type (Terrapin Construction Group, Nov 2026), replacing the one JLL average
 for k, rid, lbl in [("chiller_air", "lead_tcg_air_chiller_weeks", "Air-cooled chiller lead time"), ("chiller_water", "lead_tcg_water_chiller_weeks", "Water-cooled chiller lead time"),
                     ("drycooler", "lead_tcg_drycooler_weeks", "Dry cooler lead time"), ("tower", "lead_tcg_tower_weeks", "Cooling tower lead time"),
                     ("cdu", "lead_tcg_cdu_weeks", "CDU lead time"), ("crah", "lead_tcg_fanwall_weeks", "Fan wall and CRAH lead time")]:
     m, lo, hi = wk(rid)
-    put(f"lead_{k}_months", lbl, "lead_time", m, "months", "derived", "US", (rid,), lo, hi, note=f"{src(rid)['quote'].split(': ')[-1]} weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18.")
+    put(f"lead_{k}_months", lbl, "lead_time", m, "months", "derived", "US", (rid,), lo, hi, note=f"{src(rid)['quote'].split(': ')[-1]} weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18.", weeks_low=src(rid)["low"], weeks_high=src(rid)["high"])
 
 # ---------------------------------------------------------------------------------------------------------
 # stress tests and risks
@@ -258,7 +265,7 @@ put("capex_fuel_cell_per_kw", "Fuel cells, overnight capital cost", "capex", src
 put("heat_rate_gas_turbine_btu_per_kwh", "Heat rate, aeroderivative gas turbine", "energy", 9447, "Btu per kWh", "sourced", "US", ("capex_ct_aero_usd_per_kw",), note="EIA/Sargent & Lundy 2025, Case 3.")
 put("heat_rate_recip_btu_per_kwh", "Heat rate, reciprocating engines", "energy", 8295, "Btu per kWh", "sourced", "US", note="EIA/Sargent & Lundy 2020 study, Case 4.", source_title="Capital Cost and Performance Characteristic Estimates for Utility Scale Electric Power Generating Technologies (AEO2020)", source_url="https://www.eia.gov/analysis/studies/powerplants/capitalcost/pdf/capital_cost_AEO2020.pdf", publisher="U.S. Energy Information Administration", published="2020-02", accessed=ACCESSED, quote="Internal Combustion Engines ... 8295")
 put("heat_rate_fuel_cell_btu_per_kwh", "Heat rate, fuel cells", "energy", 6469, "Btu per kWh", "sourced", "US", ("capex_fuel_cell_usd_per_kw",), note="EIA AEO assumptions Table 1, fuel cells.")
-put("gas_price_usd_per_mmbtu", "Henry Hub natural gas price, 2027", "energy", 3.16, "USD per MMBtu", "sourced", "US", note="EIA Short-Term Energy Outlook, October 2026: 2027 average forecast; 2026 is $3.48. A hub price: basis and transport to the site are not added, which is an assumption.", source_title="Short-Term Energy Outlook, Natural Gas", source_url="https://www.eia.gov/outlooks/steo/report/natgas.php", publisher="U.S. Energy Information Administration", published="2026-10-06", accessed=ACCESSED, quote="Henry Hub spot price will average $3.16 per million British thermal units")
+put("gas_price_usd_per_mmbtu", "Henry Hub natural gas price, 2027", "energy", 2.88, "USD per MMBtu", "sourced", "US", note="EIA Short-Term Energy Outlook, November 2026: 2027 average forecast; 2026 is $3.37. The October outlook had $3.16. A hub price: basis and transport to the site are not added, which is an assumption.", source_title="Short-Term Energy Outlook, Natural Gas", source_url="https://www.eia.gov/outlooks/steo/report/natgas.php", publisher="U.S. Energy Information Administration", published="2026-11-10", accessed=ACCESSED_DEC, quote="We forecast Henry Hub will average $2.88/MMBtu in 2027, down from $3.37/MMBtu this year")
 
 # ---------------------------------------------------------------------------------------------------------
 # compute
@@ -302,7 +309,9 @@ put("opex_staff_maint_per_mw_year", "Staff, maintenance and other opex per MW-ye
 rb, rbmw, yrs = src("lease_river_bend_contract_busd"), src("lease_river_bend_it_mw"), src("lease_term_years")
 bp, bpmw = src("lease_beacon_point_contract_busd"), src("lease_beacon_point_it_mw")
 r_rb = rb["value"] * 1000 / yrs["value"] / rbmw["value"]; r_bp = bp["value"] * 1000 / yrs["value"] / bpmw["value"]
-put("rent_per_mw_year", "Rent per MW of IT per year, triple-net AI lease", "lease", round(r_rb, 3), "USD million per MW IT per year", "derived", "US", ("lease_river_bend_contract_busd", "lease_beacon_point_contract_busd"), round(min(r_rb, r_bp), 3), round(max(r_rb, r_bp), 3), note=f"Hut 8, River Bend: $7.0B over 15 years for 245 MW = ${r_rb:.3f}M per MW-year (average over the term, 3% escalator included). Beacon Point: $9.8B over 15 years for 352 MW = ${r_bp:.3f}M, the low end.")
+put("rent_per_mw_year", "Rent per MW of IT per year, triple-net AI lease", "lease", round(r_rb, 3), "USD million per MW IT per year", "derived", "US", ("lease_river_bend_contract_busd", "lease_beacon_point_contract_busd"), round(min(r_rb, r_bp), 3), round(max(r_rb, r_bp), 3), note=f"Hut 8, River Bend: $7.0B over 15 years for 245 MW = ${r_rb:.3f}M per MW-year (average over the term, 3% escalator included). Beacon Point Phase 1 and Phase 2: $9.8B each over 15 years for 352 MW = ${r_bp:.3f}M, the low end. The 18-year, $7.2B lease of 1 December 2026 does not give its IT load, so it is not in the range.")
+for rid in ["lease_beacon_point_2_contract_busd", "lease_beacon_point_2_it_mw", "lease_inhouse_200_contract_busd", "lease_inhouse_200_term_years"]:
+    r = src(rid); put(rid, r["label"], "lease", r["value"], r["unit"], "sourced", r["scope"], (rid,), note=r.get("note", ""))
 put("lease_term_years", "Lease base term", "lease", yrs["value"], "years", "sourced", "US", ("lease_term_years",), note=yrs["note"])
 fin = src("river_bend_build_financing_busd")
 put("check_river_bend_build_busd", "River Bend build cost, upper bound (check case)", "lease", fin["value"], "USD billion", "sourced", "LA", ("river_bend_build_financing_busd",), note=fin["note"])
@@ -401,10 +410,63 @@ for v in OUT:
         if u: v["context_url"] = u
         v["note"] = (v.get("note") or "") + " " + n
 
+# ---------------------------------------------------------------------------------------------------------
+# long-lead register (6 Dec 2026): the packages it lists and the public projects it can work backwards from
+# ---------------------------------------------------------------------------------------------------------
+DEC = json.load(open(RES / "pack_dec.json"))
+PACKAGES = [  # id, pack value, name in the register, trade, schedule task it matches (if any)
+    ("lpt", "lead_lpt_market_months", "Large power transformers (generator step-up, 50 to 150 MVA)", "Power", "lpt"),
+    ("sub_tx", "lead_sub_tx_months", "Substation transformers, 25 to 50 MVA", "Power", None),
+    ("hv_swgr", "lead_hv_swgr_months", "38 kV switchgear", "Power", None),
+    ("mv_swgr", "lead_switchgear_months", "Medium-voltage switchgear, 15 to 27 kV", "Electrical", "switchgear"),
+    ("padmount", "lead_padmount_months", "Pad-mount transformers, up to 5 MVA", "Electrical", None),
+    ("genset", "lead_genset_months", "Standby generators, diesel 2.5 to 3.5 MW", "Electrical", "genset"),
+    ("ups", "lead_ups_months", "Modular UPS, 2,000 kVA and up", "Electrical", None),
+    ("ats", "lead_ats_months", "Automatic transfer switches", "Electrical", None),
+    ("chiller", "lead_chiller_air_months", "Air-cooled chillers, data center frame", "Mechanical", "chiller"),
+    ("chiller_w", "lead_chiller_water_months", "Water-cooled chillers, 1,000 to 2,000 tons", "Mechanical", None),
+    ("drycooler", "lead_drycooler_months", "Dry and adiabatic coolers", "Mechanical", "reject"),
+    ("tower", "lead_tower_months", "Cooling towers", "Mechanical", None),
+    ("cdu", "lead_cdu_months", "Coolant distribution units (CDUs)", "Mechanical", "cdu"),
+    ("fanwall", "lead_crah_months", "CRAH and fan wall units", "Mechanical", "fanwall"),
+]
+by_id = {v["id"]: v for v in OUT}
+packages = []
+for pid, vid, name, trade, task in PACKAGES:
+    v = by_id[vid]; assert "weeks_low" in v and "weeks_high" in v, vid
+    packages.append({"id": pid, "value": vid, "name": name, "trade": trade, **({"task": task} if task else {})})
+projects = []
+for pr in DEC["projects"]:
+    fact_ids = []
+    for n, f in enumerate(pr["facts"]):
+        fid = f"proj_{pr['id'].replace('-', '_')}_{n + 1}"
+        s = DEC["sources"][f["src"]]
+        if fid in IDS: raise SystemExit(f"duplicate id {fid}")
+        IDS.add(fid)
+        OUT.append({"id": fid, "label": f"{pr['name']}: {f['label'].lower()}", "category": "project", "value": 0, "unit": "", "kind": "sourced", "scope": "project", "text": f["value"], **s, "quote": f["quote"],
+                    "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."})
+        fact_ids.append(fid)
+    ps = {k: {"text": x["text"], "fact": fact_ids[x["fact"]]} for k, x in pr.get("public_status", {}).items()}
+    projects.append({"id": pr["id"], "name": pr["name"], "where": pr["where"], "developer": pr["developer"], "it_mw": pr["it_mw"], "utility_mw": pr["utility_mw"], "delivery": pr["delivery"],
+                     "contract_busd": pr["contract_busd"], "term_years": pr["term_years"], "facts": [{"label": f["label"], "value": f["value"], "id": fid} for f, fid in zip(pr["facts"], fact_ids)], "public_status": ps})
+
+# ---------------------------------------------------------------------------------------------------------
+# read dates: a value's read date moves only when its page was fetched again and still shows the figure
+# ---------------------------------------------------------------------------------------------------------
+for rr_file in sorted(RES.glob("reread_*.json")):   # one file per re-read day, applied oldest first
+    RR = json.load(open(rr_file))
+    for v in OUT:
+        if v["id"] in RR["auto"] or v["id"] in RR["manual"]:
+            v["accessed"] = RR["date"]
+reads = {}
+for v in OUT:
+    if v["kind"] != "assumption": reads[v["accessed"]] = reads.get(v["accessed"], 0) + 1
+
 pack = {
-    "version": VERSION, "accessed": ACCESSED_RUNA,
+    "version": VERSION, "accessed": ACCESSED_DEC, "reads": dict(sorted(reads.items())),
+    "developer_note": DEC["developer_note"], "packages": packages, "projects": projects,
     "about": "Data pack for Time to First Token. Every value carries its source. kind = sourced (read off the page), derived (arithmetic on sourced values, see note) or assumption (ours, no public figure). Licence CC BY 4.0.",
-    "defaults": {"state": "TX", "mw": 100, "gpu": "gb200", "density": 120, "start": "2026-11", "target": "2028-06"},
+    "defaults": {"state": "TX", "mw": 100, "gpu": "gb200", "density": 120, "start": "2026-12", "target": "2028-06"},
     "states": [{"code": c, "name": n, "metro": m, "note": note} for c, n, m, iso, note in STATES],
     "gpus": [{"id": id, "name": name} for id, name, rid, text in GPUS],
     "capex_lines": CAPEX_LINES,

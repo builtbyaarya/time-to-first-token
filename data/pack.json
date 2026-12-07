@@ -1,13 +1,292 @@
 {
- "version": "2026.11.13",
- "accessed": "2026-11-11",
+ "version": "2026.12.06",
+ "accessed": "2026-12-06",
+ "reads": {
+  "2026-10-24": 86,
+  "2026-11-11": 7,
+  "2026-11-13": 27,
+  "2026-12-06": 146
+ },
+ "developer_note": "Hut 8, the Miami company that builds AI data center campuses and leases them",
+ "packages": [
+  {
+   "id": "lpt",
+   "value": "lead_lpt_market_months",
+   "name": "Large power transformers (generator step-up, 50 to 150 MVA)",
+   "trade": "Power",
+   "task": "lpt"
+  },
+  {
+   "id": "sub_tx",
+   "value": "lead_sub_tx_months",
+   "name": "Substation transformers, 25 to 50 MVA",
+   "trade": "Power"
+  },
+  {
+   "id": "hv_swgr",
+   "value": "lead_hv_swgr_months",
+   "name": "38 kV switchgear",
+   "trade": "Power"
+  },
+  {
+   "id": "mv_swgr",
+   "value": "lead_switchgear_months",
+   "name": "Medium-voltage switchgear, 15 to 27 kV",
+   "trade": "Electrical",
+   "task": "switchgear"
+  },
+  {
+   "id": "padmount",
+   "value": "lead_padmount_months",
+   "name": "Pad-mount transformers, up to 5 MVA",
+   "trade": "Electrical"
+  },
+  {
+   "id": "genset",
+   "value": "lead_genset_months",
+   "name": "Standby generators, diesel 2.5 to 3.5 MW",
+   "trade": "Electrical",
+   "task": "genset"
+  },
+  {
+   "id": "ups",
+   "value": "lead_ups_months",
+   "name": "Modular UPS, 2,000 kVA and up",
+   "trade": "Electrical"
+  },
+  {
+   "id": "ats",
+   "value": "lead_ats_months",
+   "name": "Automatic transfer switches",
+   "trade": "Electrical"
+  },
+  {
+   "id": "chiller",
+   "value": "lead_chiller_air_months",
+   "name": "Air-cooled chillers, data center frame",
+   "trade": "Mechanical",
+   "task": "chiller"
+  },
+  {
+   "id": "chiller_w",
+   "value": "lead_chiller_water_months",
+   "name": "Water-cooled chillers, 1,000 to 2,000 tons",
+   "trade": "Mechanical"
+  },
+  {
+   "id": "drycooler",
+   "value": "lead_drycooler_months",
+   "name": "Dry and adiabatic coolers",
+   "trade": "Mechanical",
+   "task": "reject"
+  },
+  {
+   "id": "tower",
+   "value": "lead_tower_months",
+   "name": "Cooling towers",
+   "trade": "Mechanical"
+  },
+  {
+   "id": "cdu",
+   "value": "lead_cdu_months",
+   "name": "Coolant distribution units (CDUs)",
+   "trade": "Mechanical",
+   "task": "cdu"
+  },
+  {
+   "id": "fanwall",
+   "value": "lead_crah_months",
+   "name": "CRAH and fan wall units",
+   "trade": "Mechanical",
+   "task": "fanwall"
+  }
+ ],
+ "projects": [
+  {
+   "id": "river-bend",
+   "name": "River Bend",
+   "where": "West Feliciana Parish, Louisiana",
+   "developer": "Hut 8",
+   "it_mw": 245,
+   "utility_mw": 330,
+   "delivery": {
+    "label": "Initial data hall",
+    "quarter": "Q2 2027",
+    "date": "2027-06-30"
+   },
+   "contract_busd": 7.0,
+   "term_years": 15,
+   "facts": [
+    {
+     "label": "Lease",
+     "value": "245 MW IT, 15 years, $7.0 billion",
+     "id": "proj_river_bend_1"
+    },
+    {
+     "label": "Utility capacity",
+     "value": "330 MW, Entergy Louisiana",
+     "id": "proj_river_bend_2"
+    },
+    {
+     "label": "First delivery",
+     "value": "Initial data hall, Q2 2027",
+     "id": "proj_river_bend_3"
+    },
+    {
+     "label": "Delivery partners",
+     "value": "Jacobs (EPCM) with Vertiv",
+     "id": "proj_river_bend_4"
+    },
+    {
+     "label": "Progress",
+     "value": "Steel and foundations done on all four halls; substation first energized",
+     "id": "proj_river_bend_5"
+    }
+   ],
+   "public_status": {
+    "power": {
+     "text": "Campus substation first energized (Q3 2026 results)",
+     "fact": "proj_river_bend_5"
+    }
+   }
+  },
+  {
+   "id": "beacon-point-1",
+   "name": "Beacon Point, Phase 1",
+   "where": "Nueces County, Texas",
+   "developer": "Hut 8",
+   "it_mw": 352,
+   "utility_mw": 500,
+   "delivery": {
+    "label": "Initial data hall",
+    "quarter": "Q3 2027",
+    "date": "2027-09-30"
+   },
+   "contract_busd": 9.8,
+   "term_years": 15,
+   "facts": [
+    {
+     "label": "Lease",
+     "value": "352 MW IT, 15 years, $9.8 billion",
+     "id": "proj_beacon_point_1_1"
+    },
+    {
+     "label": "Utility capacity",
+     "value": "1,000 MW campus, AEP Texas; first energization Q1 2027",
+     "id": "proj_beacon_point_1_2"
+    },
+    {
+     "label": "First delivery",
+     "value": "Initial data hall, Q3 2027",
+     "id": "proj_beacon_point_1_3"
+    },
+    {
+     "label": "Delivery partners",
+     "value": "Jacobs (EPCM) with Vertiv; NVIDIA DSX reference design",
+     "id": "proj_beacon_point_1_4"
+    },
+    {
+     "label": "Progress",
+     "value": "Substation construction, foundations and underground utilities under way",
+     "id": "proj_beacon_point_1_5"
+    }
+   ],
+   "public_status": {
+    "power": {
+     "text": "First energization expected Q1 2027 (public schedule)",
+     "fact": "proj_beacon_point_1_2"
+    }
+   }
+  },
+  {
+   "id": "beacon-point-2",
+   "name": "Beacon Point, Phase 2",
+   "where": "Nueces County, Texas",
+   "developer": "Hut 8",
+   "it_mw": 352,
+   "utility_mw": 500,
+   "delivery": {
+    "label": "Initial Phase 2 data hall",
+    "quarter": "Q2 2028",
+    "date": "2028-06-30"
+   },
+   "contract_busd": 9.8,
+   "term_years": 15,
+   "facts": [
+    {
+     "label": "Lease",
+     "value": "352 MW IT, 15 years, $9.8 billion",
+     "id": "proj_beacon_point_2_1"
+    },
+    {
+     "label": "Utility capacity",
+     "value": "500 MW of the 1,000 MW campus",
+     "id": "proj_beacon_point_2_2"
+    },
+    {
+     "label": "First delivery",
+     "value": "Initial Phase 2 data hall, Q2 2028",
+     "id": "proj_beacon_point_2_3"
+    },
+    {
+     "label": "Progress",
+     "value": "Civil design",
+     "id": "proj_beacon_point_2_4"
+    }
+   ],
+   "public_status": {}
+  },
+  {
+   "id": "in-house-200",
+   "name": "200 MW in-house build",
+   "where": "Site not disclosed",
+   "developer": "Hut 8",
+   "it_mw": null,
+   "utility_mw": 200,
+   "delivery": {
+    "label": "Completion of the AI build-out",
+    "quarter": "Q2 2027",
+    "date": "2027-06-30"
+   },
+   "contract_busd": 7.2,
+   "term_years": 18,
+   "facts": [
+    {
+     "label": "Lease",
+     "value": "18 years, $7.2 billion; IT load not disclosed",
+     "id": "proj_in_house_200_1"
+    },
+    {
+     "label": "Utility capacity",
+     "value": "About 200 MW, already energized and interconnected",
+     "id": "proj_in_house_200_2"
+    },
+    {
+     "label": "Target",
+     "value": "Completion of the AI build-out, Q2 2027",
+     "id": "proj_in_house_200_3"
+    },
+    {
+     "label": "Build approach",
+     "value": "Self-performed by a Hut 8 affiliate",
+     "id": "proj_in_house_200_4"
+    }
+   ],
+   "public_status": {
+    "power": {
+     "text": "Utility capacity already energized (1 Dec 2026 release)",
+     "fact": "proj_in_house_200_2"
+    }
+   }
+  }
+ ],
  "about": "Data pack for Time to First Token. Every value carries its source. kind = sourced (read off the page), derived (arithmetic on sourced values, see note) or assumption (ours, no public figure). Licence CC BY 4.0.",
  "defaults": {
   "state": "TX",
   "mw": 100,
   "gpu": "gb200",
   "density": 120,
-  "start": "2026-11",
+  "start": "2026-12",
   "target": "2028-06"
  },
  "states": [
@@ -182,17 +461,17 @@
    "id": "industrial_price_c_per_kwh__TX",
    "label": "Industrial electricity price, Texas",
    "category": "energy",
-   "value": 7.21,
+   "value": 6.99,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "TX",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "TX 7.21",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "TX 6.99",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__VA",
@@ -215,17 +494,17 @@
    "id": "industrial_price_c_per_kwh__VA",
    "label": "Industrial electricity price, Virginia",
    "category": "energy",
-   "value": 9.98,
+   "value": 9.86,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "VA",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "VA 9.98",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "VA 9.86",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__OH",
@@ -248,17 +527,17 @@
    "id": "industrial_price_c_per_kwh__OH",
    "label": "Industrial electricity price, Ohio",
    "category": "energy",
-   "value": 9.75,
+   "value": 10.19,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "OH",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "OH 9.75",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "OH 10.19",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__GA",
@@ -281,17 +560,17 @@
    "id": "industrial_price_c_per_kwh__GA",
    "label": "Industrial electricity price, Georgia",
    "category": "energy",
-   "value": 13.05,
+   "value": 8.81,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "GA",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "GA 13.05",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "GA 8.81",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__AZ",
@@ -314,17 +593,17 @@
    "id": "industrial_price_c_per_kwh__AZ",
    "label": "Industrial electricity price, Arizona",
    "category": "energy",
-   "value": 9.73,
+   "value": 7.95,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "AZ",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "AZ 9.73",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "AZ 7.95",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__NV",
@@ -347,17 +626,17 @@
    "id": "industrial_price_c_per_kwh__NV",
    "label": "Industrial electricity price, Nevada",
    "category": "energy",
-   "value": 10.2,
+   "value": 10.07,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "NV",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "NV 10.2",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "NV 10.07",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__IL",
@@ -380,17 +659,17 @@
    "id": "industrial_price_c_per_kwh__IL",
    "label": "Industrial electricity price, Illinois",
    "category": "energy",
-   "value": 11.33,
+   "value": 12.01,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "IL",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "IL 11.33",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "IL 12.01",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__PA",
@@ -413,17 +692,17 @@
    "id": "industrial_price_c_per_kwh__PA",
    "label": "Industrial electricity price, Pennsylvania",
    "category": "energy",
-   "value": 10.47,
+   "value": 10.31,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "PA",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "PA 10.47",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "PA 10.31",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__OR",
@@ -446,17 +725,17 @@
    "id": "industrial_price_c_per_kwh__OR",
    "label": "Industrial electricity price, Oregon",
    "category": "energy",
-   "value": 8.75,
+   "value": 8.51,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "OR",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "OR 8.75",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "OR 8.51",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__WA",
@@ -479,17 +758,17 @@
    "id": "industrial_price_c_per_kwh__WA",
    "label": "Industrial electricity price, Washington",
    "category": "energy",
-   "value": 7.43,
+   "value": 7.59,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "WA",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "WA 7.43",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "WA 7.59",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__IA",
@@ -512,17 +791,17 @@
    "id": "industrial_price_c_per_kwh__IA",
    "label": "Industrial electricity price, Iowa",
    "category": "energy",
-   "value": 9.31,
+   "value": 8.8,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "IA",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "IA 9.31",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "IA 8.8",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__WY",
@@ -545,17 +824,17 @@
    "id": "industrial_price_c_per_kwh__WY",
    "label": "Industrial electricity price, Wyoming",
    "category": "energy",
-   "value": 8.8,
+   "value": 8.22,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "WY",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "WY 8.8",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "WY 8.22",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__ND",
@@ -578,17 +857,17 @@
    "id": "industrial_price_c_per_kwh__ND",
    "label": "Industrial electricity price, North Dakota",
    "category": "energy",
-   "value": 8.12,
+   "value": 8.35,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "ND",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "ND 8.12",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "ND 8.35",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__NC",
@@ -611,17 +890,17 @@
    "id": "industrial_price_c_per_kwh__NC",
    "label": "Industrial electricity price, North Carolina",
    "category": "energy",
-   "value": 8.23,
+   "value": 8.45,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "NC",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "NC 8.23",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "NC 8.45",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__TN",
@@ -644,17 +923,17 @@
    "id": "industrial_price_c_per_kwh__TN",
    "label": "Industrial electricity price, Tennessee",
    "category": "energy",
-   "value": 6.92,
+   "value": 6.81,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "TN",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "TN 6.92",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "TN 6.81",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__OK",
@@ -677,17 +956,17 @@
    "id": "industrial_price_c_per_kwh__OK",
    "label": "Industrial electricity price, Oklahoma",
    "category": "energy",
-   "value": 8.16,
+   "value": 8.39,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "OK",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "OK 8.16",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "OK 8.39",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__IN",
@@ -710,17 +989,17 @@
    "id": "industrial_price_c_per_kwh__IN",
    "label": "Industrial electricity price, Indiana",
    "category": "energy",
-   "value": 9.28,
+   "value": 9.41,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "IN",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "IN 9.28",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "IN 9.41",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "iso__MI",
@@ -743,33 +1022,33 @@
    "id": "industrial_price_c_per_kwh__MI",
    "label": "Industrial electricity price, Michigan",
    "category": "energy",
-   "value": 8.99,
+   "value": 9.43,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "MI",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "MI 8.99",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "MI 9.43",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "industrial_price_c_per_kwh",
    "label": "Industrial electricity price, US average",
    "category": "energy",
-   "value": 9.64,
+   "value": 9.52,
    "unit": "cents per kWh",
    "kind": "sourced",
    "scope": "US",
-   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-08",
-   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-08&end=2026-08&length=200",
+   "source_title": "EIA API v2: electricity/retail-sales, average price, industrial sector, 2026-09",
+   "source_url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data[0]=price&facets[sectorid][]=IND&start=2026-09&end=2026-09&length=200",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-23",
-   "accessed": "2026-10-24",
-   "quote": "U.S. industrial average 9.64 cents/kWh in August 2026",
-   "note": "EIA Electric Power Monthly, August 2026, preliminary."
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "US 9.52",
+   "note": "EIA Electric Power Monthly, September 2026, preliminary."
   },
   {
    "id": "survey_geotech_months",
@@ -785,7 +1064,7 @@
    "source_url": "https://mastt.com/guide/data-center-construction",
    "publisher": "Mastt",
    "published": "2026-02-20",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Planning & Feasibility: 3-6 months",
    "note": "Planning and feasibility phase, which carries the survey and geotechnical work. Industry guide (secondary)."
   },
@@ -821,7 +1100,7 @@
    "source_url": "https://mastt.com/guide/data-center-construction",
    "publisher": "Mastt",
    "published": "2026-02-20",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Permits & Approvals: 6-18 months",
    "note": "Permits and approvals phase. Industry guide (secondary)."
   },
@@ -874,7 +1153,7 @@
    "source_url": "https://www.all4inc.com/wp-content/uploads/2026/05/Data-Center-Webinar-%E2%80%93-VA-Air-Permitting-Final.pdf",
    "publisher": "ALL4 (air permitting consultancy)",
    "published": "2026-05",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Synthetic Minor NSR: 4-6 months",
    "note": "synthetic minor permit, Virginia DEQ timeline as reported by a permitting consultancy, used as the US default; standby generators alone usually stay minor."
   },
@@ -945,7 +1224,7 @@
    "source_url": "https://www.maricopa.gov/7017/Rule-210---Title-V-Permit-Provisions",
    "publisher": "Maricopa County Air Quality Department",
    "published": "2019-12-11",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "within 18 months after receiving a complete application",
    "note": "Maricopa County Title V final action."
   },
@@ -963,7 +1242,7 @@
    "source_url": "https://www.maricopa.gov/7018/Rule-220---Non-Title-V-Permit-Provisions",
    "publisher": "Maricopa County Air Quality Department",
    "published": "2019-12-11",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "in no case longer than nine months after receiving a complete application",
    "note": "Maricopa non-Title V final action 90 to 270 days; midpoint / 30.44."
   },
@@ -981,7 +1260,7 @@
    "source_url": "https://www.all4inc.com/wp-content/uploads/2025/12/Data-Center-Webinar-%E2%80%93-Pennsylvania-Air-Permitting-12-01-2025.pdf",
    "publisher": "ALL4 (air permitting consultancy)",
    "published": "2025-12-01",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Minor source: approx. 6-9 months",
    "note": ""
   },
@@ -999,7 +1278,7 @@
    "source_url": "https://www.all4inc.com/wp-content/uploads/2025/12/Data-Center-Webinar-%E2%80%93-Pennsylvania-Air-Permitting-12-01-2025.pdf",
    "publisher": "ALL4 (air permitting consultancy)",
    "published": "2025-12-01",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Major source: approx. 9-15 months",
    "note": ""
   },
@@ -1015,7 +1294,7 @@
    "source_url": "https://www.oria.wa.gov/permithandbook/permitdetail/18",
    "publisher": "Washington Governor's Office for Regulatory Innovation and Assistance",
    "published": "2017",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Average days from Receipt to Complete: 210",
    "note": "Washington individual NPDES, 210 days receipt-to-complete plus 36 days public notice, in months, used as the US default for tower cooling"
   },
@@ -1103,7 +1382,7 @@
    "source_url": "https://www.jll.com/en-us/insights/global-data-center-outlook",
    "publisher": "JLL",
    "published": "2026-01-05",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "the average wait time for a grid connection in primary data center markets exceeds four years",
    "also_from": [
     "https://emp.lbl.gov/sites/default/files/2024-04/Queued%20Up%202024%20Edition_R1.pdf"
@@ -1145,7 +1424,7 @@
    "source_url": "https://www.powermag.com/wp-content/uploads/2026/01/making-the-connection-executive-summary-september-2025.pdf",
    "publisher": "Wood Mackenzie with American Clean Power",
    "published": "2025-09",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "falling by 10 weeks to an average of 128 weeks",
    "also_from": [
     "https://www.woodmac.com/news/opinion/supply-shortages-and-an-inflexible-market-give-rise-to-high-power-transformer-lead-times/",
@@ -1236,7 +1515,7 @@
    "source_url": "https://www.utilitydive.com/news/siemens-gas-turbine-backlog-nears-70-gw-as-company-expands-manufacturing/827390/",
    "publisher": "Utility Dive quoting Siemens Energy earnings call",
    "published": "2026-08-10",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "lead times across the company now run three years or more",
    "also_from": [
     "https://www.eia.gov/outlooks/aeo/assumptions/pdf/elec_cost_perf.pdf",
@@ -1248,19 +1527,24 @@
    "id": "lead_recip_months",
    "label": "Reciprocating engine lead time",
    "category": "lead_time",
-   "value": 18.4,
+   "value": 15.2,
    "unit": "months",
    "kind": "derived",
    "scope": "US",
-   "low": 13.8,
-   "high": 23.0,
-   "source_title": "Data Center Construction Costs Jump 21% Since 2024 (reporting Cushman & Wakefield 2026 Data Center Development Cost Guide)",
-   "source_url": "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/",
-   "publisher": "CRE Daily (citing Cushman & Wakefield)",
-   "published": "2026-08-27",
-   "accessed": "2026-10-24",
-   "quote": "Generators: 60 to 100 weeks",
-   "note": "generator sets are reciprocating engines: 60 to 100 weeks per Cushman & Wakefield, a commercial real estate firm, in months"
+   "low": 12.4,
+   "high": 17.9,
+   "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-06",
+   "quote": "Natural gas 1,000\u20133,000 kW | 54\u201378 weeks",
+   "also_from": [
+    "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/"
+   ],
+   "note": "Natural gas generators of 1 to 3 MW: 54 to 78 weeks (Terrapin Construction Group, a design-build contractor, November 2026); midpoint x 12/52.18. Cushman & Wakefield's 2026 guide gives 60 to 100 weeks for generators.",
+   "weeks_low": 54,
+   "weeks_high": 78
   },
   {
    "id": "lead_fuel_cell_months",
@@ -1274,7 +1558,7 @@
    "source_url": "https://www.powermag.com/oracle-bloom-energy-have-deal-to-power-data-centers/",
    "publisher": "POWER Magazine quoting Bloom Energy press release",
    "published": "2025-07-24",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "deliver on-site power for an entire data center within 90 days",
    "note": "Bloom Energy, a fuel cell maker: 90 days, a vendor claim, in months"
   },
@@ -1389,7 +1673,7 @@
    "source_url": "https://blog.opendock.com/data-center-construction-timeline",
    "publisher": "Opendock",
    "published": "2026-02-27",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Foundation and Shell: Months 1\u20136",
    "note": "One third of the 6-month foundation-and-shell stage (industry guide, secondary)."
   },
@@ -1405,7 +1689,7 @@
    "source_url": "https://blog.opendock.com/data-center-construction-timeline",
    "publisher": "Opendock",
    "published": "2026-02-27",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Foundation and Shell: Months 1\u20136",
    "also_from": [
     "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf"
@@ -1522,7 +1806,7 @@
    "source_url": "https://ir.applieddigital.com/news-events/press-releases/detail/137/applied-digital-completes-phase-ii-ready-for-service-at",
    "publisher": "Applied Digital (press release)",
    "published": "2025-11-24",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Building 1 now operates at its full 100 MW critical IT load",
    "note": "Applied Digital brought a 100 MW building to ready-for-service in two 50 MW steps: 0.5."
   },
@@ -1538,7 +1822,7 @@
    "source_url": "https://archdesk.com/blog/data-center-commissioning-levels",
    "publisher": "Archdesk",
    "published": "2026-06-26",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "10\u201314 weeks across L1\u2013L5",
    "note": "30% of the 10 to 14 week L1 to L5 window (secondary); that window is for a conventional build and already includes its own short IST, so L1 to L4 are taken from it and the L5 figure for a liquid-cooled AI hall is added separately, which is conservative by up to a month"
   },
@@ -1554,7 +1838,7 @@
    "source_url": "https://archdesk.com/blog/data-center-commissioning-levels",
    "publisher": "Archdesk",
    "published": "2026-06-26",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "10\u201314 weeks across L1\u2013L5",
    "note": "70% of the 10 to 14 week L1 to L5 window (secondary)."
   },
@@ -1653,61 +1937,172 @@
    "id": "lead_switchgear_months",
    "label": "MV switchgear lead time",
    "category": "lead_time",
-   "value": 11.5,
+   "value": 15.2,
    "unit": "months",
    "kind": "derived",
    "scope": "US",
-   "low": 8.7,
-   "high": 14.5,
-   "source_title": "Data Center Construction Costs Jump 21% Since 2024 (reporting Cushman & Wakefield 2026 Data Center Development Cost Guide)",
-   "source_url": "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/",
-   "publisher": "CRE Daily (citing Cushman & Wakefield)",
-   "published": "2026-08-27",
-   "accessed": "2026-10-24",
-   "quote": "Medium-voltage switchgear: 38 to 63 weeks",
+   "low": 12.0,
+   "high": 18.4,
+   "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-06",
+   "quote": "MV switchgear, 15 to 27 kV (52\u201380 wk)",
    "also_from": [
+    "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/",
     "https://www.powermag.com/wp-content/uploads/2026/01/making-the-connection-executive-summary-september-2025.pdf"
    ],
-   "note": "38 to 63 weeks (Cushman & Wakefield) x 12/52.18; Wood Mackenzie reports 44 weeks."
+   "note": "52 to 80 weeks for 15 to 27 kV gear (Terrapin Construction Group, a design-build contractor, November 2026); midpoint x 12/52.18. Cushman & Wakefield's 2026 guide gives 38 to 63 weeks and Wood Mackenzie's 2025 survey 44.",
+   "weeks_low": 52,
+   "weeks_high": 80
   },
   {
    "id": "lead_ups_months",
    "label": "UPS lead time",
    "category": "lead_time",
-   "value": 9.0,
+   "value": 11.5,
    "unit": "months",
    "kind": "derived",
    "scope": "US",
-   "low": 6.9,
-   "high": 11.0,
+   "low": 9.2,
+   "high": 13.8,
    "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
    "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
-   "publisher": "Terrapin Construction Group (contractor procurement data; secondary)",
-   "published": "2026-06-10",
-   "accessed": "2026-10-24",
-   "quote": "Static UPS systems in the 500-1,500 kVA range: 30-48 weeks",
-   "note": "30 to 48 weeks (contractor survey, secondary) x 12/52.18."
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-06",
+   "quote": "Modular UPS 2,000+ kVA | 40\u201360 weeks",
+   "also_from": [
+    "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026"
+   ],
+   "note": "40 to 60 weeks for modular UPS of 2,000 kVA and up, the size a hyperscale hall uses (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Units of 500 to 1,500 kVA run 30 to 48 weeks.",
+   "weeks_low": 40,
+   "weeks_high": 60
   },
   {
    "id": "lead_genset_months",
    "label": "Standby generator lead time",
    "category": "lead_time",
-   "value": 18.4,
+   "value": 16.6,
    "unit": "months",
    "kind": "derived",
    "scope": "US",
-   "low": 13.8,
-   "high": 23.0,
-   "source_title": "Data Center Construction Costs Jump 21% Since 2024 (reporting Cushman & Wakefield 2026 Data Center Development Cost Guide)",
-   "source_url": "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/",
-   "publisher": "CRE Daily (citing Cushman & Wakefield)",
-   "published": "2026-08-27",
-   "accessed": "2026-10-24",
-   "quote": "Generators: 60 to 100 weeks",
+   "low": 14.3,
+   "high": 18.9,
+   "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-06",
+   "quote": "Diesel 2,500\u20133,500 kW | 62\u201382 weeks",
    "also_from": [
-    "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026"
+    "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/"
    ],
-   "note": "60 to 100 weeks (Cushman & Wakefield) x 12/52.18."
+   "note": "62 to 82 weeks for diesel sets of 2.5 to 3.5 MW (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Sets of 3.5 to 4.5 MW run 90 to 110 weeks; Cushman & Wakefield's 2026 guide gives 60 to 100.",
+   "weeks_low": 62,
+   "weeks_high": 82
+  },
+  {
+   "id": "lead_hv_swgr_months",
+   "label": "38 kV switchgear lead time",
+   "category": "lead_time",
+   "value": 20.9,
+   "unit": "months",
+   "kind": "derived",
+   "scope": "US",
+   "low": 17.9,
+   "high": 23.9,
+   "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-06",
+   "quote": "38 kV switchgear | 78\u2013104 weeks",
+   "note": "78 to 104 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
+   "weeks_low": 78,
+   "weeks_high": 104
+  },
+  {
+   "id": "lead_sub_tx_months",
+   "label": "Substation transformer lead time, 25 to 50 MVA",
+   "category": "lead_time",
+   "value": 22.4,
+   "unit": "months",
+   "kind": "derived",
+   "scope": "US",
+   "low": 19.5,
+   "high": 25.3,
+   "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-06",
+   "quote": "Substation 25\u201350 MVA | 85\u2013110 weeks",
+   "note": "85 to 110 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
+   "weeks_low": 85,
+   "weeks_high": 110
+  },
+  {
+   "id": "lead_padmount_months",
+   "label": "Pad-mount transformer lead time, up to 5 MVA",
+   "category": "lead_time",
+   "value": 12.1,
+   "unit": "months",
+   "kind": "derived",
+   "scope": "US",
+   "low": 9.2,
+   "high": 14.9,
+   "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-06",
+   "quote": "Pad-mount 0\u20135 MVA (15 kV / 12.5 kV to 480 V) | 40\u201365 weeks",
+   "note": "40 to 65 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
+   "weeks_low": 40,
+   "weeks_high": 65
+  },
+  {
+   "id": "lead_ats_months",
+   "label": "Automatic transfer switch lead time",
+   "category": "lead_time",
+   "value": 7.4,
+   "unit": "months",
+   "kind": "derived",
+   "scope": "US",
+   "low": 5.5,
+   "high": 9.2,
+   "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-06",
+   "quote": "Automatic transfer switches (ATS) | 24\u201340 weeks",
+   "note": "24 to 40 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
+   "weeks_low": 24,
+   "weeks_high": 40
+  },
+  {
+   "id": "lead_lpt_market_months",
+   "label": "Large power transformer lead time, 50 MVA and up, contractor range",
+   "category": "lead_time",
+   "value": 28.7,
+   "unit": "months",
+   "kind": "derived",
+   "scope": "US",
+   "low": 23.0,
+   "high": 34.5,
+   "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-06",
+   "quote": "Generator step-up (GSU) 50\u2013150 MVA | 100\u2013150+ weeks",
+   "note": "100 to 150+ weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
+   "weeks_low": 100,
+   "weeks_high": 150,
+   "weeks_open": true
   },
   {
    "id": "lead_chiller_air_months",
@@ -1723,9 +2118,11 @@
    "source_url": "https://terrapincg.com/news/data-center-chiller-cost-lead-times-2026",
    "publisher": "Terrapin Construction Group",
    "published": "2026-11-08",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "Air-cooled screw, data center frame (350 to 600 tons): 24 to 40",
-   "note": "24 to 40 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18."
+   "note": "24 to 40 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18.",
+   "weeks_low": 24,
+   "weeks_high": 40
   },
   {
    "id": "lead_chiller_water_months",
@@ -1741,9 +2138,11 @@
    "source_url": "https://terrapincg.com/news/data-center-chiller-cost-lead-times-2026",
    "publisher": "Terrapin Construction Group",
    "published": "2026-11-08",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "Water-cooled centrifugal (1,000 to 2,000 tons): 30 to 52",
-   "note": "30 to 52 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18."
+   "note": "30 to 52 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18.",
+   "weeks_low": 30,
+   "weeks_high": 52
   },
   {
    "id": "lead_drycooler_months",
@@ -1759,9 +2158,11 @@
    "source_url": "https://terrapincg.com/news/data-center-chiller-cost-lead-times-2026",
    "publisher": "Terrapin Construction Group",
    "published": "2026-11-08",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "Dry coolers and adiabatic coolers: 20 to 30",
-   "note": "20 to 30 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18."
+   "note": "20 to 30 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18.",
+   "weeks_low": 20,
+   "weeks_high": 30
   },
   {
    "id": "lead_tower_months",
@@ -1777,9 +2178,11 @@
    "source_url": "https://terrapincg.com/news/data-center-chiller-cost-lead-times-2026",
    "publisher": "Terrapin Construction Group",
    "published": "2026-11-08",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "Cooling towers: 14 to 26",
-   "note": "14 to 26 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18."
+   "note": "14 to 26 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18.",
+   "weeks_low": 14,
+   "weeks_high": 26
   },
   {
    "id": "lead_cdu_months",
@@ -1795,9 +2198,11 @@
    "source_url": "https://terrapincg.com/news/data-center-chiller-cost-lead-times-2026",
    "publisher": "Terrapin Construction Group",
    "published": "2026-11-08",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "Coolant distribution units (CDUs): 16 to 26",
-   "note": "16 to 26 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18."
+   "note": "16 to 26 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18.",
+   "weeks_low": 16,
+   "weeks_high": 26
   },
   {
    "id": "lead_crah_months",
@@ -1813,9 +2218,11 @@
    "source_url": "https://terrapincg.com/news/data-center-chiller-cost-lead-times-2026",
    "publisher": "Terrapin Construction Group",
    "published": "2026-11-08",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "CRAH and fan wall units: 11 to 20",
-   "note": "11 to 20 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18."
+   "note": "11 to 20 weeks (Terrapin Construction Group, a design-build contractor, planning figures from order to shipment); midpoint x 12/52.18.",
+   "weeks_low": 11,
+   "weeks_high": 20
   },
   {
    "id": "stress_transformer_months",
@@ -1829,7 +2236,7 @@
    "source_url": "https://www.woodmac.com/news/opinion/supply-shortages-and-an-inflexible-market-give-rise-to-high-power-transformer-lead-times/",
    "publisher": "Wood Mackenzie",
    "published": "2024-04-02",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "have lead times ranging from 80 to 210 weeks",
    "also_from": [
     "https://www.powermag.com/wp-content/uploads/2026/01/making-the-connection-executive-summary-september-2025.pdf"
@@ -1848,7 +2255,7 @@
    "source_url": "https://www.ercot.com/files/docs/2026/04/01/ERCOT_LargeLoad_Update_April2026_B-C_-Hearing.pdf",
    "publisher": "ERCOT",
    "published": "2026-04-01",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Every ~6 months, all submitted requests are clustered and studied together",
    "note": "Missing one ERCOT large-load batch costs a full cadence, about 6 months."
   },
@@ -1880,7 +2287,7 @@
    "source_url": "https://www.utilitydive.com/news/siemens-gas-turbine-backlog-nears-70-gw-as-company-expands-manufacturing/827390/",
    "publisher": "Utility Dive quoting Siemens Energy earnings call",
    "published": "2026-08-10",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "lead times across the company now run three years or more",
    "also_from": [
     "https://www.eia.gov/outlooks/aeo/assumptions/pdf/elec_cost_perf.pdf"
@@ -2205,7 +2612,7 @@
    "source_url": "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/",
    "publisher": "CRE Daily (citing Cushman & Wakefield)",
    "published": "2026-08-27",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "All-in greenfield costs now run from $8.9M to $23.3M per MW",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/"
@@ -2226,7 +2633,7 @@
    "source_url": "https://www.turnerandtownsend.com/insights/data-centre-construction-cost-index-2026-27/",
    "publisher": "Turner & Townsend",
    "published": "2026-10",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "between US$14.00 and US$16.00",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/",
@@ -2248,7 +2655,7 @@
    "source_url": "https://www.turnerandtownsend.com/insights/data-centre-construction-cost-index-2026-27/",
    "publisher": "Turner & Townsend",
    "published": "2026-10",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "between US$14.00 and US$16.00",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/",
@@ -2270,7 +2677,7 @@
    "source_url": "https://www.turnerandtownsend.com/insights/data-centre-construction-cost-index-2026-27/",
    "publisher": "Turner & Townsend",
    "published": "2026-10",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "between US$14.00 and US$16.00",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/",
@@ -2292,7 +2699,7 @@
    "source_url": "https://www.turnerandtownsend.com/insights/data-centre-construction-cost-index-2026-27/",
    "publisher": "Turner & Townsend",
    "published": "2026-10",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "between US$14.00 and US$16.00",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/"
@@ -2311,7 +2718,7 @@
    "source_url": "https://www.datacentres.com/news/data-centre-construction-costs-11m-per-mw",
    "publisher": "Datacentres.com Research (citing JLL)",
    "published": "2026-05-12",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "adding $1-2 million per MW over air-cooled designs",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/"
@@ -2330,7 +2737,7 @@
    "source_url": "https://download.se.com/doc/SPD_VAVR-6LJV7V_EN/VAVR-6LJV7V_R3_EN.pdf",
    "publisher": "Schneider Electric",
    "published": "2011",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "costs ... nearly double when the same UPSs are analyzed as a redundant 2N architecture",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/"
@@ -2368,7 +2775,7 @@
    "source_url": "https://ir.applieddigital.com/news-events/press-releases/detail/137/applied-digital-completes-phase-ii-ready-for-service-at",
    "publisher": "Applied Digital (press release)",
    "published": "2025-11-24",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Building 1 now operates at its full 100 MW critical IT load",
    "note": "Half the load onsite, matching the 50 MW first step of a 100 MW building."
   },
@@ -2471,7 +2878,7 @@
    "source_url": "https://www.eia.gov/analysis/studies/powerplants/capitalcost/pdf/capital_cost_AEO2025.pdf",
    "publisher": "U.S. Energy Information Administration",
    "published": "2024-01",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Aeroderivative CT ... $1,606",
    "also_from": [
     "https://www.eia.gov/analysis/studies/powerplants/capitalcost/pdf/capital_cost_AEO2025.pdf"
@@ -2490,7 +2897,7 @@
    "source_url": "https://www.eia.gov/analysis/studies/powerplants/capitalcost/pdf/capital_cost_AEO2020.pdf",
    "publisher": "U.S. Energy Information Administration",
    "published": "2020-02",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Internal Combustion Engines ... $1810 ... 8295",
    "note": "EIA/Sargent & Lundy 2020 study, Case 4 internal combustion engines, 4 x 5.6 MW, $1,810/kW in 2019 dollars, not escalated to the 2023 dollars of the turbine figure."
   },
@@ -2506,7 +2913,7 @@
    "source_url": "https://www.eia.gov/outlooks/aeo/assumptions/pdf/elec_cost_perf.pdf",
    "publisher": "U.S. Energy Information Administration",
    "published": "2023-03",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Fuel cells ... $6,771",
    "note": "EIA generic fuel cell; Bloom pricing is not public."
   },
@@ -2538,7 +2945,7 @@
    "source_url": "https://www.eia.gov/analysis/studies/powerplants/capitalcost/pdf/capital_cost_AEO2020.pdf",
    "publisher": "U.S. Energy Information Administration",
    "published": "2020-02",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Internal Combustion Engines ... 8295",
    "note": "EIA/Sargent & Lundy 2020 study, Case 4."
   },
@@ -2562,17 +2969,17 @@
    "id": "gas_price_usd_per_mmbtu",
    "label": "Henry Hub natural gas price, 2027",
    "category": "energy",
-   "value": 3.16,
+   "value": 2.88,
    "unit": "USD per MMBtu",
    "kind": "sourced",
    "scope": "US",
    "source_title": "Short-Term Energy Outlook, Natural Gas",
    "source_url": "https://www.eia.gov/outlooks/steo/report/natgas.php",
    "publisher": "U.S. Energy Information Administration",
-   "published": "2026-10-06",
-   "accessed": "2026-10-24",
-   "quote": "Henry Hub spot price will average $3.16 per million British thermal units",
-   "note": "EIA Short-Term Energy Outlook, October 2026: 2027 average forecast; 2026 is $3.48. A hub price: basis and transport to the site are not added, which is an assumption."
+   "published": "2026-11-10",
+   "accessed": "2026-12-06",
+   "quote": "We forecast Henry Hub will average $2.88/MMBtu in 2027, down from $3.37/MMBtu this year",
+   "note": "EIA Short-Term Energy Outlook, November 2026: 2027 average forecast; 2026 is $3.37. The October outlook had $3.16. A hub price: basis and transport to the site are not added, which is an assumption."
   },
   {
    "id": "gpu_gb200",
@@ -2589,7 +2996,7 @@
    "source_url": "https://www.theregister.com/2025/05/27/oracle_openai_40b/",
    "publisher": "The Register",
    "published": "2025-05-27",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Each NVL72 rack is rated for a peak power draw of 120 kilowatts",
    "note": ""
   },
@@ -2608,7 +3015,7 @@
    "source_url": "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai",
    "publisher": "Lenovo Press",
    "published": "2025",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Each rack consumes 135 kW TDP; up to 155 kW peak depending on workload",
    "note": ""
   },
@@ -2627,7 +3034,7 @@
    "source_url": "https://hashrateindex.com/blog/nvidia-vera-rubin-reference-architecture/",
    "publisher": "Hashrate Index (secondary)",
    "published": "undated",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "roughly 190\u2013230 kW per rack",
    "also_from": [
     "https://introl.com/blog/nvidia-vera-rubin-gpu-600kw-racks-2027"
@@ -2671,7 +3078,7 @@
    "source_url": "https://www.wing.vc/content/how-much-does-an-nvidia-nvl72-cost",
    "publisher": "Wing Venture Capital",
    "published": "2026-08",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "a $3 million rack",
    "also_from": [
     "https://www.wing.vc/content/how-much-does-an-nvidia-nvl72-cost"
@@ -2692,7 +3099,7 @@
    "source_url": "https://www.wing.vc/content/how-much-does-an-nvidia-nvl72-cost",
    "publisher": "Wing Venture Capital",
    "published": "2026-08",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "recent purchase orders put it at just under $5.0M without an in-rack CDU",
    "also_from": [
     "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
@@ -2731,7 +3138,7 @@
    "source_url": "https://wccftech.com/nvidia-blackwell-dgx-b200-price-half-a-million-dollars-top-of-the-line-ai-hardware/",
    "publisher": "Wccftech (reporting a Broadberry listing)",
    "published": "2024-10",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "a price tag of $515,410.43",
    "also_from": [
     "https://www.nvidia.com/en-us/data-center/dgx-b200/"
@@ -2895,7 +3302,7 @@
    "source_url": "https://encoradvisors.com/data-center-pricing/",
    "publisher": "Encor Advisors",
    "published": "2026",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "250-500 kW deployments were approaching approximately $196 per kW per month in H2 2025",
    "also_from": [
     "https://www.eia.gov/outlooks/steo/tables/pdf/7ctab.pdf"
@@ -2916,12 +3323,76 @@
    "source_url": "https://canada.hut8.com/resources/press-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-usd7-0-billion",
    "publisher": "Hut 8 (press release)",
    "published": "2025-12-17",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "Total contract value of $7.0 billion over a 15-year base lease term",
    "also_from": [
-    "https://www.hut8.com/news-insights/press-releases/hut-8-commercializes-first-phase-of-1-gw-beacon-point-ai-data-center-campus-with-15-year-352-mw"
+    "https://www.prnewswire.com/news-releases/hut-8-commercializes-first-phase-of-1-gw-beacon-point-ai-data-center-campus-with-15-year-352-mw-it-lease-with-base-term-contract-value-of-9-8-billion-302763484.html"
    ],
-   "note": "Hut 8, River Bend: $7.0B over 15 years for 245 MW = $1.905M per MW-year (average over the term, 3% escalator included). Beacon Point: $9.8B over 15 years for 352 MW = $1.856M, the low end."
+   "note": "Hut 8, River Bend: $7.0B over 15 years for 245 MW = $1.905M per MW-year (average over the term, 3% escalator included). Beacon Point Phase 1 and Phase 2: $9.8B each over 15 years for 352 MW = $1.856M, the low end. The 18-year, $7.2B lease of 1 December 2026 does not give its IT load, so it is not in the range."
+  },
+  {
+   "id": "lease_beacon_point_2_contract_busd",
+   "label": "Beacon Point Phase 2 lease, base-term contract value",
+   "category": "lease",
+   "value": 9.8,
+   "unit": "USD billion",
+   "kind": "sourced",
+   "scope": "TX",
+   "source_title": "Hut 8 Fully Commercializes 1 GW Beacon Point AI Data Center Campus with Second 352 MW IT Lease, Bringing Campus-Level Base-Term Contract Value to $19.6 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-fully-commercializes-1-gw-beacon-point-ai-data-center-campus-with-second-352-mw-it-lease-bringing-campus-level-base-term-contract-value-to-19-6-billion-302829514.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-07-20",
+   "accessed": "2026-12-06",
+   "quote": "$9.8 billion over a 15-year base lease term, inclusive of a 3.0% annual base rent escalator",
+   "note": ""
+  },
+  {
+   "id": "lease_beacon_point_2_it_mw",
+   "label": "Beacon Point Phase 2 lease, IT capacity",
+   "category": "lease",
+   "value": 352,
+   "unit": "MW IT",
+   "kind": "sourced",
+   "scope": "TX",
+   "source_title": "Hut 8 Fully Commercializes 1 GW Beacon Point AI Data Center Campus with Second 352 MW IT Lease, Bringing Campus-Level Base-Term Contract Value to $19.6 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-fully-commercializes-1-gw-beacon-point-ai-data-center-campus-with-second-352-mw-it-lease-bringing-campus-level-base-term-contract-value-to-19-6-billion-302829514.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-07-20",
+   "accessed": "2026-12-06",
+   "quote": "Second 352 MW IT Lease",
+   "note": ""
+  },
+  {
+   "id": "lease_inhouse_200_contract_busd",
+   "label": "200 MW in-house build lease, base-term contract value",
+   "category": "lease",
+   "value": 7.2,
+   "unit": "USD billion",
+   "kind": "sourced",
+   "scope": "US",
+   "source_title": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out",
+   "source_url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-12-01",
+   "accessed": "2026-12-06",
+   "quote": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models",
+   "note": "The release gives the utility capacity (about 200 MW) but not the IT load, so no rent per MW of IT can be worked out for this lease."
+  },
+  {
+   "id": "lease_inhouse_200_term_years",
+   "label": "200 MW in-house build lease, base term",
+   "category": "lease",
+   "value": 18,
+   "unit": "years",
+   "kind": "sourced",
+   "scope": "US",
+   "source_title": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out",
+   "source_url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-12-01",
+   "accessed": "2026-12-06",
+   "quote": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models",
+   "note": ""
   },
   {
    "id": "lease_term_years",
@@ -2951,7 +3422,7 @@
    "source_url": "https://www.prnewswire.com/news-releases/hut-8-closes-3-25-billion-of-investment-grade-senior-secured-notes-in-landmark-financing-for-river-bend-data-center-project-302759566.html",
    "publisher": "Hut 8 (press release, PR Newswire)",
    "published": "2026-04-30",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "Hut 8 Closes $3.25 Billion of Investment-Grade Senior Secured Notes",
    "note": "Proceeds build the 245 MW turnkey data center and its substation, return about $184M of prior equity to Hut 8 and fund debt service reserves; the release says the project is fully funded by the offering. So $3.25B is an upper bound on the build cost."
   },
@@ -2967,7 +3438,7 @@
    "source_url": "https://canada.hut8.com/resources/press-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-usd7-0-billion",
    "publisher": "Hut 8 (press release)",
    "published": "2025-12-17",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "Total contract value of $7.0 billion over a 15-year base lease term",
    "note": "$7.0B / 15 years."
   },
@@ -2983,7 +3454,7 @@
    "source_url": "https://canada.hut8.com/resources/press-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-usd7-0-billion",
    "publisher": "Hut 8 (press release)",
    "published": "2025-12-17",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "Total contract value of $7.0 billion over a 15-year base lease term",
    "also_from": [
     "https://www.prnewswire.com/news-releases/hut-8-closes-3-25-billion-of-investment-grade-senior-secured-notes-in-landmark-financing-for-river-bend-data-center-project-302759566.html"
@@ -2998,13 +3469,13 @@
    "unit": "",
    "kind": "sourced",
    "scope": "US",
-   "text": "The tenant brings its own GPUs; the developer owns land, building, power and cooling.",
-   "source_title": "Hut 8 signs 352MW data center lease in Texas with investment grade tenant",
-   "source_url": "https://datacenterdynamics.com/en/news/hut-8-signs-352mw-data-center-lease-in-texas-with-investment-grade-tenant/",
-   "publisher": "Data Center Dynamics (reporting Hut 8)",
-   "published": "2026-05",
-   "accessed": "2026-11-11",
-   "quote": "The tenant will deploy dedicated compute infrastructure at the campus",
+   "text": "The tenant brings the GPUs",
+   "source_title": "Hut 8 Commercializes First Phase of 1 GW Beacon Point AI Data Center Campus with 15-Year, 352 MW IT Lease with Base-Term Contract Value of $9.8 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-commercializes-first-phase-of-1-gw-beacon-point-ai-data-center-campus-with-15-year-352-mw-it-lease-with-base-term-contract-value-of-9-8-billion-302763484.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-05-06",
+   "accessed": "2026-12-06",
+   "quote": "will deploy dedicated compute infrastructure at the campus",
    "note": "Under these leases the developer owns land, building, power and cooling; the tenant brings the GPUs."
   },
   {
@@ -3020,7 +3491,7 @@
    "source_url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
    "publisher": "NVIDIA",
    "published": "2026",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "in a rack-scale, liquid-cooled design",
    "note": "NVIDIA sells the rack liquid cooled only; no air-cooled version."
   },
@@ -3037,7 +3508,7 @@
    "source_url": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
    "publisher": "NVIDIA",
    "published": "2026-07",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "features a fully liquid-cooled, rack-scale architecture",
    "note": "NVIDIA sells the rack liquid cooled only."
   },
@@ -3054,7 +3525,7 @@
    "source_url": "https://www.storagereview.com/news/nvidia-offers-a-preview-of-whats-next-for-gigawatt-scale-ai-factories-at-the-ocp-global-summit",
    "publisher": "StorageReview (reporting NVIDIA)",
    "published": "2025-10",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "The Vera Rubin NVL144 rack design features energy-efficient 45\u00b0C liquid cooling",
    "note": "Secondary source reporting NVIDIA's OCP presentation."
   },
@@ -3072,7 +3543,7 @@
    "source_url": "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai",
    "publisher": "Lenovo Press",
    "published": "2026",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "about 10% to air and 90% to liquid",
    "also_from": [
     "https://www.vertiv.com/4a9fd7/globalassets/shared/vertiv-smartit-for-nvidia-gb300-nvl72_datasheet_englis_sl-80699.pdf"
@@ -3091,7 +3562,7 @@
    "source_url": "https://www.vertiv.com/4add96/globalassets/documents/data-sheets/vertiv-coolloop-thermal-wall-ds-en-na-sl-70713-web.pdf",
    "publisher": "Vertiv",
    "published": "2025-12",
-   "accessed": "2026-11-11",
+   "accessed": "2026-12-06",
    "quote": "CA80 model up to 500 kW",
    "note": "Gallery-side chilled-water fan wall for air and hybrid (liquid plus air) halls; the CA60 is 400 kW."
   },
@@ -7037,7 +7508,7 @@
    "source_url": "https://www.airedale.com/wp-content/uploads/2020/01/AireWall-ONE-Brochure.pdf",
    "publisher": "Airedale by Modine",
    "published": "2020",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "Entering Water Temperature 14\u00b0C/57\u00b0F 26\u00b0C/79\u00b0F 20\u00b0C/68\u00b0F",
    "note": "Airedale, a cooling maker owned by Modine: minimum 14, maximum 26, design 20 C. Used for the air side of every hall and as the supply for air halls."
   },
@@ -7069,7 +7540,7 @@
    "source_url": "https://www.apiheattransfer.com/wp-content/uploads/2026/06/API-Heat-Transfer-M186-Final-v2.pdf",
    "publisher": "API Heat Transfer",
    "published": "2026-06",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "a standard heat exchanger typically operates with a 2 \u00b0C temperature approach",
    "note": "API Heat Transfer, a heat exchanger maker. Xylem gives 2 F (1.1 K) as the practical minimum."
   },
@@ -7121,7 +7592,7 @@
    "source_url": "https://lawfilesext.leg.wa.gov/Law/WACArchive/2024/pdf/WAC%20%2051%20-%2011C%20CHAPTER/WAC%20%2051%20-%2011C-403323.pdf",
    "publisher": "Washington State Legislature",
    "published": "2024-08",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "\u2265 150 tons EER(Btu/Wh) \u2265 10.100",
    "note": "EER 10.1 / 3.412 = COP 2.96 at standard rating conditions (7 C chilled water). With warm water the lift is smaller and the real COP is higher, so this is conservative."
   },
@@ -7137,7 +7608,7 @@
    "source_url": "https://lawfilesext.leg.wa.gov/Law/WACArchive/2024/pdf/WAC%20%2051%20-%2011C%20CHAPTER/WAC%20%2051%20-%2011C-403323.pdf",
    "publisher": "Washington State Legislature",
    "published": "2024-08",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "\u2265 600 tons kW/ton \u2264 0.560",
    "note": "3.517 / 0.560 = COP 6.28 at standard rating conditions; conservative for warm water for the same reason."
   },
@@ -7153,7 +7624,7 @@
    "source_url": "https://www.resale.de/images/161618957_g_rueckkuehler-lf-pd203t4h-080y06d_2023-04-dn100.pdf",
    "publisher": "Kelvion",
    "published": "2023-04",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "Capacity [kW] 515,87",
    "note": "Kelvion, a heat exchanger maker: 6 fans at 1,708 W each = 10.25 kW for 515.87 kW. Inside the 0.01 to 0.06 range in Wenzel et al. (2023)."
   },
@@ -7187,7 +7658,7 @@
    "source_url": "https://www.vertiv.cn/4a480e/globalassets/shared/vertiv-coolchipcdu-2300kw-_datasheet_global-english_sl-80607.pdf",
    "publisher": "Vertiv",
    "published": "undated",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "Nominal Power Consumption 47.8 kW",
    "note": "47.8 kW nominal power / 2,300 kW nominal capacity."
   },
@@ -7203,7 +7674,7 @@
    "source_url": "https://onebuilding.org/archive/equest-users-onebuilding.org/2013-November/038272.html",
    "publisher": "Building simulation users' list, quoting ASHRAE 90.1 Appendix G (secondary)",
    "published": "2013-11",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "22 W/gpm per G3.1.3.10",
    "note": "22 W per gpm (ASHRAE 90.1 Appendix G baseline) at a 12 F loop rise: 3,412 Btu/h per kW / (500 x 12) = 0.569 gpm per kW, x 22 W = 12.5 W per kW. Conservative for warm-water loops, which run a wider rise."
   },
@@ -7219,7 +7690,7 @@
    "source_url": "https://onebuilding.org/archive-part2/bldg-sim-onebuilding.org/2016-August/002393.html",
    "publisher": "Building simulation users' list, quoting ASHRAE 90.1 Appendix G (secondary)",
    "published": "2016-08",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "The condenser water pump will always be 19 w / gpm",
    "note": "19 W per gpm (ASHRAE 90.1 Appendix G baseline) at a 10 F range: 0.682 gpm per kW x 19 W = 13.0 W per kW. Towers only; a dry cooler loop shares the facility pumps."
   },
@@ -7235,7 +7706,7 @@
    "source_url": "https://www.vertiv.com/4add96/globalassets/documents/data-sheets/vertiv-coolloop-thermal-wall-ds-en-na-sl-70713-web.pdf",
    "publisher": "Vertiv",
    "published": "undated",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "CA80 model up to 500 kW",
    "note": "Power input 25.5 kW / 500 kW for the CA80."
   },
@@ -7253,7 +7724,7 @@
    "source_url": "https://mitsubishicritical.com/sa-enl0023r1-how-to-achieve-lower-pue-in-your-data-center",
    "publisher": "Mitsubishi Electric Power Products, UPS Division",
    "published": "2018-01",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "allow for efficiencies up to 97%",
    "note": "UPS at 97% efficiency (Mitsubishi Electric, a UPS maker) loses 0.031 kW per kW of IT; about 0.01 more for transformers, distribution and lighting is our assumption. ENERGY STAR, the EPA efficiency programme, puts legacy distribution losses at 10 to 12% of total energy, so 0.06 is the high end."
   },
@@ -7324,7 +7795,7 @@
    "source_url": "https://emp.lbl.gov/sites/default/files/2025-12/Queued%20Up%202025%20Edition%20-%2012.15.2025.pdf",
    "publisher": "Lawrence Berkeley National Laboratory",
    "published": "2025-12",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "typical project built in 2024 took 55 months from the interconnection request",
    "note": "Median IR-to-COD for projects reaching COD in 2024 (slide 5/48). Report says duration is longer in FERC-jurisdictional ISOs; no per-ISO median given in text."
   },
@@ -7340,7 +7811,7 @@
    "source_url": "https://emp.lbl.gov/sites/default/files/2025-12/Queued%20Up%202025%20Edition%20-%2012.15.2025.pdf",
    "publisher": "Lawrence Berkeley National Laboratory",
    "published": "2025-12",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Only 13% of capacity ... from 2000-2019 had reached commercial operations",
    "note": "Capacity-weighted; 77% of that capacity withdrawn."
   },
@@ -7372,7 +7843,7 @@
    "source_url": "https://www.ercot.com/files/docs/2026/04/01/ERCOT_LargeLoad_Update_April2026_B-C_-Hearing.pdf",
    "publisher": "ERCOT",
    "published": "2026-04-01",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "approximately 410 GW of Large Loads seeking interconnection",
    "note": "Up 178 GW since end of 2025 (ERCOT Board item 9, April 2026)."
   },
@@ -7388,7 +7859,7 @@
    "source_url": "https://www.ercot.com/files/docs/2026/04/01/ERCOT_LargeLoad_Update_April2026_B-C_-Hearing.pdf",
    "publisher": "ERCOT",
    "published": "2026-04-01",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "~87% are data centers",
    "note": "Chart shows 87.6%."
   },
@@ -7404,7 +7875,7 @@
    "source_url": "https://www.ercot.com/files/docs/2026/10/16/ERCOT-Monthly-Operational-Overview-September.pdf",
    "publisher": "ERCOT",
    "published": "2026-10-16",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Of the 9,456 MW that have received Approval to Energize",
    "note": "Cumulative approvals as of September 2026 report."
   },
@@ -7420,7 +7891,7 @@
    "source_url": "https://www.ercot.com/files/docs/2026/10/16/ERCOT-Monthly-Operational-Overview-September.pdf",
    "publisher": "ERCOT",
    "published": "2026-10-16",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "non-simultaneous monthly peak consumption of 4,132 MW in September 2026",
    "note": "ERCOT's proxy for how much approved large load is operating."
   },
@@ -7436,7 +7907,7 @@
    "source_url": "https://www.gtlaw.com/insights/2026/3/texas-senate-bill-6-update-what-data-centers-large-load-customers-should-know-about-proposed-interconnection-standards",
    "publisher": "Greenberg Traurig (summarizing PUCT draft 16 TAC 25.194 under SB 6)",
    "published": "2026-03-17",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "interconnection standards for new loads of 75 MW or greater",
    "note": "Applies to new interconnections, projects reaching 75 MW, or 75 MW additions."
   },
@@ -7484,7 +7955,7 @@
    "source_url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5ai---dominion_energy.pdf",
    "publisher": "Dominion Energy via PJM",
    "published": "2026-09-29",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Approximately 54GW of capacity under contract (ELOA, CLOA, ESA)",
    "note": "9,356 MW CLOA + 11,997 MW ESA (firm) + 32,473 MW ELOA (non-firm, 2032+)."
   },
@@ -7500,7 +7971,7 @@
    "source_url": "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2026/20260929/20260929-item-5ai---dominion_energy.pdf",
    "publisher": "Dominion Energy via PJM",
    "published": "2026-09-29",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Data center billing peak load as of August 2026 is 4.8 GW",
    "note": "55 data center companies, ~500 metered accounts connected."
   },
@@ -7516,7 +7987,7 @@
    "source_url": "https://www.utilitydive.com/news/georgia-power-large-load-data-centers/806300/",
    "publisher": "Utility Dive quoting Georgia Power PSC filings",
    "published": "2025-11-24",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "shrank a net 6 GW ... to 50.9 GW",
    "note": "Near-term (winter 2028/29) pipeline 24.4 GW."
   },
@@ -7564,7 +8035,7 @@
    "source_url": "https://gridstrategiesllc.com/wp-content/uploads/Grid-Strategies-National-Load-Growth-Report-2025.pdf",
    "publisher": "Grid Strategies",
    "published": "2025-11",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "peak demand growth forecast at 166 GW, a 3.7% annual rate",
    "note": "~90 GW linked to data centers; report notes independent analysts see ~65 GW DC through 2030."
   },
@@ -7582,7 +8053,7 @@
    "source_url": "https://gridstrategiesllc.com/wp-content/uploads/Grid-Strategies-National-Load-Growth-Report-2025.pdf",
    "publisher": "Grid Strategies",
    "published": "2025-11",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "new large-scale transmission can take 6-10 years to construct",
    "note": "Central value is midpoint (ours)."
   },
@@ -7630,7 +8101,7 @@
    "source_url": "https://www.epa.gov/title-v-operating-permits/who-has-obtain-title-v-permit",
    "publisher": "U.S. Environmental Protection Agency",
    "published": "2025",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "major source threshold for any air pollutant is 100 tons/year",
    "note": "Default value; lower thresholds apply in nonattainment areas for the nonattainment pollutant."
   },
@@ -7646,7 +8117,7 @@
    "source_url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-52/subpart-A/section-52.21",
    "publisher": "eCFR (U.S. Government Publishing Office)",
    "published": "2026",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "potential to emit, 250 tons per year or more of a regulated NSR pollutant",
    "note": "52.21(b)(1)(i)(B). Data centers are not one of the 28 listed categories, so 250 tpy applies in attainment areas; Virginia DEQ webinar (ALL4, 2026) confirms 250 tpy for data centers."
   },
@@ -7662,7 +8133,7 @@
    "source_url": "https://www.epa.gov/stationary-sources-air-pollution/clean-air-act-resources-data-centers",
    "publisher": "U.S. Environmental Protection Agency",
    "published": "2026-10-01",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "500 hours is an appropriate default assumption for estimating the number of hours",
    "note": "From the September 1995 EPA PTE memo linked on EPA's data center hub (page created 2025-09-05, updated 2026-10-01). Multiplied by generator count this sets whether a campus crosses 100/250 tpy."
   },
@@ -7694,7 +8165,7 @@
    "source_url": "https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center",
    "publisher": "TechCrunch quoting Shelby County Health Department permit",
    "published": "2025-07-03",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "up to 247 megawatts",
    "note": "15 Solar SMT-130 turbines; permit allows 87 tons NOx per rolling 12 months."
   },
@@ -7726,7 +8197,7 @@
    "source_url": "https://nepa.gov/sites/default/files/documents/CEQ_EIS_Timeline_Report_2025-1-13.pdf",
    "publisher": "Council on Environmental Quality",
    "published": "2025-01-13",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "environmental assessments initiated and completed from 2021 to 2023, the average completion time was 9.6 months",
    "note": "CEQ says ~99% of NEPA analyses are EAs or categorical exclusions. USFS study (2005-2020) cited by Roosevelt Institute gives EA mean 1.7 yr, median 1.2 yr."
   },
@@ -7742,7 +8213,7 @@
    "source_url": "https://nepa.gov/sites/default/files/documents/CEQ_EIS_Timeline_Report_2025-1-13.pdf",
    "publisher": "Council on Environmental Quality",
    "published": "2025-01-13",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "median time from NOI to ROD was 2.5 years",
    "note": "Down from 3.5 years for 2010-2018 (CEQ 2020 report: mean 4.5, median 3.5 over 1,276 EISs)."
   },
@@ -7758,7 +8229,7 @@
    "source_url": "https://escholarship.org/content/qt32d6m0d1/qt32d6m0d1.pdf",
    "publisher": "Lawrence Berkeley National Laboratory",
    "published": "2024-12",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "reaching 176 TWh by 2023, representing 4.4% of total U.S. electricity consumption",
    "note": "Report to Congress."
   },
@@ -7776,7 +8247,7 @@
    "source_url": "https://escholarship.org/content/qt32d6m0d1/qt32d6m0d1.pdf",
    "publisher": "Lawrence Berkeley National Laboratory",
    "published": "2024-12",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "roughly 325 and 580 TWh in 2028",
    "note": "6.7% to 12.0% of forecast US consumption; central value is midpoint."
   },
@@ -7856,7 +8327,7 @@
    "source_url": "https://www.cushmanwakefield.com/en/united-states/insights/data-center-development-cost-guide",
    "publisher": "Cushman & Wakefield",
    "published": "2026",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "up 21% per MW since we published our last report",
    "note": "Cushman & Wakefield 2026 guide vs its Q4 2024 edition. Now cited to the original publisher (first read through CRE Daily (citing Cushman & Wakefield))."
   },
@@ -7888,7 +8359,7 @@
    "source_url": "https://www.jll.com/en-us/insights/global-data-center-outlook",
    "publisher": "JLL",
    "published": "2026-01-05",
-   "accessed": "2026-11-13",
+   "accessed": "2026-12-06",
    "quote": "the average global cost will increase 6% to $11.3 million per MW",
    "note": "JLL forecast; +6% YoY, +47% vs 2020 ($7.7M/MW). Now cited to the original publisher (first read through Datacentres.com Research (citing JLL))."
   },
@@ -7924,7 +8395,7 @@
    "source_url": "https://www.datacentres.com/news/data-centre-construction-costs-11m-per-mw",
    "publisher": "Datacentres.com Research (citing JLL)",
    "published": "2026-05-12",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "modular approaches can reduce construction timelines by 30-40% and costs by 10-15%",
    "note": "Central = midpoint; timeline saving 30-40% is in lead_time pack scope but noted here."
   },
@@ -7940,7 +8411,7 @@
    "source_url": "https://www.nasdaq.com/press-release/vertiv-codevelops-nvidia-complete-power-and-cooling-blueprint-nvidia-gb200-nvl72",
    "publisher": "Vertiv (Business Wire via Nasdaq)",
    "published": "2024-10-15",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "delivers turnkey AI critical infrastructure up to 50% faster than onsite builds",
    "note": "Vendor claim, 'up to'."
   },
@@ -7974,7 +8445,7 @@
    "source_url": "https://www.datacenterknowledge.com/ai-data-centers/ai-rack-density-s-real-limits-power-cooling-failure-risk",
    "publisher": "Data Center Knowledge (citing Uptime Institute, Schneider Electric)",
    "published": "2026-08-28",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "cold plates on the chip now handles 100 to 150 kW per rack",
    "note": "Central = midpoint."
   },
@@ -8006,7 +8477,7 @@
    "source_url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
    "publisher": "NVIDIA",
    "published": "2025",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "connects 36 Grace CPUs and 72 Blackwell GPUs in a rack-scale, liquid-cooled design",
    "note": "Liquid-cooled rack-scale system."
   },
@@ -8022,7 +8493,7 @@
    "source_url": "https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0",
    "publisher": "Uptime Institute",
    "published": "2025-07",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "The average of the modal densities in our total sample reaches almost 9 kW",
    "note": "7.5 kW excluding outliers; 82% of operators have no racks above 30 kW."
   },
@@ -8054,7 +8525,7 @@
    "source_url": "https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0",
    "publisher": "Uptime Institute",
    "published": "2025-07",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "In 2025, respondents' annual PUE had a weighted average of 1.54",
    "note": "Weighted average; 1.56 in 2024, 1.58 in 2023."
   },
@@ -8086,7 +8557,7 @@
    "source_url": "https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0",
    "publisher": "Uptime Institute",
    "published": "2025-07",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "Power remains the top cause of impactful outages, accounting for 45% of incidents in 2025.",
    "note": "Down from 54% in 2024; 1 in 10 outages serious or severe."
   },
@@ -8102,7 +8573,7 @@
    "source_url": "https://www.turnerandtownsend.com/en-us/news/ai-data-center-rush-raises-alarm-over-construction-supply-chain/",
    "publisher": "Turner & Townsend",
    "published": "2025-11-05",
-   "accessed": "2026-10-24",
+   "accessed": "2026-12-06",
    "quote": "83 percent of respondents believe local supply chains are not well prepared",
    "note": "T&T survey of 280 experts; 48% say power availability is the biggest obstacle to schedule."
   },
@@ -8207,6 +8678,312 @@
    "accessed": "2026-10-24",
    "quote": "Nearly 5 years. For comparison, it was about 3 years in 2015",
    "note": "Generator queue, used as proxy for on-site generation. >70% of requests withdrawn (72% by number, 2000-2018)."
+  },
+  {
+   "id": "proj_river_bend_1",
+   "label": "River Bend: lease",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "245 MW IT, 15 years, $7.0 billion",
+   "source_title": "Hut 8 Signs 15-Year, 245 MW AI Data Center Lease at River Bend Campus with Total Contract Value of $7.0 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-7-0-billion-302644600.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2025-12-17",
+   "accessed": "2026-12-06",
+   "quote": "15-year 245 MW IT lease valued at $7.0 billion over the base term",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_river_bend_2",
+   "label": "River Bend: utility capacity",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "330 MW, Entergy Louisiana",
+   "source_title": "Hut 8 Signs 15-Year, 245 MW AI Data Center Lease at River Bend Campus with Total Contract Value of $7.0 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-7-0-billion-302644600.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2025-12-17",
+   "accessed": "2026-12-06",
+   "quote": "secured an initial 330 MW of utility capacity for the campus",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_river_bend_3",
+   "label": "River Bend: first delivery",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Initial data hall, Q2 2027",
+   "source_title": "Hut 8 Signs 15-Year, 245 MW AI Data Center Lease at River Bend Campus with Total Contract Value of $7.0 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-7-0-billion-302644600.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2025-12-17",
+   "accessed": "2026-12-06",
+   "quote": "Initial data hall at River Bend scheduled for completion and commissioning in Q2 2027",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_river_bend_4",
+   "label": "River Bend: delivery partners",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Jacobs (EPCM) with Vertiv",
+   "source_title": "Hut 8 Signs 15-Year, 245 MW AI Data Center Lease at River Bend Campus with Total Contract Value of $7.0 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value-of-7-0-billion-302644600.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2025-12-17",
+   "accessed": "2026-12-06",
+   "quote": "is engaged as EPCM (Engineering, Procurement and Construction Management) partner",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_river_bend_5",
+   "label": "River Bend: progress",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Steel and foundations done on all four halls; substation first energized",
+   "source_title": "Hut 8 Reports Third Quarter 2026 Results",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-reports-third-quarter-2026-results-302928583.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "completion of structural steel and building foundations across all four data halls and initial energization of the campus substation",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_beacon_point_1_1",
+   "label": "Beacon Point, Phase 1: lease",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "352 MW IT, 15 years, $9.8 billion",
+   "source_title": "Hut 8 Commercializes First Phase of 1 GW Beacon Point AI Data Center Campus with 15-Year, 352 MW IT Lease with Base-Term Contract Value of $9.8 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-commercializes-first-phase-of-1-gw-beacon-point-ai-data-center-campus-with-15-year-352-mw-it-lease-with-base-term-contract-value-of-9-8-billion-302763484.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-05-06",
+   "accessed": "2026-12-06",
+   "quote": "Total contract value of $9.8 billion over a 15-year base lease term",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_beacon_point_1_2",
+   "label": "Beacon Point, Phase 1: utility capacity",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "1,000 MW campus, AEP Texas; first energization Q1 2027",
+   "source_title": "Hut 8 Commercializes First Phase of 1 GW Beacon Point AI Data Center Campus with 15-Year, 352 MW IT Lease with Base-Term Contract Value of $9.8 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-commercializes-first-phase-of-1-gw-beacon-point-ai-data-center-campus-with-15-year-352-mw-it-lease-with-base-term-contract-value-of-9-8-billion-302763484.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-05-06",
+   "accessed": "2026-12-06",
+   "quote": "1,000 MW of utility capacity with initial energization expected in Q1 2027",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_beacon_point_1_3",
+   "label": "Beacon Point, Phase 1: first delivery",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Initial data hall, Q3 2027",
+   "source_title": "Hut 8 Commercializes First Phase of 1 GW Beacon Point AI Data Center Campus with 15-Year, 352 MW IT Lease with Base-Term Contract Value of $9.8 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-commercializes-first-phase-of-1-gw-beacon-point-ai-data-center-campus-with-15-year-352-mw-it-lease-with-base-term-contract-value-of-9-8-billion-302763484.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-05-06",
+   "accessed": "2026-12-06",
+   "quote": "Initial data hall delivery expected in Q3 2027",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_beacon_point_1_4",
+   "label": "Beacon Point, Phase 1: delivery partners",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Jacobs (EPCM) with Vertiv; NVIDIA DSX reference design",
+   "source_title": "Hut 8 Commercializes First Phase of 1 GW Beacon Point AI Data Center Campus with 15-Year, 352 MW IT Lease with Base-Term Contract Value of $9.8 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-commercializes-first-phase-of-1-gw-beacon-point-ai-data-center-campus-with-15-year-352-mw-it-lease-with-base-term-contract-value-of-9-8-billion-302763484.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-05-06",
+   "accessed": "2026-12-06",
+   "quote": "is retained as EPCM (Engineering, Procurement and Construction Management) lead",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_beacon_point_1_5",
+   "label": "Beacon Point, Phase 1: progress",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Substation construction, foundations and underground utilities under way",
+   "source_title": "Hut 8 Reports Third Quarter 2026 Results",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-reports-third-quarter-2026-results-302928583.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "commencement of construction of the campus substation, foundation work and underground utility work at Phase 1",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_beacon_point_2_1",
+   "label": "Beacon Point, Phase 2: lease",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "352 MW IT, 15 years, $9.8 billion",
+   "source_title": "Hut 8 Fully Commercializes 1 GW Beacon Point AI Data Center Campus with Second 352 MW IT Lease, Bringing Campus-Level Base-Term Contract Value to $19.6 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-fully-commercializes-1-gw-beacon-point-ai-data-center-campus-with-second-352-mw-it-lease-bringing-campus-level-base-term-contract-value-to-19-6-billion-302829514.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-07-20",
+   "accessed": "2026-12-06",
+   "quote": "$9.8 billion over a 15-year base lease term, inclusive of a 3.0% annual base rent escalator",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_beacon_point_2_2",
+   "label": "Beacon Point, Phase 2: utility capacity",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "500 MW of the 1,000 MW campus",
+   "source_title": "Hut 8 Fully Commercializes 1 GW Beacon Point AI Data Center Campus with Second 352 MW IT Lease, Bringing Campus-Level Base-Term Contract Value to $19.6 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-fully-commercializes-1-gw-beacon-point-ai-data-center-campus-with-second-352-mw-it-lease-bringing-campus-level-base-term-contract-value-to-19-6-billion-302829514.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-07-20",
+   "accessed": "2026-12-06",
+   "quote": "supported by 500 MW of utility capacity",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_beacon_point_2_3",
+   "label": "Beacon Point, Phase 2: first delivery",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Initial Phase 2 data hall, Q2 2028",
+   "source_title": "Hut 8 Fully Commercializes 1 GW Beacon Point AI Data Center Campus with Second 352 MW IT Lease, Bringing Campus-Level Base-Term Contract Value to $19.6 Billion",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-fully-commercializes-1-gw-beacon-point-ai-data-center-campus-with-second-352-mw-it-lease-bringing-campus-level-base-term-contract-value-to-19-6-billion-302829514.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-07-20",
+   "accessed": "2026-12-06",
+   "quote": "Initial Phase 2 data hall delivery expected in Q2 2028",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_beacon_point_2_4",
+   "label": "Beacon Point, Phase 2: progress",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Civil design",
+   "source_title": "Hut 8 Reports Third Quarter 2026 Results",
+   "source_url": "https://www.prnewswire.com/news-releases/hut-8-reports-third-quarter-2026-results-302928583.html",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-11",
+   "accessed": "2026-12-06",
+   "quote": "and civil design for Phase 2",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_in_house_200_1",
+   "label": "200 MW in-house build: lease",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "18 years, $7.2 billion; IT load not disclosed",
+   "source_title": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out",
+   "source_url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-12-01",
+   "accessed": "2026-12-06",
+   "quote": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_in_house_200_2",
+   "label": "200 MW in-house build: utility capacity",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "About 200 MW, already energized and interconnected",
+   "source_title": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out",
+   "source_url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-12-01",
+   "accessed": "2026-12-06",
+   "quote": "Approximately 200 MW of energized, interconnected utility capacity",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_in_house_200_3",
+   "label": "200 MW in-house build: target",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Completion of the AI build-out, Q2 2027",
+   "source_title": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out",
+   "source_url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-12-01",
+   "accessed": "2026-12-06",
+   "quote": "supports a target of Q2 2027 for completion of the AI build-out",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_in_house_200_4",
+   "label": "200 MW in-house build: build approach",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Self-performed by a Hut 8 affiliate",
+   "source_title": "Hut 8 Signs 18-Year, $7.2 Billion Lease with a Developer of Frontier AI Models and Launches Its First In-House AI Data Center Build-Out",
+   "source_url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-12-01",
+   "accessed": "2026-12-06",
+   "quote": "Hut 8 will self-perform the AI build-out",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
   }
  ]
 }
