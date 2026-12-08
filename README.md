@@ -4,6 +4,15 @@ A speed-to-market planner for AI data centers. It tells you how many months it t
 
 In AI, time to first token is how long a model takes to start answering. Here it is how long a site takes to go from bare land to a data center serving its first token.
 
+## What is in version 3.0
+
+- **Planner.** Seven choices give a schedule, its critical path, the build cost and a 3D site drawn from a real site plan (separate yards, three data halls, no overlapping footprints).
+- **Long-lead equipment.** An order-by board with one line per package, each order tracked as promised, now expected and needed by, a portfolio view across four public projects, and team views for supply chain, project team, executive and finance.
+- **Share and export.** Links reopen the same project, view and loaded orders. Excel, CSV and JSON in one tidy layout for Power BI or SQL, a one-page status PDF and a feasibility study PDF, all made in the browser.
+- **Data & Sources.** Every value with its publisher, source and read date, or labelled as an assumption.
+
+Short guide: [docs.html](https://builtbyaarya.github.io/time-to-first-token/docs.html). Releases: [changelog.html](https://builtbyaarya.github.io/time-to-first-token/changelog.html). An independent project, built to be licensed.
+
 ![The share card: the finished site with the headline numbers](docs/assets/share-card.png)
 
 ## Who it is for
