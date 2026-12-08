@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.0, 8 December 2026
+
+- App shell: left navigation on wide screens, with Docs and Changelog pages.
+- 3D site drawn from a site plan: every yard in its own zone with clearances, the solar field on its own set-back plot, the power line ending on the substation gantry, and an automated check that fails if any two footprints intersect.
+- Section view shows three labelled data halls with rack rows in hot and cold aisles and the electrical rooms beside them.
+- The build plays as a calm construction time-lapse: site prep, foundations, structure, then equipment arriving yard by yard.
+- Long-lead equipment is its own tab: an order-by board with one line per package, delivery performance with promised, now expected and needed-by markers, a portfolio view, and team views for supply chain, project team, executive and finance.
+- Share links reopen the same project, view, filters and loaded orders. Exports: Excel, CSV and JSON in one tidy layout, a one-page status PDF, and a feasibility study PDF made in the browser.
+- Critical path: the utility wait is treated as a floor, so transformers carry their real spare time instead of showing as critical. The chart has plain bar styles and a legend.
+
 ## 2.3.0, 7 December 2026
 
 One product instead of two tabs, on a re-read data pack. Data pack 2026.12.06: 284 values (191 sourced, 75 derived, 18 assumptions).

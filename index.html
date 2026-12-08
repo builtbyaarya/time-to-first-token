@@ -44,11 +44,20 @@
     <div class="bar-in">
       <a class="brand" href="./" id="brand">Time to First Token</a>
       <nav class="tabs" role="tablist" aria-label="Views">
-        <button type="button" role="tab" id="tab-planner" aria-controls="view-planner" aria-selected="true" data-tab="planner">Planner</button>
-        <button type="button" role="tab" id="tab-longlead" aria-controls="view-longlead" aria-selected="false" data-tab="longlead">Long-lead equipment</button>
-        <button type="button" role="tab" id="tab-data" aria-controls="view-data" aria-selected="false" data-tab="data">Data &amp; Sources</button>
+        <button type="button" role="tab" id="tab-planner" aria-controls="view-planner" aria-selected="true" data-tab="planner"><svg class="nav-i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h7M2.5 11.5h9"/></svg><span>Planner</span></button>
+        <button type="button" role="tab" id="tab-longlead" aria-controls="view-longlead" aria-selected="false" data-tab="longlead"><svg class="nav-i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5h8.5v6H2zM10.5 6.5h2.2l1.3 1.8v2.2h-3.5"/><circle cx="5" cy="11.5" r="1.2"/><circle cx="11.5" cy="11.5" r="1.2"/></svg><span>Long-lead<i> equipment</i></span></button>
+        <button type="button" role="tab" id="tab-data" aria-controls="view-data" aria-selected="false" data-tab="data"><svg class="nav-i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="8" cy="4" rx="5" ry="1.8"/><path d="M3 4v4c0 1 2.2 1.8 5 1.8s5-.8 5-1.8V4M3 8v4c0 1 2.2 1.8 5 1.8s5-.8 5-1.8V8"/></svg><span>Data<i> &amp; Sources</i></span></button>
       </nav>
+      <div class="side-more">
+        <p class="side-h">Resources</p>
+        <a href="docs.html">Docs</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/builtbyaarya/time-to-first-token">Source on GitHub</a>
+      </div>
+      <div class="side-foot"><b id="side-ver">Version 3.0.0</b><span>An independent project, built to be licensed.</span></div>
+
       <div class="bar-r">
+        <p class="crumb" aria-hidden="true"><span>Time to First Token</span><b id="crumb">Planner</b></p>
         <div class="seg seg-mode" id="mode" role="group" aria-label="View mode">
           <button type="button" data-mode="beginner" aria-pressed="true">Beginner</button>
           <button type="button" data-mode="engineer" aria-pressed="false">Engineer</button>
