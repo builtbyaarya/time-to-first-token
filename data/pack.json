@@ -5,8 +5,8 @@
   "2026-10-24": 86,
   "2026-11-11": 7,
   "2026-11-13": 27,
-  "2026-12-06": 146,
-  "2026-12-08": 2
+  "2026-12-06": 138,
+  "2026-12-08": 13
  },
  "developer_note": "Hut 8, the Miami company that builds AI data center campuses and leases them",
  "packages": [
@@ -26,6 +26,14 @@
    "trade": "Power",
    "does": "Substation transformers that feed the site's medium-voltage network.",
    "makers": "Hitachi Energy, Siemens Energy, WEG, Virginia Transformer"
+  },
+  {
+   "id": "sub_tx_small",
+   "value": "lead_sub_tx_small_months",
+   "name": "Substation transformers, 5 to 25 MVA",
+   "trade": "Power",
+   "does": "Smaller substation transformers for auxiliary and house loads.",
+   "makers": "Hitachi Energy, WEG, Virginia Transformer, Prolec GE"
   },
   {
    "id": "hv_swgr",
@@ -51,6 +59,22 @@
    "trade": "Electrical",
    "does": "Steps power down from medium voltage to what each data hall uses.",
    "makers": "Eaton, Schneider Electric, Hitachi Energy, Maddox"
+  },
+  {
+   "id": "loop_switch",
+   "value": "lead_loop_switch_months",
+   "name": "Pad-mount loop switches",
+   "trade": "Electrical",
+   "does": "Switches that tie the medium-voltage loop together and isolate a section for work.",
+   "makers": "S&C Electric, G&W Electric, Eaton"
+  },
+  {
+   "id": "dry_tx",
+   "value": "lead_dry_tx_months",
+   "name": "Dry-type transformers, up to 2 MVA",
+   "trade": "Electrical",
+   "does": "Indoor transformers that step power down for lighting, controls and small loads.",
+   "makers": "Eaton, Schneider Electric, Hammond Power Solutions, Siemens"
   },
   {
    "id": "genset",
@@ -1576,7 +1600,7 @@
    "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
-   "accessed": "2026-12-06",
+   "accessed": "2026-12-08",
    "quote": "Natural gas 1,000–3,000 kW | 54–78 weeks",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/"
@@ -2010,7 +2034,7 @@
    "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
-   "accessed": "2026-12-06",
+   "accessed": "2026-12-08",
    "quote": "Modular UPS 2,000+ kVA | 40–60 weeks",
    "also_from": [
     "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026"
@@ -2033,7 +2057,7 @@
    "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
-   "accessed": "2026-12-06",
+   "accessed": "2026-12-08",
    "quote": "Diesel 2,500–3,500 kW | 62–82 weeks",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/"
@@ -2056,11 +2080,71 @@
    "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
-   "accessed": "2026-12-06",
+   "accessed": "2026-12-08",
    "quote": "38 kV switchgear | 78–104 weeks",
    "note": "78 to 104 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
    "weeks_low": 78,
    "weeks_high": 104
+  },
+  {
+   "id": "lead_sub_tx_small_months",
+   "label": "Substation transformer, 5 to 25 MVA, lead time",
+   "category": "lead_time",
+   "value": 18.4,
+   "unit": "months",
+   "kind": "derived",
+   "scope": "US",
+   "low": 14.9,
+   "high": 21.8,
+   "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-08",
+   "quote": "Substation 5–25 MVA | 65–95 weeks",
+   "note": "65 to 95 weeks (Terrapin Construction Group); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
+   "weeks_low": 65,
+   "weeks_high": 95
+  },
+  {
+   "id": "lead_loop_switch_months",
+   "label": "Pad-mount loop switch lead time",
+   "category": "lead_time",
+   "value": 9.4,
+   "unit": "months",
+   "kind": "derived",
+   "scope": "US",
+   "low": 7.4,
+   "high": 11.5,
+   "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-08",
+   "quote": "Pad-mount loop switches | 32–50 weeks",
+   "note": "32 to 50 weeks (Terrapin Construction Group); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
+   "weeks_low": 32,
+   "weeks_high": 50
+  },
+  {
+   "id": "lead_dry_tx_months",
+   "label": "Dry-type transformer, up to 2 MVA, lead time",
+   "category": "lead_time",
+   "value": 6.0,
+   "unit": "months",
+   "kind": "derived",
+   "scope": "US",
+   "low": 4.6,
+   "high": 7.4,
+   "source_title": "Switchgear, Transformer, and Generator Lead Times in 2026",
+   "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
+   "publisher": "Terrapin Construction Group, a design-build contractor",
+   "published": "2026-11-06",
+   "accessed": "2026-12-08",
+   "quote": "Dry-type 0–2 MVA (480 V to 208 V) | 20–32 weeks",
+   "note": "20 to 32 weeks (Terrapin Construction Group); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
+   "weeks_low": 20,
+   "weeks_high": 32
   },
   {
    "id": "lead_sub_tx_months",
@@ -2076,7 +2160,7 @@
    "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
-   "accessed": "2026-12-06",
+   "accessed": "2026-12-08",
    "quote": "Substation 25–50 MVA | 85–110 weeks",
    "note": "85 to 110 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
    "weeks_low": 85,
@@ -2096,7 +2180,7 @@
    "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
-   "accessed": "2026-12-06",
+   "accessed": "2026-12-08",
    "quote": "Pad-mount 0–5 MVA (15 kV / 12.5 kV to 480 V) | 40–65 weeks",
    "note": "40 to 65 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
    "weeks_low": 40,
@@ -2116,7 +2200,7 @@
    "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
-   "accessed": "2026-12-06",
+   "accessed": "2026-12-08",
    "quote": "Automatic transfer switches (ATS) | 24–40 weeks",
    "note": "24 to 40 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
    "weeks_low": 24,
@@ -2136,7 +2220,7 @@
    "source_url": "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026",
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
-   "accessed": "2026-12-06",
+   "accessed": "2026-12-08",
    "quote": "Generator step-up (GSU) 50–150 MVA | 100–150+ weeks",
    "note": "100 to 150+ weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
    "weeks_low": 100,

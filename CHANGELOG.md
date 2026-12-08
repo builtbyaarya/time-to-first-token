@@ -8,7 +8,7 @@
 - The build plays as a calm construction time-lapse: site prep, foundations, structure, then equipment arriving yard by yard.
 - Long-lead equipment is its own tab: an order-by board with one line per package, delivery performance with promised, now expected and needed-by markers, a portfolio view, and team views for supply chain, project team, executive and finance.
 - Share links reopen the same project, view, filters and loaded orders. Exports: Excel, CSV and JSON in one tidy layout, a one-page status PDF, and a feasibility study PDF made in the browser.
-- Data pack 2026.12.08: 286 values. River Bend re-checked against Hut 8's own releases: tenant and backstop added, the Q2 2027 first-hall target confirmed in the Q3 2026 results. Each package now carries a one-line description and example makers.
+- Data pack 2026.12.08: 289 values. The register grows from 14 to 17 packages (smaller substation transformers, pad-mount loop switches, dry-type transformers), each from the same Terrapin lead-time table, re-read on 8 December. River Bend re-checked against Hut 8's own releases: tenant and backstop added, the Q2 2027 first-hall target confirmed in the Q3 2026 results. Each package now carries a one-line description and example makers.
 - Critical path: the utility wait is treated as a floor, so transformers carry their real spare time instead of showing as critical. The chart has plain bar styles and a legend.
 
 ## 2.3.0, 7 December 2026
