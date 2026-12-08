@@ -145,17 +145,17 @@
         <div><dt><code>promised_ex_works</code></dt><dd>The date the supplier promised it would leave the factory.</dd></div>
         <div><dt><code>forecast_ex_works</code></dt><dd>The date it is now expected to leave the factory.</dd></div>
         <div><dt><code>transit_days</code></dt><dd>Days from the factory to the site.</dd></div>
-        <div><dt><code>stage</code></dt><dd>Where the order is today, for example In manufacture.</dd></div>
+        <div><dt><code>need_on_site</code></dt><dd>Optional. The date the site needs it. Leave it blank and the tool uses the need date of that package. The stage (to order, in manufacture, in transit) is worked out from the dates.</dd></div>
       </dl>
       <div class="pg-tblw">
         <div class="pg-tblc"><span>orders.csv</span><span class="pg-tag">Example rows, invented</span></div>
         <div class="pg-tbls" tabindex="0" role="region" aria-label="Example order file">
           <table class="pg-tbl">
-            <thead><tr><th>line</th><th>package</th><th>description</th><th>supplier</th><th>po_date</th><th>promised_ex_works</th><th>forecast_ex_works</th><th class="pg-r">transit_days</th><th>stage</th></tr></thead>
+            <thead><tr><th>line</th><th>package</th><th>description</th><th>supplier</th><th>po_date</th><th>promised_ex_works</th><th>forecast_ex_works</th><th class="pg-r">transit_days</th><th>need_on_site</th></tr></thead>
             <tbody>
-              <tr><td>EX-001</td><td>Transformers</td><td>Example power transformer, unit 1</td><td>Example Supplier A</td><td>2026-03-02</td><td>2028-06-15</td><td>2028-08-01</td><td class="pg-r">30</td><td>In manufacture</td></tr>
-              <tr><td>EX-002</td><td>Switchgear</td><td>Example switchgear lineup A</td><td>Example Supplier B</td><td>2026-09-14</td><td>2027-11-01</td><td>2027-11-01</td><td class="pg-r">14</td><td>In manufacture</td></tr>
-              <tr><td>EX-003</td><td>Generators</td><td>Example standby generator set</td><td>Example Supplier C</td><td>2027-01-11</td><td>2028-04-20</td><td>2028-04-06</td><td class="pg-r">10</td><td>To order</td></tr>
+              <tr><td>EX-001</td><td>lpt</td><td>Example power transformer, unit 1</td><td>Example Supplier A</td><td>2026-03-02</td><td>2028-06-15</td><td>2028-08-01</td><td class="pg-r">30</td><td>2028-10-01</td></tr>
+              <tr><td>EX-002</td><td>mv_swgr</td><td>Example switchgear lineup A</td><td>Example Supplier B</td><td>2026-09-14</td><td>2027-11-01</td><td>2027-11-01</td><td class="pg-r">14</td><td>2027-12-15</td></tr>
+              <tr><td>EX-003</td><td>genset</td><td>Example standby generator set</td><td>Example Supplier C</td><td>2027-01-11</td><td>2028-04-20</td><td>2028-04-06</td><td class="pg-r">10</td><td></td></tr>
             </tbody>
           </table>
         </div>
