@@ -1,11 +1,12 @@
 {
- "version": "2026.12.06",
+ "version": "2026.12.08",
  "accessed": "2026-12-06",
  "reads": {
   "2026-10-24": 86,
   "2026-11-11": 7,
   "2026-11-13": 27,
-  "2026-12-06": 146
+  "2026-12-06": 146,
+  "2026-12-08": 2
  },
  "developer_note": "Hut 8, the Miami company that builds AI data center campuses and leases them",
  "packages": [
@@ -151,6 +152,11 @@
      "id": "proj_river_bend_1"
     },
     {
+     "label": "Tenant",
+     "value": "Fluidstack, with a Google backstop; up to $17.7 billion with renewals",
+     "id": "proj_river_bend_6"
+    },
+    {
      "label": "Utility capacity",
      "value": "330 MW, Entergy Louisiana",
      "id": "proj_river_bend_2"
@@ -169,6 +175,11 @@
      "label": "Progress",
      "value": "Steel and foundations done on all four halls; substation first energized",
      "id": "proj_river_bend_5"
+    },
+    {
+     "label": "Latest target",
+     "value": "Q2 2027 confirmed in the Q3 2026 results (4 Nov 2026)",
+     "id": "proj_river_bend_7"
     }
    ],
    "public_status": {
@@ -8790,6 +8801,40 @@
    "published": "2026-11",
    "accessed": "2026-12-06",
    "quote": "completion of structural steel and building foundations across all four data halls and initial energization of the campus substation",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_river_bend_6",
+   "label": "River Bend: tenant and backstop",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Fluidstack; lease payments backstopped by Google; up to $17.7 billion with renewals",
+   "source_title": "Hut 8 Signs 15-Year, 245 MW AI Data Center Lease at River Bend Campus with Total Contract Value of $7.0 Billion",
+   "source_url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value",
+   "publisher": "Hut 8 (press release)",
+   "published": "2025-12-17",
+   "accessed": "2026-12-08",
+   "quote": "Three 5-year renewal options increase potential contract value to approximately $17.7 billion",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_river_bend_7",
+   "label": "River Bend: latest delivery target",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Initial data hall still targeted for Q2 2027, as of the Q3 2026 results",
+   "source_title": "Hut 8 Reports Third Quarter 2026 Results",
+   "source_url": "https://www.hut8.com/news-insights/press-releases/hut-8-reports-third-quarter-2026-results",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-11-04",
+   "accessed": "2026-12-08",
+   "quote": "with initial data hall delivery targeted for Q2 2027",
    "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
   },
   {
