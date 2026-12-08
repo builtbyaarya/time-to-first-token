@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.1, 8 December 2026
+
+- Levers include hybrid and bridge power on reciprocating gas engines next to the chosen plant. Default plan: hybrid on engines is 40.5 months (15.3 sooner) for about $158M more; engines arrive in about 15 months against about three years for new turbines.
+- Vera Rubin is named NVL72 (72 Rubin GPUs, 144 GPU dies), NVIDIA's current name; it was announced as NVL144.
+- The commissioning allowance note states its real default (the planner's Level 3 to Level 5 testing time) instead of a wrong figure.
+
 ## 3.0.0, 8 December 2026
 
 - App shell: left navigation on wide screens, with Docs and Changelog pages.
