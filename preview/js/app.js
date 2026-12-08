@@ -28,7 +28,7 @@ async function boot() {
   const hasPlan = Object.keys(URLKEYS).some(k => q.has(k)) || q.has("l") || q.has("m") || q.has("proj") || q.has("view") || q.has("tab") || q.get("v") === "longlead";
   mode = q.get("m") === "e" ? "engineer" : q.get("m") === "b" ? "beginner" : (store("ttft-mode") || "beginner");
   inp = readUrl({ ...DEFAULT_INPUTS, ...(pack.json.defaults || {}) });
-  fillInputs(); bindChrome(); bindOutputs(); renderData();
+  fillInputs(); bindChrome(); bindOutputs(); renderData(); { const sv = $("#side-ver"); if (sv) sv.textContent = `Version 3.0.0 · data ${pack.json.version}`; }
   setMode(mode, true);
   recompute();
   if (hasPlan) { await enterApp(); build(false); const tab = q.get("tab") || (q.has("proj") || q.get("v") === "longlead" || location.hash === "#orders" ? "longlead" : ""); if (tab === "longlead" || tab === "data") { const go = () => showTab(tab, true); if (tab === "data" || (window.TTFT.longlead && window.TTFT.longlead.ready)) go(); else document.addEventListener("ttft:longlead", go, { once: true }); } }
@@ -272,7 +272,8 @@ function renderGantt() {
     s += `<rect x="${x0}" y="${by}" width="${Math.max(2, (t.slip ? xs : x1) - x0)}" height="13" rx="3" fill="${fill}"${t.wait && !t.critical ? ' stroke="#8FA3AE" stroke-dasharray="3 2"' : ""}/>`;
     if (!t.critical && !t.beyond && t.float > 0.3) { const xf = Math.min(x(span), x(t.ef + t.float)); s += `<line x1="${x1}" y1="${by + 6.5}" x2="${xf}" y2="${by + 6.5}" stroke="#75746E" stroke-width="1.5"/><line x1="${xf}" y1="${by + 2}" x2="${xf}" y2="${by + 11}" stroke="#75746E" stroke-width="1.5"/>`; }
     if (t.slip) s += `<rect x="${xs}" y="${by}" width="${Math.max(2, x1 - xs)}" height="13" rx="3" fill="#B4471B"/>`;
-    s += `<text x="${x1 + 6}" y="${by + 11}" font-size="11" fill="#75746E">${t.wait ? "wait" : t.months.toFixed(0) + " mo"}${t.beyond ? ", after" : ""}</text>`;
+    const xl = (!t.critical && !t.beyond && t.float > 0.3 ? Math.min(x(span), x(t.ef + t.float)) : x1) + 6;
+    s += `<text x="${xl}" y="${by + 11}" font-size="11" fill="#75746E">${t.wait ? "wait" : t.months.toFixed(0) + " mo"}${t.beyond ? ", after" : ""}</text>`;
   });
   svg.innerHTML = s;
 }
@@ -537,7 +538,7 @@ function showTab(tab, quiet) {
   curTab = tab;
   for (const b of $$(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.tab === tab));
   $("#view-planner").hidden = tab !== "planner"; $("#view-data").hidden = tab !== "data"; $("#view-longlead").hidden = tab !== "longlead";
-  document.body.dataset.tab = tab;
+  document.body.dataset.tab = tab; const cr = $("#crumb"); if (cr) cr.textContent = { planner: "Planner", longlead: "Long-lead equipment", data: "Data & Sources" }[tab] || "";
   if (tab === "planner" && built && mode === "engineer") renderGantt();
   const q = new URLSearchParams(location.search); if (tab === "planner") q.delete("tab"); else q.set("tab", tab); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
   document.dispatchEvent(new CustomEvent("ttft:tab", { detail: tab }));

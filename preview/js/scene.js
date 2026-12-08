@@ -433,7 +433,7 @@ export class Site {
     el.addEventListener("wheel", (e) => { e.preventDefault(); this._zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
   }
   _zoom(f) { this.orbit.dist = Math.max(36, Math.min(520, this.orbit.dist * f)); this._applyOrbit(); this.userMoved = true; }
-  fitDist() { const a = (this.canvas.clientWidth || 1) / (this.canvas.clientHeight || 1); return (this._solar() ? 232 : 168) / Math.min(1, a / 1.25); }
+  fitDist() { const a = (this.canvas.clientWidth || 1) / (this.canvas.clientHeight || 1); return (this._solar() ? 210 : 150) / Math.min(1, a / 1.25); }
   _home() { return this._solar() ? [-22, 1, 3] : [0, 1, 3]; }
   _frame() { const h = this._home(); this.orbit.target.set(h[0], h[1], h[2]); this.orbit.dist = this.fitDist(); this._applyOrbit(); }
   setView(name) {
