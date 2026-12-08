@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docs · Time to First Token</title>
+<meta name="description" content="How to use Time to First Token: plan an AI data center build, see what has to be ordered and when, track orders, and share or export the result.">
+<meta name="theme-color" content="#F4F2EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%231E5C4F%22/%3E%3Crect x=%224%22 y=%229%22 width=%222%22 height=%223%22 fill=%22%23F4F2EC%22/%3E%3Crect x=%227%22 y=%226%22 width=%222%22 height=%226%22 fill=%22%23F4F2EC%22/%3E%3Crect x=%2210%22 y=%224%22 width=%222%22 height=%228%22 fill=%22%23F4F2EC%22/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="pg">
+
+<header class="pg-bar">
+  <div class="pg-bar-in">
+    <a class="pg-brand" href="./">Time to First Token</a>
+    <nav class="pg-nav" aria-label="Site">
+      <a href="./">App</a>
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="changelog.html">Changelog</a>
+    </nav>
+  </div>
+</header>
+
+<div class="pg-wrap pg-grid">
+
+  <aside class="pg-side" aria-label="On this page">
+    <p class="pg-side-t">On this page</p>
+    <ol class="pg-toc" id="toc">
+      <li><a href="#what">What it is</a></li>
+      <li><a href="#start">Quick start</a></li>
+      <li><a href="#tabs">The three tabs</a></li>
+      <li><a href="#longlead">Long-lead equipment</a></li>
+      <li><a href="#your-orders">Loading your own orders</a></li>
+      <li><a href="#share">Share and export</a></li>
+      <li><a href="#numbers">How the numbers work</a></li>
+      <li><a href="#privacy">Privacy and security</a></li>
+      <li><a href="#next">Where this is going</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </aside>
+
+  <main class="pg-main">
+    <header class="pg-head">
+      <p class="pg-kicker">Docs</p>
+      <h1 class="pg-title">How to use Time to First Token</h1>
+      <p class="pg-lede">Plan an AI data center build, see what has to be ordered and when, and keep every team on the same dates.</p>
+    </header>
+
+    <details class="pg-toc-m">
+      <summary>On this page</summary>
+      <ol>
+        <li><a href="#what">What it is</a></li>
+        <li><a href="#start">Quick start</a></li>
+        <li><a href="#tabs">The three tabs</a></li>
+        <li><a href="#longlead">Long-lead equipment</a></li>
+        <li><a href="#your-orders">Loading your own orders</a></li>
+        <li><a href="#share">Share and export</a></li>
+        <li><a href="#numbers">How the numbers work</a></li>
+        <li><a href="#privacy">Privacy and security</a></li>
+        <li><a href="#next">Where this is going</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </details>
+
+    <section class="sec" id="what">
+      <span class="sec-n">01</span>
+      <h2>What it is</h2>
+      <p>Time to First Token is a planning tool for AI data center builds. You describe a site, and it works out the date the site serves its first output, what the build costs, and the date each piece of long-lead equipment has to be ordered. You can then track real orders against those dates.</p>
+      <p>It is built for the people who have to agree on one schedule:</p>
+      <dl class="rows">
+        <div><dt>Supply chain</dt><dd>What to order, by when, and which orders are slipping.</dd></div>
+        <div><dt>Project teams</dt><dd>What arrives when, and what holds up the site.</dd></div>
+        <div><dt>Finance</dt><dd>Build cost, running cost and the money at risk from a late delivery.</dd></div>
+        <div><dt>Executives</dt><dd>The date, the cost and the few items that need a decision.</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec" id="start">
+      <span class="sec-n">02</span>
+      <h2>Quick start</h2>
+      <p>Four steps to a first plan.</p>
+      <ol class="rows pg-steps">
+        <li><span><span class="pg-k">Pick a site and size</span><span class="pg-v">Choose a state and the IT load in megawatts.</span></span></li>
+        <li><span><span class="pg-k">Choose power and cooling</span><span class="pg-v">Grid or on-site power, the redundancy level and the cooling design.</span></span></li>
+        <li><span><span class="pg-k">Press Build</span><span class="pg-v">The site builds on screen. You get the first-token date, the cost and the critical path.</span></span></li>
+        <li><span><span class="pg-k">Open the Long-lead equipment tab</span><span class="pg-v">See every order the plan needs, with its order-by date.</span></span></li>
+      </ol>
+    </section>
+
+    <section class="sec" id="tabs">
+      <span class="sec-n">03</span>
+      <h2>The three tabs</h2>
+      <dl class="rows">
+        <div><dt>Planner</dt><dd>Set up the site and run the plan. Shows the 3D site, the schedule, the cost model and what sets the date.</dd></div>
+        <div><dt>Long-lead equipment</dt><dd>Turns the plan into orders. Shows what to buy, when, and how each order is doing.</dd></div>
+        <div><dt>Data &amp; Sources</dt><dd>Every value the model uses, searchable, with where it came from.</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec" id="longlead">
+      <span class="sec-n">04</span>
+      <h2>Long-lead equipment</h2>
+
+      <h3>The order-by board</h3>
+      <p>Each equipment package gets a latest order date, worked back from the day it is needed on site. One colour tells you where it stands.</p>
+      <dl class="rows">
+        <div><dt><span class="pg-dot red"></span>Red</dt><dd>Act now. The order is due or already late.</dd></div>
+        <div><dt><span class="pg-dot amber"></span>Amber</dt><dd>Watch. The order date is close.</dd></div>
+        <div><dt><span class="pg-dot green"></span>Green</dt><dd>On track. There is time to spare.</dd></div>
+      </dl>
+
+      <h3>Delivery performance</h3>
+      <p>Every order line carries three dates. The two gaps between them are the numbers to watch.</p>
+      <div class="dates" role="img" aria-label="Three dates on a line: promised, now expected, needed by. Slip is the gap from promised to expected. Float is the gap from expected to needed.">
+        <div class="dates-top"><span>Promised</span><span>Now expected</span><span>Needed by</span></div>
+        <div class="dates-line"><i></i><i></i><i></i></div>
+        <div class="dates-gap">
+          <span><b>Slip</b>Promised to expected</span>
+          <span><b>Float</b>Expected to needed</span>
+        </div>
+      </div>
+      <p><strong>Slip</strong> is how far the supplier has moved from its promise. <strong>Float</strong> is the spare time left before the site needs the equipment. When float runs out, the order delays the build.</p>
+
+      <h3>Portfolio view</h3>
+      <p>See several projects side by side and spot the same package running late in more than one place.</p>
+
+      <h3>Team views</h3>
+      <p>The same data, cut four ways: <strong>Supply chain</strong>, <strong>Project team</strong>, <strong>Executive</strong> and <strong>Finance</strong>. Each view shows what that team acts on and leaves the rest out.</p>
+    </section>
+
+    <section class="sec" id="your-orders">
+      <span class="sec-n">05</span>
+      <h2>Loading your own orders</h2>
+      <p>Load a CSV file with one row per order line. Use these column names in the first row. All dates are written <code>YYYY-MM-DD</code>.</p>
+      <dl class="rows">
+        <div><dt><code>line</code></dt><dd>Your order line or PO number.</dd></div>
+        <div><dt><code>package</code></dt><dd>The equipment package the line belongs to.</dd></div>
+        <div><dt><code>description</code></dt><dd>What is being bought, in your words.</dd></div>
+        <div><dt><code>supplier</code></dt><dd>Who is making it.</dd></div>
+        <div><dt><code>po_date</code></dt><dd>The date the order was placed.</dd></div>
+        <div><dt><code>promised_ex_works</code></dt><dd>The date the supplier promised it would leave the factory.</dd></div>
+        <div><dt><code>forecast_ex_works</code></dt><dd>The date it is now expected to leave the factory.</dd></div>
+        <div><dt><code>transit_days</code></dt><dd>Days from the factory to the site.</dd></div>
+        <div><dt><code>stage</code></dt><dd>Where the order is today, for example In manufacture.</dd></div>
+      </dl>
+      <div class="pg-tblw">
+        <div class="pg-tblc"><span>orders.csv</span><span class="pg-tag">Example rows, invented</span></div>
+        <div class="pg-tbls" tabindex="0" role="region" aria-label="Example order file">
+          <table class="pg-tbl">
+            <thead><tr><th>line</th><th>package</th><th>description</th><th>supplier</th><th>po_date</th><th>promised_ex_works</th><th>forecast_ex_works</th><th class="pg-r">transit_days</th><th>stage</th></tr></thead>
+            <tbody>
+              <tr><td>EX-001</td><td>Transformers</td><td>Example power transformer, unit 1</td><td>Example Supplier A</td><td>2026-03-02</td><td>2028-06-15</td><td>2028-08-01</td><td class="pg-r">30</td><td>In manufacture</td></tr>
+              <tr><td>EX-002</td><td>Switchgear</td><td>Example switchgear lineup A</td><td>Example Supplier B</td><td>2026-09-14</td><td>2027-11-01</td><td>2027-11-01</td><td class="pg-r">14</td><td>In manufacture</td></tr>
+              <tr><td>EX-003</td><td>Generators</td><td>Example standby generator set</td><td>Example Supplier C</td><td>2027-01-11</td><td>2028-04-20</td><td>2028-04-06</td><td class="pg-r">10</td><td>To order</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p>These three rows are made up to show the format. They are not real orders or real suppliers.</p>
+    </section>
+
+    <section class="sec" id="share">
+      <span class="sec-n">06</span>
+      <h2>Share and export</h2>
+      <h3>Links</h3>
+      <p>A share link reopens the same project, view and filters, along with any orders you loaded. Send it to a colleague and they see what you see.</p>
+      <h3>Data exports</h3>
+      <p>Export to Excel (<code>.xlsx</code>), CSV or JSON. The data comes out as four tidy tables that load straight into Power BI or SQL:</p>
+      <ul>
+        <li><code>projects</code></li>
+        <li><code>packages</code></li>
+        <li><code>order_lines</code></li>
+        <li><code>sources</code></li>
+      </ul>
+      <h3>PDFs</h3>
+      <p>Two documents, both generated in your browser: a one-page status for each project, and a full feasibility study.</p>
+    </section>
+
+    <section class="sec" id="numbers">
+      <span class="sec-n">07</span>
+      <h2>How the numbers work</h2>
+      <p>Every value is either sourced, with its publisher and the date it was read, or labelled as an assumption. Nothing is hidden. The Data &amp; Sources tab lists all of them.</p>
+      <p>The model is a critical-path schedule. It lays out each task, what it waits on and how long it takes. The longest chain sets the first-token date.</p>
+      <p>This is a planning tool, not a quote. Check lead times and prices with your own suppliers before you commit money.</p>
+    </section>
+
+    <section class="sec" id="privacy">
+      <span class="sec-n">08</span>
+      <h2>Privacy and security</h2>
+      <ul>
+        <li>Everything runs in your browser.</li>
+        <li>Orders you load stay on your device, unless you share a link that carries them.</li>
+        <li>Anyone who has such a link can read the orders in it. Share it with care.</li>
+        <li>Team views on the public site are a convenience, not security. Anyone can switch between them.</li>
+        <li>A licensed deployment would sit behind company sign-in, with role-based access.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="next">
+      <span class="sec-n">09</span>
+      <h2>Where this is going</h2>
+      <p>The goal is one shared system for data center builds. Think of Power BI or Power Automate, built for data centers. A common ERP layer where supply chain, project teams, finance and executives all work from the same data.</p>
+      <p class="stand">Today: an independent project, built to be licensed.</p>
+    </section>
+
+    <section class="sec" id="contact">
+      <span class="sec-n">10</span>
+      <h2>Contact</h2>
+      <p>Questions, bugs and licensing enquiries go through GitHub issues: <a href="https://github.com/builtbyaarya/time-to-first-token/issues">github.com/builtbyaarya/time-to-first-token</a>.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="pg-foot">
+  <div class="pg-foot-in">
+    <span>Time to First Token. An independent project, built to be licensed.</span>
+    <nav aria-label="Footer"><a href="./">App</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll("#toc a"));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function mark() {
+    var cur = 0;
+    for (var i = 0; i < secs.length; i++) if (secs[i] && secs[i].getBoundingClientRect().top <= 140) cur = i;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs.length - 1;
+    links.forEach(function (a, i) { a.classList.toggle("is-on", i === cur); });
+  }
+  window.addEventListener("scroll", mark, { passive: true });
+  window.addEventListener("resize", mark);
+  mark();
+  var m = document.querySelector(".pg-toc-m");
+  if (m) m.addEventListener("click", function (e) { if (e.target.tagName === "A") m.open = false; });
+})();
+</script>
+</body>
+</html>
