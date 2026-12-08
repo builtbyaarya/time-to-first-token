@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Time to First Token</title>
+<meta name="description" content="How long an AI data center takes to go from bare land to serving its first output. Plan the site, watch it build, see the date, the cost and what sets them. Every number is sourced.">
+<meta property="og:title" content="Time to First Token">
+<meta property="og:description" content="How long from bare land to an AI data center serving its first output? Plan it, watch it build, get a cited feasibility study.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F4F2EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%231E5C4F%22/%3E%3Crect x=%224%22 y=%229%22 width=%222%22 height=%223%22 fill=%22%23F4F2EC%22/%3E%3Crect x=%227%22 y=%226%22 width=%222%22 height=%226%22 fill=%22%23F4F2EC%22/%3E%3Crect x=%2210%22 y=%224%22 width=%222%22 height=%228%22 fill=%22%23F4F2EC%22/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "../js/vendor/three/three.module.js" } }
+</script>
+</head>
+<body class="mode-beginner is-welcome">
+
+<!-- ================= welcome ================= -->
+<section class="welcome" id="welcome" aria-labelledby="w-title">
+  <div class="w-inner">
+    <h1 class="w-title" id="w-title">Welcome to <span>Time to First Token</span></h1>
+    <p class="w-line">See how long an AI data center takes to go from bare land to serving its first output, and what sets that date.</p>
+    <div class="w-cards" role="radiogroup" aria-label="Choose a view">
+      <button type="button" class="w-card" role="radio" aria-checked="false" data-mode="beginner">
+        <span class="w-k">Beginner</span>
+        <span class="w-d">The date, the cost and why.</span>
+      </button>
+      <button type="button" class="w-card" role="radio" aria-checked="false" data-mode="engineer">
+        <span class="w-k">Engineer</span>
+        <span class="w-d">Every task, number and source.</span>
+      </button>
+    </div>
+  </div>
+  <p class="w-by">By Aarya Chiripal</p>
+</section>
+
+<!-- ================= app ================= -->
+<div class="app" id="app" hidden>
+  <header class="bar">
+    <div class="bar-in">
+      <a class="brand" href="./" id="brand">Time to First Token</a>
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button type="button" role="tab" id="tab-planner" aria-controls="view-planner" aria-selected="true" data-tab="planner">Planner</button>
+        <button type="button" role="tab" id="tab-data" aria-controls="view-data" aria-selected="false" data-tab="data">Data &amp; Sources</button>
+      </nav>
+      <div class="bar-r">
+        <div class="seg seg-mode" id="mode" role="group" aria-label="View mode">
+          <button type="button" data-mode="beginner" aria-pressed="true">Beginner</button>
+          <button type="button" data-mode="engineer" aria-pressed="false">Engineer</button>
+        </div>
+        <div class="share">
+          <button type="button" class="btn-share" id="b-share" aria-haspopup="menu" aria-expanded="false" aria-controls="share-menu">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v7M4 4l3-3 3 3M2.5 7.5v4.5h9V7.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Share</span>
+          </button>
+          <div class="menu" id="share-menu" role="menu" hidden>
+            <button type="button" role="menuitem" id="b-link"><b>Copy link</b><span>The link carries every input</span></button>
+            <button type="button" role="menuitem" id="b-csv"><b>CSV</b><span>Inputs, results and the data pack</span></button>
+            <button type="button" role="menuitem" id="b-json"><b>JSON</b><span>The same, for code</span></button>
+            <button type="button" role="menuitem" id="b-card"><b>Share card</b><span>A PNG of the finished site and the numbers</span></button>
+            <div class="menu-sep" role="separator"></div>
+            <button type="button" role="menuitem" id="b-study" class="menu-study"><b>Feasibility study for this exact project</b><span>A cited PDF, emailed within a day</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ---------------- planner ---------------- -->
+  <main class="view planner" id="view-planner" role="tabpanel" aria-labelledby="tab-planner">
+    <div class="col-steps">
+      <div class="steps-head">
+        <p class="eyebrow">Plan</p>
+        <h2>Set up the project</h2>
+        <p class="sub">Seven short steps. Each one closes to a one-line summary when you move on.</p>
+      </div>
+      <ol class="steps" id="steps">
+        <li class="step" data-step="location">
+          <button type="button" class="step-h" aria-expanded="false"><span class="step-n" aria-hidden="true">1</span><span class="step-t">Location</span><span class="step-s" data-sum></span><i class="chev" aria-hidden="true"></i></button>
+          <div class="step-b">
+            <label class="lbl" for="in-state">State and metro</label>
+            <select id="in-state"></select>
+            <p class="hint" id="in-iso-hint"></p>
+            <button type="button" class="next">Next</button>
+          </div>
+        </li>
+        <li class="step" data-step="load">
+          <button type="button" class="step-h" aria-expanded="false"><span class="step-n" aria-hidden="true">2</span><span class="step-t">IT load</span><span class="step-s" data-sum></span><i class="chev" aria-hidden="true"></i></button>
+          <div class="step-b">
+            <label class="lbl" for="in-mw">Critical IT load</label>
+            <div class="unit-in"><input id="in-mw" type="number" min="10" max="2000" step="10" value="100" inputmode="numeric"><span>MW</span></div>
+            <div class="chips" id="mw-chips" aria-label="Common sizes"><button type="button" data-mw="50">50</button><button type="button" data-mw="100">100</button><button type="button" data-mw="300">300</button><button type="button" data-mw="1000">1,000</button></div>
+            <p class="hint">The power the servers draw, not the whole site. 10 to 2,000 MW.</p>
+            <button type="button" class="next">Next</button>
+          </div>
+        </li>
+        <li class="step" data-step="power">
+          <button type="button" class="step-h" aria-expanded="false"><span class="step-n" aria-hidden="true">3</span><span class="step-t">Power</span><span class="step-s" data-sum></span><i class="chev" aria-hidden="true"></i></button>
+          <div class="step-b">
+            <span class="lbl" id="lbl-power">Strategy</span>
+            <div class="seg seg-full" id="in-power" role="group" aria-labelledby="lbl-power">
+              <button type="button" data-v="grid" aria-pressed="true">Grid only</button>
+              <button type="button" data-v="bridge" aria-pressed="false">Onsite bridge</button>
+              <button type="button" data-v="hybrid" aria-pressed="false">Hybrid</button>
+            </div>
+            <p class="hint" id="in-power-hint"></p>
+            <div id="f-bridge">
+              <label class="lbl" for="in-bridge">Onsite plant</label>
+              <select id="in-bridge">
+                <option value="gas_turbine">Gas turbines</option>
+                <option value="recip">Gas reciprocating engines</option>
+                <option value="fuel_cell">Fuel cells</option>
+                <option value="solar_bess">Solar plus batteries</option>
+              </select>
+            </div>
+            <button type="button" class="next">Next</button>
+          </div>
+        </li>
+        <li class="step" data-step="redund">
+          <button type="button" class="step-h" aria-expanded="false"><span class="step-n" aria-hidden="true">4</span><span class="step-t">Redundancy</span><span class="step-s" data-sum></span><i class="chev" aria-hidden="true"></i></button>
+          <div class="step-b">
+            <div class="opts" id="in-redund" role="radiogroup" aria-label="Redundancy">
+              <button type="button" class="opt" role="radio" data-v="n1"><b>N+1</b><span class="tier">Uptime Tier III</span><span class="od">One spare of each part. Concurrently maintainable: any part can be serviced without shutting down.</span></button>
+              <button type="button" class="opt" role="radio" data-v="2n"><b>2N</b><span class="tier">Uptime Tier IV design</span><span class="od">Two full power paths. Fault tolerant, built to the standard but not certified.</span></button>
+              <button type="button" class="opt" role="radio" data-v="tier4"><b>2N, certified</b><span class="tier">Uptime Tier IV certified</span><span class="od">The same, with the Uptime Institute's certification and its extra testing.</span></button>
+            </div>
+            <p class="hint">The Uptime Institute, the industry body that defines data center tiers, sets the Tier III and IV standards.</p>
+            <button type="button" class="next">Next</button>
+          </div>
+        </li>
+        <li class="step" data-step="cooling">
+          <button type="button" class="step-h" aria-expanded="false"><span class="step-n" aria-hidden="true">5</span><span class="step-t">Cooling</span><span class="step-s" data-sum></span><i class="chev" aria-hidden="true"></i></button>
+          <div class="step-b">
+            <div class="opts" id="in-cool" role="radiogroup" aria-label="Cooling">
+              <button type="button" class="opt" role="radio" data-v="liquid"><b>Liquid, dry coolers</b><span class="metrics" data-metrics="liquid"></span><span class="od">Closed loop to the chips; fans reject the heat. No cooling-water permit.</span></button>
+              <button type="button" class="opt" role="radio" data-v="liquid_tower"><b>Liquid, cooling towers</b><span class="metrics" data-metrics="liquid_tower"></span><span class="od">Evaporates water to reject heat. Needs a water permit.</span></button>
+              <button type="button" class="opt" role="radio" data-v="air"><b>Air</b><span class="metrics" data-metrics="air"></span><span class="od" id="air-od">Air-cooled chillers and fan walls.</span></button>
+            </div>
+            <div class="live" aria-live="polite"><div><span>Expected PUE</span><b id="live-pue">1.09</b></div><div><span>WUE</span><b id="live-wue">0</b><em>L per kWh</em></div><div><span>Heat to air</span><b id="live-air">10%</b></div></div>
+            <p class="hint" id="in-cool-hint"></p>
+            <div class="eng climate" id="climate-box">
+              <div class="climate-in">
+                <div><label class="lbl" for="in-ts">Coolant supply temperature</label><div class="unit-in sm"><input id="in-ts" type="number" step="1" inputmode="decimal"><span>&deg;C</span></div><p class="hint small" id="ts-hint"></p></div>
+                <div><label class="lbl" for="in-ta">Approach, <span id="ta-what">dry cooler</span></label><div class="unit-in sm"><input id="in-ta" type="number" step="0.5" inputmode="decimal"><span>K</span></div><p class="hint small" id="ta-hint"></p></div>
+              </div>
+              <div class="live"><div><span>Chiller hours a year</span><b id="live-chh">0</b><em id="live-chh-s"></em></div><div><span>Annual PUE</span><b id="live-pue-e">1.00</b><em id="live-pue-s"></em></div><div><span>Annual WUE</span><b id="live-wue-e">0</b><em>L per kWh of IT</em></div></div>
+              <p class="hint" id="climate-hint"></p>
+            </div>
+            <button type="button" class="next">Next</button>
+          </div>
+        </li>
+        <li class="step" data-step="compute">
+          <button type="button" class="step-h" aria-expanded="false"><span class="step-n" aria-hidden="true">6</span><span class="step-t">Compute</span><span class="step-s" data-sum></span><i class="chev" aria-hidden="true"></i></button>
+          <div class="step-b">
+            <label class="lbl" for="in-gpu">GPU generation</label>
+            <select id="in-gpu"></select>
+            <label class="lbl" for="in-density">Rack density</label>
+            <div class="range-row"><input id="in-density-range" type="range" aria-label="Rack density slider"><div class="unit-in sm"><input id="in-density" type="number" inputmode="numeric"><span>kW</span></div></div>
+            <p class="hint" id="in-density-hint"></p>
+            <button type="button" class="next">Next</button>
+          </div>
+        </li>
+        <li class="step" data-step="schedule">
+          <button type="button" class="step-h" aria-expanded="false"><span class="step-n" aria-hidden="true">7</span><span class="step-t">Schedule</span><span class="step-s" data-sum></span><i class="chev" aria-hidden="true"></i></button>
+          <div class="step-b">
+            <div class="two">
+              <div><label class="lbl" for="in-start">Project start</label><input id="in-start" type="month" value="2026-12" placeholder="YYYY-MM" pattern="[0-9]{4}-[0-9]{2}"></div>
+              <div><label class="lbl" for="in-target">Target go-live</label><input id="in-target" type="month" value="2028-06" placeholder="YYYY-MM" pattern="[0-9]{4}-[0-9]{2}"></div>
+            </div>
+            <p class="hint">The plan counts months from the start; the target is only compared against.</p>
+            <button type="button" class="next last">Done</button>
+          </div>
+        </li>
+      </ol>
+      <button type="button" class="btn-build" id="b-build"><span id="b-build-t">Build it</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z" fill="currentColor"/></svg></button>
+      <p class="build-note" id="build-note">Runs the plan and plays the build, stage by stage.</p>
+    </div>
+
+    <div class="col-main">
+      <section class="scene-card" aria-label="Site build">
+        <div class="scene-wrap">
+          <canvas id="scene" aria-label="3D view of the site building up stage by stage"></canvas>
+          <div class="fallback" id="fallback">
+            <canvas id="fallback-canvas" width="720" height="420"></canvas>
+            <p>Your browser could not start 3D, so this is the flat view of the same site.</p>
+          </div>
+          <div class="hud">
+            <div><div class="hud-stage" id="hud-stage">Bare land</div><div class="hud-date" id="hud-date"></div></div>
+            <button class="pill" id="b-cut" aria-pressed="false" type="button">Section</button>
+          </div>
+          <div class="hold-tag" id="hold-tag">Held</div>
+          <div class="scene-ctl">
+            <button class="icon-btn" id="b-play" type="button" aria-label="Play the build" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path id="play-icon" d="M3 2l9 5-9 5z" fill="currentColor"/></svg></button>
+            <button class="pill" id="b-reset" type="button">Start over</button>
+            <span class="spacer"></span>
+            <span class="small muted" id="fps" aria-live="off"></span>
+          </div>
+        </div>
+        <div class="scrub">
+          <span class="t" id="scrub-start"></span>
+          <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Scrub through the build">
+          <span class="t r" id="scrub-end"></span>
+        </div>
+        <div class="rail" id="rail" role="tablist" aria-label="Build stages"></div>
+      </section>
+
+      <section class="results" id="results" aria-live="polite">
+        <div class="empty" id="results-empty">
+          <p class="eyebrow">Results</p>
+          <p>Work through the steps, then press <b>Build it</b>. The date, the cost and what sets them appear here.</p>
+        </div>
+        <div id="results-body" hidden>
+          <article class="card summary" id="summary">
+            <p class="eyebrow">First token</p>
+            <div class="sum-top">
+              <div class="sum-date"><span id="k-live">Jun 2028</span><em id="k-ttft">0 months from start</em></div>
+              <div class="sum-target" id="k-target"></div>
+            </div>
+            <div class="sum-grid">
+              <div><span>Build cost</span><b id="k-build">$0</b><em id="k-build-r"></em></div>
+              <div class="eng"><span>Rent a year</span><b id="k-rent">$0</b><em id="k-rent-s"></em></div>
+              <div class="eng"><span>Rent lost per month late</span><b id="k-rentm">$0</b><em id="k-rentm-s"></em></div>
+              <div class="eng"><span>Tenant's GPUs, extra</span><b id="k-tenant">$0</b><em>Paid by the tenant</em></div>
+            </div>
+            <p class="sum-why" id="sum-why"></p>
+            <p class="sum-notes" id="sum-notes" hidden></p>
+          </article>
+
+          <section class="card eng" id="schedule">
+            <div class="card-h"><div><p class="eyebrow">Schedule</p><h3>Critical path</h3></div>
+              <div class="legend"><span><i class="k-crit"></i>Critical</span><span><i class="k-float"></i>Has float</span><span><i class="k-slip"></i>Stress slip</span><span><i class="k-target"></i>Target</span></div></div>
+            <svg class="gantt" id="gantt" viewBox="0 0 720 400" role="img" aria-label="Gantt chart of the plan"></svg>
+          </section>
+
+          <section class="card eng" id="costs">
+            <div class="card-h"><div><p class="eyebrow">Cost model</p><h3>Cost, energy and water</h3></div></div>
+            <p class="sub">Read it like a balance sheet: what the developer builds, what it earns, and what the tenant pays. The last column keeps a running total.</p>
+            <div class="mix" id="cost-mix" aria-hidden="true"></div>
+            <div class="tbl-wrap"><table class="tbl bs" id="cost-table"></table></div>
+            <div class="tbl-wrap"><table class="tbl" id="energy-table"></table></div>
+          </section>
+
+          <article class="card beg-only" id="ll-beg">
+            <p class="eyebrow">Order first</p>
+            <h3>What has to be ordered, and when</h3>
+            <ol class="ll-beg-list" id="ll-beg-list"></ol>
+            <p class="note">Order dates come from the same plan as the date above. Engineer view lists every package, tracks each order against the date the site needs it, and does the same for public projects.</p>
+          </article>
+
+          <section class="orders eng" id="orders" data-view="supply" aria-labelledby="orders-t">
+            <div class="orders-head">
+              <div class="card-h"><div><p class="eyebrow">Long-lead equipment</p><h3 class="orders-t" id="orders-t">What has to be ordered, and when</h3></div><span class="count" id="ll-asof"></span></div>
+              <p class="sub">The plan above sets the dates. This part follows the equipment against them: one row per package, one row per order, and a warning before a late delivery reaches the schedule.</p>
+              <p class="note" id="ll-error" hidden>The long-lead data could not be read from the data pack. The rest of the plan is unaffected.</p>
+              <div class="ll-tools">
+                <div class="ll-pick"><label class="lbl" for="ll-proj">Project</label><select id="ll-proj"></select></div>
+                <div class="ll-pick"><span class="lbl" id="ll-view-l">View</span>
+                  <div class="seg" id="ll-view" role="group" aria-labelledby="ll-view-l">
+                    <button type="button" data-v="supply" aria-pressed="true">Supply chain</button>
+                    <button type="button" data-v="project" aria-pressed="false">Project team</button>
+                    <button type="button" data-v="exec" aria-pressed="false">Executive</button>
+                  </div>
+                </div>
+                <button type="button" class="btn-quiet ll-link" id="ll-link">Copy link to this view</button>
+              </div>
+              <p class="note ll-viewnote">Each view is a link, so a project team can be sent its own project and nothing else. On a public page that is a convenience, not security: in a company system the same views sit behind sign-in, with access set per project.</p>
+            </div>
+
+            <section class="card ll-kpi-card"><div class="dev-grid ll-kpis" id="ll-kpis"></div></section>
+
+            <section class="card" id="ll-facts" data-ll="supply project"></section>
+
+            <section class="card" id="ll-reg-card" data-ll="supply project exec">
+              <div class="card-h"><div><p class="eyebrow">Register</p><h3>Long-lead packages</h3></div>
+                <div class="ll-actions"><div class="legend"><span><i class="k-red"></i>Act now</span><span><i class="k-amber"></i>Watch</span><span><i class="k-green"></i>Clear</span></div><button type="button" class="pill" id="ll-x-reg">CSV</button></div></div>
+              <div class="ll-allow" id="ll-allow" hidden>
+                <label class="lbl" for="ll-al">Commissioning allowance before handover</label>
+                <div class="range-row"><input id="ll-al" type="range" min="0" max="52" step="1"><b id="ll-al-v"></b></div>
+                <p class="hint" id="ll-al-note"></p>
+              </div>
+              <div class="ll-timeline" id="ll-timeline" hidden></div>
+              <div id="ll-regwrap"><div class="tbl-wrap"><table class="tbl ll-tbl"><thead id="ll-reg-head"></thead><tbody id="ll-reg"></tbody></table></div>
+              <p class="note" id="ll-reg-note"></p></div>
+            </section>
+
+            <section class="card" id="ll-lines-card" data-ll="supply project">
+              <div class="card-h"><div><p class="eyebrow">Tracker</p><h3>Order lines</h3></div>
+                <div class="ll-actions"><button type="button" class="pill" data-ll-pick>Load CSV</button><button type="button" class="pill" id="ll-x-lines">Save CSV</button><button type="button" class="pill" id="ll-ex">Example rows</button><button type="button" class="pill" id="ll-clear">Clear</button><input type="file" id="ll-file" accept=".csv,text/csv" hidden></div></div>
+              <p class="ll-banner" id="ll-ex-banner" hidden>Example rows. The suppliers, orders and dates below are invented to show how the tracker works. They are not real orders from any company.</p>
+              <div class="empty" id="ll-lines-empty"><p id="ll-lines-empty-t"></p></div>
+              <div id="ll-lines-wrap" hidden>
+                <div class="tbl-wrap"><table class="tbl ll-tbl ll-lines"><thead><tr><th>Line</th><th>Supplier</th><th>Stage</th><th>Promised ex-works</th><th>Forecast ex-works</th><th>Need on site</th><th>Float</th><th class="r">Rent at risk</th></tr></thead><tbody id="ll-lines"></tbody></table></div>
+                <p class="note" id="ll-lines-note"></p>
+              </div>
+            </section>
+
+            <section class="card" id="ll-sup-card" data-ll="supply" hidden>
+              <div class="card-h"><div><p class="eyebrow">Suppliers</p><h3>Delivery performance</h3></div></div>
+              <div class="tbl-wrap"><table class="tbl ll-tbl"><thead><tr><th>Supplier</th><th class="r">Lines</th><th class="r">On or ahead of promise</th><th class="r">Average slip</th><th class="r">Worst line</th></tr></thead><tbody id="ll-sup"></tbody></table></div>
+              <p class="note">Slip is the forecast ex-works date less the promised one. Worked out from the order lines above, so it is only as real as they are.</p>
+            </section>
+
+            <section class="card" id="ll-brief-card" data-ll="supply project exec">
+              <div class="card-h"><div><p class="eyebrow">Report</p><h3>This week's brief</h3></div>
+                <div class="ll-actions"><button type="button" class="pill" id="ll-copy">Copy brief</button><button type="button" class="pill" id="ll-prompt">Copy as AI prompt</button><button type="button" class="pill" id="ll-x-json">JSON</button></div></div>
+              <pre class="ll-brief" id="ll-brief"></pre>
+              <p class="note">Written by fixed rules from the tables above, so it never says more than the data. "Copy as AI prompt" copies the same data with instructions, ready to paste into an AI assistant for a longer report. The register, the order lines and this data download as CSV and JSON in one layout, set out with its SQL in <a href="https://github.com/builtbyaarya/time-to-first-token/blob/main/docs/long-lead-data-model.md">the data model</a>.</p>
+            </section>
+          </section>
+
+          <section class="card eng" id="more">
+            <div class="card-h"><div><p class="eyebrow">Explore</p><h3>Look anything up</h3></div></div>
+            <div class="ask">
+              <input type="search" id="ask" placeholder="Try rent, transformers, water, Tier IV, payback" aria-label="Look something up in this plan" autocomplete="off">
+            </div>
+            <div class="chips ask-chips" id="ask-chips"></div>
+            <ol class="ask-out" id="ask-out"></ol>
+            <div class="seg seg-tabs" id="more-tabs" role="tablist" aria-label="More detail">
+              <button type="button" data-t="levers" aria-pressed="true">Levers</button>
+              <button type="button" data-t="stress" aria-pressed="false">Stress tests</button>
+              <button type="button" data-t="risks" aria-pressed="false">Risks</button>
+              <button type="button" data-t="dev" aria-pressed="false">Developer</button>
+            </div>
+            <div class="more-p" data-p="levers"><p class="sub">What buys months back, ranked. Tap one to apply it.</p><ol class="lever-list" id="lever-list"></ol><p class="note" id="lever-none"></p></div>
+            <div class="more-p" data-p="stress" hidden><p class="sub">Replay a real kind of delay. The build pauses at the stage it hits.</p><div class="stress" id="stress-list"></div></div>
+            <div class="more-p" data-p="risks" hidden><p class="sub">Likelihood and impact on this plan.</p><div id="risk-list"></div></div>
+            <div class="more-p" data-p="dev" hidden><p class="sub" id="dev-sub"></p><div class="dev-grid" id="dev-grid"></div><p class="note" id="dev-note"></p></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ---------------- data and sources ---------------- -->
+  <main class="view data" id="view-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+    <div class="data-head">
+      <div>
+        <p class="eyebrow">Data pack</p>
+        <h2>Every number, and where it came from</h2>
+        <p class="sub" id="pack-meta"></p>
+      </div>
+      <a class="btn-quiet" href="data/pack.json" download>Download data/pack.json</a>
+    </div>
+    <div class="data-tools">
+      <input type="search" id="q" placeholder="Search values, sources, publishers" aria-label="Search the data pack">
+      <div class="seg" id="kind-filter" role="group" aria-label="Filter by kind">
+        <button type="button" data-k="" aria-pressed="true">All</button>
+        <button type="button" data-k="sourced" aria-pressed="false">Sourced</button>
+        <button type="button" data-k="derived" aria-pressed="false">Derived</button>
+        <button type="button" data-k="assumption" aria-pressed="false">Assumption</button>
+      </div>
+      <span class="count" id="q-count"></span>
+    </div>
+    <div class="pack-table" id="pack-table" role="table" aria-label="Data pack values"></div>
+    <section class="card ll-feeds" id="ll-feeds-card" hidden>
+      <div class="card-h"><div><p class="eyebrow">Refreshed automatically</p><h3>Equipment price watch</h3></div></div>
+      <div class="tbl-wrap"><table class="tbl ll-tbl"><thead><tr><th>Producer price index</th><th class="r">Latest</th><th>Month</th><th class="r">Change in 12 months</th></tr></thead><tbody id="ll-feeds"></tbody></table></div>
+      <p class="note" id="ll-feeds-note"></p>
+    </section>
+    <section class="src-list">
+      <h3>Sources</h3>
+      <ol class="sources" id="sources"></ol>
+    </section>
+  </main>
+
+
+  <footer class="foot">
+    <div class="foot-in">
+      <p>Built by Aarya. Code MIT, data CC BY 4.0. Also built by Aarya: <a href="https://github.com/builtbyaarya/solar-factory-game">Solar Factory: Survive to 2030</a> and <a href="https://github.com/builtbyaarya/us-solar-trade-tracker">US Solar Trade Tracker</a>. Source: <a href="https://github.com/builtbyaarya/time-to-first-token">github.com/builtbyaarya/time-to-first-token</a>.</p>
+      <p class="muted">A planning tool, not a quote and not engineering, legal or investment advice. Every figure comes from the dated data pack, with its source; assumptions are labelled. Verify before relying on it.</p>
+    </div>
+  </footer>
+</div>
+
+<dialog class="dlg" id="study-dlg" aria-labelledby="study-t">
+  <form method="dialog" class="dlg-x"><button aria-label="Close" value="close">&times;</button></form>
+  <p class="eyebrow">Feasibility study</p>
+  <h3 id="study-t">A written study for this exact project</h3>
+  <p class="sub">Built from the same data pack and your inputs: site and grid, power strategy, permits, design basis, schedule, capex and opex, sensitivities and risks, every figure cited. It is generated once a day and emailed as a PDF.</p>
+  <form class="emailrow" id="report-form" novalidate>
+    <input type="email" id="f-email" placeholder="you@company.com" autocomplete="email" aria-label="Email address">
+    <button class="btn-primary" id="b-report" type="submit">Email me the study</button>
+  </form>
+  <p class="note" id="report-sent" hidden></p>
+  <p class="note">The address is used once, to send the study, and is not kept. The study is not a quote; check each figure against its source before relying on it.</p>
+</dialog>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/longlead.js"></script>
+</body>
+</html>
