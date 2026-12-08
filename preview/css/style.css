@@ -545,3 +545,4 @@ button.pf-row { cursor: pointer; border-radius: 8px; } button.pf-row:hover { bac
 }
 .tabs button span i { font-style: normal; }
 @media (max-width: 640px) { .tabs button span i { display: none; } .tabs button { gap: 0; } }
+@media (min-width: 1180px) and (max-width: 1459px) { :root { --side: 212px; } .planner { grid-template-columns: 344px minmax(0, 1fr); gap: 24px; } .view { padding-left: 22px; padding-right: 22px; } }
