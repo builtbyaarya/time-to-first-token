@@ -1,4 +1,5 @@
 // Time to First Token: the page. Welcome > guided planner > Build it > results, plus the Data & Sources tab.
+import { toXlsx, toFlatCsv, toJson, saveBlob, studyPdf } from "./exports.js";
 import { Pack, STAGES, STRESSES, DEFAULT_INPUTS, plan, levers, risks, exportRows, mid, addMonths, fmtMonth, genLabel, densityRange, coolingRules, coolingModel, coolingBounds } from "./model.js";
 
 const $ = (s) => document.querySelector(s);
@@ -24,13 +25,13 @@ async function boot() {
   if (!res.ok) throw new Error("data pack missing");
   pack = new Pack(await res.json());
   const q = new URLSearchParams(location.search);
-  const hasPlan = Object.keys(URLKEYS).some(k => q.has(k)) || q.has("l") || q.has("m") || q.has("proj") || q.has("view") || q.get("v") === "longlead";
+  const hasPlan = Object.keys(URLKEYS).some(k => q.has(k)) || q.has("l") || q.has("m") || q.has("proj") || q.has("view") || q.has("tab") || q.get("v") === "longlead";
   mode = q.get("m") === "e" ? "engineer" : q.get("m") === "b" ? "beginner" : (store("ttft-mode") || "beginner");
   inp = readUrl({ ...DEFAULT_INPUTS, ...(pack.json.defaults || {}) });
-  fillInputs(); bindChrome(); bindOutputs(); renderData();
+  fillInputs(); bindChrome(); bindOutputs(); renderData(); { const sv = $("#side-ver"); if (sv) sv.textContent = `Version 3.0.0 · data ${pack.json.version}`; }
   setMode(mode, true);
   recompute();
-  if (hasPlan) { await enterApp(); build(false); }
+  if (hasPlan) { await enterApp(); build(false); const tab = q.get("tab") || (q.has("proj") || q.get("v") === "longlead" || location.hash === "#orders" ? "longlead" : ""); if (tab === "longlead" || tab === "data") { const go = () => showTab(tab, true); if (tab === "data" || (window.TTFT.longlead && window.TTFT.longlead.ready)) go(); else document.addEventListener("ttft:longlead", go, { once: true }); } }
   else { $("#welcome").hidden = false; bindWelcome(); }
 }
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -267,12 +268,14 @@ function renderGantt() {
     const col = t.critical ? "#17181B" : "#75746E";
     s += `<text x="${phone ? x(0) : 0}" y="${phone ? y + 13 : y + 16}" font-size="${font}" fill="${col}" stroke="#FBFAF7" stroke-width="3" paint-order="stroke" font-weight="${t.critical ? 600 : 400}">${esc(t.label)}</text>`;
     const x0 = x(t.es), x1 = x(t.ef), xs = x(t.ef - t.slip);
-    s += `<rect x="${x0}" y="${by}" width="${Math.max(2, (t.slip ? xs : x1) - x0)}" height="13" rx="3" fill="${t.critical ? "#17181B" : "#CFCABD"}"/>`;
+    const fill = t.critical ? "#17181B" : t.wait ? "#DCE5EA" : t.lead ? "#2F9A7E" : "#B9B5AA";
+    s += `<rect x="${x0}" y="${by}" width="${Math.max(2, (t.slip ? xs : x1) - x0)}" height="13" rx="3" fill="${fill}"${t.wait && !t.critical ? ' stroke="#8FA3AE" stroke-dasharray="3 2"' : ""}/>`;
+    if (!t.critical && !t.beyond && t.float > 0.3) { const xf = Math.min(x(span), x(t.ef + t.float)); s += `<line x1="${x1}" y1="${by + 6.5}" x2="${xf}" y2="${by + 6.5}" stroke="#75746E" stroke-width="1.5"/><line x1="${xf}" y1="${by + 2}" x2="${xf}" y2="${by + 11}" stroke="#75746E" stroke-width="1.5"/>`; }
     if (t.slip) s += `<rect x="${xs}" y="${by}" width="${Math.max(2, x1 - xs)}" height="13" rx="3" fill="#B4471B"/>`;
-    if (t.lead) s += `<rect x="${x0}" y="${by}" width="${Math.max(2, (t.slip ? xs : x1) - x0)}" height="13" rx="3" fill="url(#lead)" opacity=".45"/>`;
-    s += `<text x="${x1 + 6}" y="${by + 11}" font-size="11" fill="#75746E">${t.wait ? "wait" : t.months.toFixed(0) + " mo"}${t.beyond ? ", after" : ""}</text>`;
+    const xl = (!t.critical && !t.beyond && t.float > 0.3 ? Math.min(x(span), x(t.ef + t.float)) : x1) + 6;
+    s += `<text x="${xl}" y="${by + 11}" font-size="11" fill="#75746E">${t.wait ? "wait" : t.months.toFixed(0) + " mo"}${t.beyond ? ", after" : ""}</text>`;
   });
-  svg.innerHTML = `<defs><pattern id="lead" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-width="2"/></pattern></defs>` + s;
+  svg.innerHTML = s;
 }
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
 
@@ -531,26 +534,52 @@ function bindChrome() {
   bindTips();
   let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (built && mode === "engineer") { renderGantt(); renderCosts(); } }, 120); });
 }
-function showTab(tab) {
+function showTab(tab, quiet) {
+  curTab = tab;
   for (const b of $$(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.tab === tab));
-  $("#view-planner").hidden = tab !== "planner"; $("#view-data").hidden = tab !== "data";
+  $("#view-planner").hidden = tab !== "planner"; $("#view-data").hidden = tab !== "data"; $("#view-longlead").hidden = tab !== "longlead";
+  document.body.dataset.tab = tab; const cr = $("#crumb"); if (cr) cr.textContent = { planner: "Planner", longlead: "Long-lead equipment", data: "Data & Sources" }[tab] || "";
   if (tab === "planner" && built && mode === "engineer") renderGantt();
+  const q = new URLSearchParams(location.search); if (tab === "planner") q.delete("tab"); else q.set("tab", tab); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
   document.dispatchEvent(new CustomEvent("ttft:tab", { detail: tab }));
-  scrollTo({ top: 0 });
+  if (!quiet) scrollTo({ top: 0 });
 }
+let curTab = "planner";
 
 // ---------------------------------------------------------------------------------------------------------
 // share: link, CSV, JSON, card, study
 // ---------------------------------------------------------------------------------------------------------
 function bindOutputs() {
-  $("#b-csv").addEventListener("click", () => { const rows = exportRows(pack, inp, R); download("time-to-first-token.csv", rows.map(r => r.map(csvCell).join(",")).join("\n"), "text/csv"); });
-  $("#b-json").addEventListener("click", () => { download("time-to-first-token.json", JSON.stringify({ inputs: inp, results: { firstTokenMonths: R.firstToken, firstToken: R.liveDate, fullPower: R.fullDate, buildCostMusd: R.costs.site, tenantGpuMusd: R.costs.compute, rentMusdYear: R.lease.rentRange, rentShareOfBuild: R.lease.share, rentLostPerMonthMusd: R.lease.perMonth, opexMusdYear: R.energy.opex, pue: R.energy.pue, wue: R.energy.wue, chillerHours: R.energy.cool.chillerHours, coolantSupplyC: R.energy.cool.supply, approachK: R.energy.cool.approach, weatherStation: R.energy.cool.station, waterMgalYear: R.energy.waterMgal, airSideMw: R.airSide.mw, fanWalls: R.airSide.units, inputNotes: R.inputNotes, tasks: R.tasks.map(t => ({ id: t.id, label: t.label, start: t.es, end: t.ef, critical: t.critical, slip: t.slip })) }, pack: pack.json }, null, 2), "application/json"); });
+  const LL = () => window.TTFT.longlead; const scope = () => curTab === "longlead" && LL() ? LL().state.proj : "your-plan"; const stem = () => `time-to-first-token-${scope()}-${new Date().toISOString().slice(0, 10)}`;
+  const tabs = () => { if (!LL()) throw new Error("The long-lead data is still loading"); return LL().tables(scope(), true); };
+  const meta = () => ({ tool: "Time to First Token", data_pack: pack.json.version, link: location.href, inputs: inp, note: "A planning model built on public, dated sources. Not a quote." });
+  const guard = (fn) => async () => { try { await fn(); } catch (e) { console.error(e); toast(e.message || "That export failed"); } };
+  $("#b-xlsx").addEventListener("click", guard(() => { saveBlob(`${stem()}.xlsx`, toXlsx(tabs())); toast("Excel workbook downloaded"); }));
+  $("#b-csv").addEventListener("click", guard(() => download(`${stem()}.csv`, toFlatCsv(tabs()), "text/csv")));
+  $("#b-json").addEventListener("click", guard(() => download(`${stem()}.json`, toJson(tabs(), meta()), "application/json")));
+  $("#b-status").addEventListener("click", guard(() => LL().exportStatus(scope())));
   $("#b-card").addEventListener("click", () => {
     const c = shareCard(); if (!c) { toast("The card needs the site view"); return; }
     c.toBlob((b) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "time-to-first-token-card.png"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast("Share card downloaded"); }, "image/png");
   });
-  $("#b-link").addEventListener("click", async () => { try { await navigator.clipboard.writeText(location.href); toast("Link copied"); } catch (e) { toast(location.href); } });
-  $("#b-study").addEventListener("click", () => { const d = $("#study-dlg"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); setTimeout(() => $("#f-email").focus(), 50); });
+  const fullLink = async () => { if (curTab === "longlead" && LL()) return LL().viewLink(); if (curTab === "data") { const q = new URLSearchParams(location.search); const dq = $("#q").value.trim(); if (dq) q.set("dq", dq); else q.delete("dq"); if (kindF) q.set("dk", kindF); else q.delete("dk"); return `${location.origin}${location.pathname}?${q}`; } return location.href; };
+  $("#b-link").addEventListener("click", async () => { const u = await fullLink(); try { await navigator.clipboard.writeText(u); toast("Link copied: it reopens this exact view"); } catch (e) { toast(u, 6000); } });
+  if (navigator.share) { const nb = $("#b-native"); nb.hidden = false; nb.addEventListener("click", async () => { try { await navigator.share({ title: "Time to First Token", text: `${inp.mw} MW plan: first token ${fmtMonth(R.liveDate)}`, url: await fullLink() }); } catch (e) { /* sheet closed */ } }); }
+  let studyDoc = null;
+  const makeStudy = async () => {
+    const reg = LL() ? LL().register("your-plan") : { rows: [] }; let still = null; try { if (site && site.ok) still = site.still(1224, 600, R.end); } catch (e) { still = null; }
+    const stateName = pack.json.states.find(s => s.code === inp.state)?.name || inp.state;
+    return studyPdf({ R, inp, pack, reg, still, whatSets: whatSetsDate(), link: location.href, fmtMonth, addMonths, labels: { state: stateName, power: POWER[inp.power] + (inp.power !== "grid" ? `, ${genLabel(inp.bridge).toLowerCase()}` : ""), redund: REDUND[inp.redund], cool: COOL[inp.cool], gpu: (pack.json.gpus || []).find(g => g.id === inp.gpu)?.name || inp.gpu } });
+  };
+  const studyName = () => `feasibility-study-${inp.mw}MW-${inp.state}-${new Date().toISOString().slice(0, 10)}.pdf`;
+  $("#b-study").addEventListener("click", async () => {
+    const d = $("#study-dlg"), btn = $("#b-study-dl"), metaEl = $("#study-meta"); studyDoc = null; btn.disabled = true; btn.textContent = "Building the study"; metaEl.textContent = "";
+    $("#study-t").textContent = "Building your study"; if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    try { studyDoc = await makeStudy(); btn.disabled = false; btn.textContent = "Download the PDF"; $("#study-t").textContent = "Your study is ready"; metaEl.textContent = `${studyDoc.getNumberOfPages()} pages, made just now for ${inp.mw} MW in ${inp.state}.`; studyDoc.save(studyName()); toast("Feasibility study downloaded"); }
+    catch (e) { console.error(e); $("#study-t").textContent = "The study could not be built"; btn.textContent = "Try again"; btn.disabled = false; metaEl.textContent = e.message; }
+  });
+  $("#b-study-dl").addEventListener("click", async () => { try { if (!studyDoc) studyDoc = await makeStudy(); studyDoc.save(studyName()); } catch (e) { toast(e.message); } });
+  window.TTFT_makeStudy = makeStudy;
   $("#report-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const el = $("#f-email"), btn = $("#b-report"), sent = $("#report-sent"); const email = el.value.trim();
@@ -621,6 +650,7 @@ function renderData() {
   const q = $("#q"); q.addEventListener("input", drawRows);
   for (const b of $$("#kind-filter button")) b.addEventListener("click", () => { kindF = b.dataset.k; for (const o of $$("#kind-filter button")) o.setAttribute("aria-pressed", String(o === b)); drawRows(); });
   $("#pack-table").addEventListener("click", (e) => { const n = e.target.closest(".nt"); if (n) n.classList.toggle("open"); });
+  { const q0 = new URLSearchParams(location.search); if (q0.get("dq")) q.value = q0.get("dq"); if (q0.get("dk")) { kindF = q0.get("dk"); for (const o of $$("#kind-filter button")) o.setAttribute("aria-pressed", String(o.dataset.k === kindF)); } }
   drawRows();
   const groups = new Map();
   for (const v of vals) { if (!v.source_url) continue; if (!groups.has(v.source_url)) groups.set(v.source_url, { ...v, n: 0 }); groups.get(v.source_url).n++; }
@@ -657,7 +687,7 @@ function writeUrl() {
   const l = Object.entries(inp.levers || {}).filter(([k, v]) => v).map(([k]) => k).join(","); if (l) q.set("l", l);
   q.set("m", mode === "engineer" ? "e" : "b"); // always present once a plan is built, so the link reopens the plan and not the welcome screen
   if (debug) q.set("debug", "1");
-  const cur = new URLSearchParams(location.search); for (const k of ["proj", "view", "al", "asof"]) if (cur.has(k)) q.set(k, cur.get(k)); // the long-lead part's own keys
+  const cur = new URLSearchParams(location.search); for (const k of ["proj", "view", "al", "asof", "tab", "dq", "dk"]) if (cur.has(k)) q.set(k, cur.get(k)); // the long-lead part's own keys
   history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
 }
 

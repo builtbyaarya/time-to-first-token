@@ -1,11 +1,12 @@
 {
- "version": "2026.12.06",
+ "version": "2026.12.08",
  "accessed": "2026-12-06",
  "reads": {
   "2026-10-24": 86,
   "2026-11-11": 7,
   "2026-11-13": 27,
-  "2026-12-06": 146
+  "2026-12-06": 146,
+  "2026-12-08": 2
  },
  "developer_note": "Hut 8, the Miami company that builds AI data center campuses and leases them",
  "packages": [
@@ -14,91 +15,119 @@
    "value": "lead_lpt_market_months",
    "name": "Large power transformers (generator step-up, 50 to 150 MVA)",
    "trade": "Power",
-   "task": "lpt"
+   "task": "lpt",
+   "does": "Steps the grid's transmission voltage down for the whole campus. The longest wait on most sites.",
+   "makers": "Hitachi Energy, Siemens Energy, GE Vernova, HD Hyundai Electric"
   },
   {
    "id": "sub_tx",
    "value": "lead_sub_tx_months",
    "name": "Substation transformers, 25 to 50 MVA",
-   "trade": "Power"
+   "trade": "Power",
+   "does": "Substation transformers that feed the site's medium-voltage network.",
+   "makers": "Hitachi Energy, Siemens Energy, WEG, Virginia Transformer"
   },
   {
    "id": "hv_swgr",
    "value": "lead_hv_swgr_months",
    "name": "38 kV switchgear",
-   "trade": "Power"
+   "trade": "Power",
+   "does": "High-voltage breakers and switches that connect and protect the substation.",
+   "makers": "Siemens Energy, Hitachi Energy, GE Vernova, Mitsubishi Electric"
   },
   {
    "id": "mv_swgr",
    "value": "lead_switchgear_months",
    "name": "Medium-voltage switchgear, 15 to 27 kV",
    "trade": "Electrical",
-   "task": "switchgear"
+   "task": "switchgear",
+   "does": "Routes medium-voltage power around the site and isolates faults.",
+   "makers": "Eaton, Schneider Electric, ABB, Siemens"
   },
   {
    "id": "padmount",
    "value": "lead_padmount_months",
    "name": "Pad-mount transformers, up to 5 MVA",
-   "trade": "Electrical"
+   "trade": "Electrical",
+   "does": "Steps power down from medium voltage to what each data hall uses.",
+   "makers": "Eaton, Schneider Electric, Hitachi Energy, Maddox"
   },
   {
    "id": "genset",
    "value": "lead_genset_months",
    "name": "Standby generators, diesel 2.5 to 3.5 MW",
    "trade": "Electrical",
-   "task": "genset"
+   "task": "genset",
+   "does": "Diesel generators that carry the site if the grid drops.",
+   "makers": "Caterpillar, Cummins, Rolls-Royce mtu, Kohler"
   },
   {
    "id": "ups",
    "value": "lead_ups_months",
    "name": "Modular UPS, 2,000 kVA and up",
-   "trade": "Electrical"
+   "trade": "Electrical",
+   "does": "Battery-backed power that bridges the seconds before generators start.",
+   "makers": "Vertiv, Schneider Electric, Eaton, ABB"
   },
   {
    "id": "ats",
    "value": "lead_ats_months",
    "name": "Automatic transfer switches",
-   "trade": "Electrical"
+   "trade": "Electrical",
+   "does": "Switches each load from utility power to generator power automatically.",
+   "makers": "ASCO (Schneider Electric), Eaton, Russelectric (Siemens), Cummins"
   },
   {
    "id": "chiller",
    "value": "lead_chiller_air_months",
    "name": "Air-cooled chillers, data center frame",
    "trade": "Mechanical",
-   "task": "chiller"
+   "task": "chiller",
+   "does": "Makes chilled water using outdoor air to reject the heat.",
+   "makers": "Trane, Carrier, Johnson Controls (York), Daikin"
   },
   {
    "id": "chiller_w",
    "value": "lead_chiller_water_months",
    "name": "Water-cooled chillers, 1,000 to 2,000 tons",
-   "trade": "Mechanical"
+   "trade": "Mechanical",
+   "does": "Makes chilled water, rejecting heat through cooling towers.",
+   "makers": "Trane, Carrier, Johnson Controls (York), Daikin"
   },
   {
    "id": "drycooler",
    "value": "lead_drycooler_months",
    "name": "Dry and adiabatic coolers",
    "trade": "Mechanical",
-   "task": "reject"
+   "task": "reject",
+   "does": "Rejects heat to outdoor air with fans, using little or no water.",
+   "makers": "Vertiv, Baltimore Aircoil, Evapco, Guntner"
   },
   {
    "id": "tower",
    "value": "lead_tower_months",
    "name": "Cooling towers",
-   "trade": "Mechanical"
+   "trade": "Mechanical",
+   "does": "Rejects heat by evaporating water. Efficient, but uses water.",
+   "makers": "Baltimore Aircoil, Evapco, SPX Cooling"
   },
   {
    "id": "cdu",
    "value": "lead_cdu_months",
    "name": "Coolant distribution units (CDUs)",
    "trade": "Mechanical",
-   "task": "cdu"
+   "task": "cdu",
+   "does": "Pumps coolant to liquid-cooled racks and hands the heat to the building loop.",
+   "makers": "Vertiv, Schneider Electric (Motivair), CoolIT, Boyd"
   },
   {
    "id": "fanwall",
    "value": "lead_crah_months",
    "name": "CRAH and fan wall units",
    "trade": "Mechanical",
-   "task": "fanwall"
+   "task": "fanwall",
+   "does": "Fan walls and air handlers that cool the air-side heat in each hall.",
+   "makers": "Vertiv, Stulz, Schneider Electric, Munters"
   }
  ],
  "projects": [
@@ -123,6 +152,11 @@
      "id": "proj_river_bend_1"
     },
     {
+     "label": "Tenant",
+     "value": "Fluidstack, with a Google backstop; up to $17.7 billion with renewals",
+     "id": "proj_river_bend_6"
+    },
+    {
      "label": "Utility capacity",
      "value": "330 MW, Entergy Louisiana",
      "id": "proj_river_bend_2"
@@ -141,6 +175,11 @@
      "label": "Progress",
      "value": "Steel and foundations done on all four halls; substation first energized",
      "id": "proj_river_bend_5"
+    },
+    {
+     "label": "Latest target",
+     "value": "Q2 2027 confirmed in the Q3 2026 results (4 Nov 2026)",
+     "id": "proj_river_bend_7"
     }
    ],
    "public_status": {
@@ -1538,7 +1577,7 @@
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
    "accessed": "2026-12-06",
-   "quote": "Natural gas 1,000\u20133,000 kW | 54\u201378 weeks",
+   "quote": "Natural gas 1,000–3,000 kW | 54–78 weeks",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/"
    ],
@@ -1591,7 +1630,7 @@
    "publisher": "Opendock",
    "published": "2026-02-27",
    "accessed": "2026-10-24",
-   "quote": "power infrastructure (Months 4\u201310)",
+   "quote": "power infrastructure (Months 4–10)",
    "note": "power infrastructure stage duration from an industry build guide (secondary), used for the onsite plant install"
   },
   {
@@ -1607,7 +1646,7 @@
    "publisher": "Opendock",
    "published": "2026-02-27",
    "accessed": "2026-10-24",
-   "quote": "power infrastructure (Months 4\u201310)",
+   "quote": "power infrastructure (Months 4–10)",
    "note": "power infrastructure stage duration from an industry build guide (secondary), used for the onsite plant install"
   },
   {
@@ -1623,7 +1662,7 @@
    "publisher": "Opendock",
    "published": "2026-02-27",
    "accessed": "2026-10-24",
-   "quote": "power infrastructure (Months 4\u201310)",
+   "quote": "power infrastructure (Months 4–10)",
    "note": "power infrastructure stage duration from an industry build guide (secondary), used for the onsite plant install"
   },
   {
@@ -1639,7 +1678,7 @@
    "publisher": "Opendock",
    "published": "2026-02-27",
    "accessed": "2026-10-24",
-   "quote": "power infrastructure (Months 4\u201310)",
+   "quote": "power infrastructure (Months 4–10)",
    "note": "power infrastructure stage duration from an industry build guide (secondary), used for the onsite plant install"
   },
   {
@@ -1674,7 +1713,7 @@
    "publisher": "Opendock",
    "published": "2026-02-27",
    "accessed": "2026-12-06",
-   "quote": "Foundation and Shell: Months 1\u20136",
+   "quote": "Foundation and Shell: Months 1–6",
    "note": "One third of the 6-month foundation-and-shell stage (industry guide, secondary)."
   },
   {
@@ -1690,7 +1729,7 @@
    "publisher": "Opendock",
    "published": "2026-02-27",
    "accessed": "2026-12-06",
-   "quote": "Foundation and Shell: Months 1\u20136",
+   "quote": "Foundation and Shell: Months 1–6",
    "also_from": [
     "https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf"
    ],
@@ -1709,7 +1748,7 @@
    "publisher": "Opendock",
    "published": "2026-02-27",
    "accessed": "2026-10-24",
-   "quote": "power infrastructure (Months 4\u201310)",
+   "quote": "power infrastructure (Months 4–10)",
    "note": "Power infrastructure stage (industry guide, secondary)."
   },
   {
@@ -1725,7 +1764,7 @@
    "publisher": "Opendock",
    "published": "2026-02-27",
    "accessed": "2026-10-24",
-   "quote": "cooling systems (Months 6\u201312)",
+   "quote": "cooling systems (Months 6–12)",
    "note": "Cooling systems stage (industry guide, secondary)."
   },
   {
@@ -1758,7 +1797,7 @@
    "publisher": "Opendock",
    "published": "2026-02-27",
    "accessed": "2026-10-24",
-   "quote": "IT infrastructure (Months 10\u201318)",
+   "quote": "IT infrastructure (Months 10–18)",
    "note": "IT and white space stage (industry guide, secondary)."
   },
   {
@@ -1823,7 +1862,7 @@
    "publisher": "Archdesk",
    "published": "2026-06-26",
    "accessed": "2026-12-06",
-   "quote": "10\u201314 weeks across L1\u2013L5",
+   "quote": "10–14 weeks across L1–L5",
    "note": "30% of the 10 to 14 week L1 to L5 window (secondary); that window is for a conventional build and already includes its own short IST, so L1 to L4 are taken from it and the L5 figure for a liquid-cooled AI hall is added separately, which is conservative by up to a month"
   },
   {
@@ -1839,7 +1878,7 @@
    "publisher": "Archdesk",
    "published": "2026-06-26",
    "accessed": "2026-12-06",
-   "quote": "10\u201314 weeks across L1\u2013L5",
+   "quote": "10–14 weeks across L1–L5",
    "note": "70% of the 10 to 14 week L1 to L5 window (secondary)."
   },
   {
@@ -1948,7 +1987,7 @@
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
    "accessed": "2026-12-06",
-   "quote": "MV switchgear, 15 to 27 kV (52\u201380 wk)",
+   "quote": "MV switchgear, 15 to 27 kV (52–80 wk)",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/",
     "https://www.powermag.com/wp-content/uploads/2026/01/making-the-connection-executive-summary-september-2025.pdf"
@@ -1972,7 +2011,7 @@
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
    "accessed": "2026-12-06",
-   "quote": "Modular UPS 2,000+ kVA | 40\u201360 weeks",
+   "quote": "Modular UPS 2,000+ kVA | 40–60 weeks",
    "also_from": [
     "https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026"
    ],
@@ -1995,7 +2034,7 @@
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
    "accessed": "2026-12-06",
-   "quote": "Diesel 2,500\u20133,500 kW | 62\u201382 weeks",
+   "quote": "Diesel 2,500–3,500 kW | 62–82 weeks",
    "also_from": [
     "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/"
    ],
@@ -2018,7 +2057,7 @@
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
    "accessed": "2026-12-06",
-   "quote": "38 kV switchgear | 78\u2013104 weeks",
+   "quote": "38 kV switchgear | 78–104 weeks",
    "note": "78 to 104 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
    "weeks_low": 78,
    "weeks_high": 104
@@ -2038,7 +2077,7 @@
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
    "accessed": "2026-12-06",
-   "quote": "Substation 25\u201350 MVA | 85\u2013110 weeks",
+   "quote": "Substation 25–50 MVA | 85–110 weeks",
    "note": "85 to 110 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
    "weeks_low": 85,
    "weeks_high": 110
@@ -2058,7 +2097,7 @@
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
    "accessed": "2026-12-06",
-   "quote": "Pad-mount 0\u20135 MVA (15 kV / 12.5 kV to 480 V) | 40\u201365 weeks",
+   "quote": "Pad-mount 0–5 MVA (15 kV / 12.5 kV to 480 V) | 40–65 weeks",
    "note": "40 to 65 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
    "weeks_low": 40,
    "weeks_high": 65
@@ -2078,7 +2117,7 @@
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
    "accessed": "2026-12-06",
-   "quote": "Automatic transfer switches (ATS) | 24\u201340 weeks",
+   "quote": "Automatic transfer switches (ATS) | 24–40 weeks",
    "note": "24 to 40 weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
    "weeks_low": 24,
    "weeks_high": 40
@@ -2098,7 +2137,7 @@
    "publisher": "Terrapin Construction Group, a design-build contractor",
    "published": "2026-11-06",
    "accessed": "2026-12-06",
-   "quote": "Generator step-up (GSU) 50\u2013150 MVA | 100\u2013150+ weeks",
+   "quote": "Generator step-up (GSU) 50–150 MVA | 100–150+ weeks",
    "note": "100 to 150+ weeks (Terrapin Construction Group, November 2026); midpoint x 12/52.18. Listed in the long-lead register; the schedule model does not carry it as its own task.",
    "weeks_low": 100,
    "weeks_high": 150,
@@ -3035,7 +3074,7 @@
    "publisher": "Hashrate Index (secondary)",
    "published": "undated",
    "accessed": "2026-12-06",
-   "quote": "roughly 190\u2013230 kW per rack",
+   "quote": "roughly 190–230 kW per rack",
    "also_from": [
     "https://introl.com/blog/nvidia-vera-rubin-gpu-600kw-racks-2027"
    ],
@@ -3526,7 +3565,7 @@
    "publisher": "StorageReview (reporting NVIDIA)",
    "published": "2025-10",
    "accessed": "2026-12-06",
-   "quote": "The Vera Rubin NVL144 rack design features energy-efficient 45\u00b0C liquid cooling",
+   "quote": "The Vera Rubin NVL144 rack design features energy-efficient 45°C liquid cooling",
    "note": "Secondary source reporting NVIDIA's OCP presentation."
   },
   {
@@ -7487,7 +7526,7 @@
    "publisher": "Vertiv",
    "published": "undated",
    "accessed": "2026-11-13",
-   "quote": "Primary Inlet Temperature 32\u00b0C (ASHRAE W3 Class)",
+   "quote": "Primary Inlet Temperature 32°C (ASHRAE W3 Class)",
    "also_from": [
     "https://www.upsite.com/blog/what-you-need-to-know-about-ashraes-fifth-edition-of-thermal-guidelines/",
     "https://www.datacenterdynamics.com/en/analysis/hot-water-cold-water/"
@@ -7509,7 +7548,7 @@
    "publisher": "Airedale by Modine",
    "published": "2020",
    "accessed": "2026-12-06",
-   "quote": "Entering Water Temperature 14\u00b0C/57\u00b0F 26\u00b0C/79\u00b0F 20\u00b0C/68\u00b0F",
+   "quote": "Entering Water Temperature 14°C/57°F 26°C/79°F 20°C/68°F",
    "note": "Airedale, a cooling maker owned by Modine: minimum 14, maximum 26, design 20 C. Used for the air side of every hall and as the supply for air halls."
   },
   {
@@ -7525,7 +7564,7 @@
    "publisher": "Vertiv",
    "published": "undated",
    "accessed": "2026-11-13",
-   "quote": "Approach Temperature Difference 4\u00b0C",
+   "quote": "Approach Temperature Difference 4°C",
    "note": "Secondary (rack loop) outlet 36 C at 32 C primary inlet."
   },
   {
@@ -7541,7 +7580,7 @@
    "publisher": "API Heat Transfer",
    "published": "2026-06",
    "accessed": "2026-12-06",
-   "quote": "a standard heat exchanger typically operates with a 2 \u00b0C temperature approach",
+   "quote": "a standard heat exchanger typically operates with a 2 °C temperature approach",
    "note": "API Heat Transfer, a heat exchanger maker. Xylem gives 2 F (1.1 K) as the practical minimum."
   },
   {
@@ -7593,7 +7632,7 @@
    "publisher": "Washington State Legislature",
    "published": "2024-08",
    "accessed": "2026-12-06",
-   "quote": "\u2265 150 tons EER(Btu/Wh) \u2265 10.100",
+   "quote": "≥ 150 tons EER(Btu/Wh) ≥ 10.100",
    "note": "EER 10.1 / 3.412 = COP 2.96 at standard rating conditions (7 C chilled water). With warm water the lift is smaller and the real COP is higher, so this is conservative."
   },
   {
@@ -7609,7 +7648,7 @@
    "publisher": "Washington State Legislature",
    "published": "2024-08",
    "accessed": "2026-12-06",
-   "quote": "\u2265 600 tons kW/ton \u2264 0.560",
+   "quote": "≥ 600 tons kW/ton ≤ 0.560",
    "note": "3.517 / 0.560 = COP 6.28 at standard rating conditions; conservative for warm water for the same reason."
   },
   {
@@ -8280,7 +8319,7 @@
    "publisher": "Uptime Institute Intelligence",
    "published": "2025-12",
    "accessed": "2026-10-24",
-   "quote": "Manufacturing/equipment delays: 46% \u2192 42%",
+   "quote": "Manufacturing/equipment delays: 46% → 42%",
    "note": "2024 to 2025, n=170 in 2025. Other causes 2025: capital availability 35%, physical infrastructure changes 34%, power availability 25%, legislation/tax incl. permitting 20%."
   },
   {
@@ -8296,7 +8335,7 @@
    "publisher": "Uptime Institute Intelligence",
    "published": "2025-12",
    "accessed": "2026-10-24",
-   "quote": "Power availability: 21% \u2192 25%",
+   "quote": "Power availability: 21% → 25%",
    "note": "Rising year on year."
   },
   {
@@ -8312,7 +8351,7 @@
    "publisher": "Uptime Institute Intelligence",
    "published": "2025-12",
    "accessed": "2026-10-24",
-   "quote": "Legislation/tax issues (e.g., permitting): 13% \u2192 20%",
+   "quote": "Legislation/tax issues (e.g., permitting): 13% → 20%",
    "note": "Fastest-growing cause 2024 to 2025."
   },
   {
@@ -8762,6 +8801,40 @@
    "published": "2026-11",
    "accessed": "2026-12-06",
    "quote": "completion of structural steel and building foundations across all four data halls and initial energization of the campus substation",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_river_bend_6",
+   "label": "River Bend: tenant and backstop",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Fluidstack; lease payments backstopped by Google; up to $17.7 billion with renewals",
+   "source_title": "Hut 8 Signs 15-Year, 245 MW AI Data Center Lease at River Bend Campus with Total Contract Value of $7.0 Billion",
+   "source_url": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value",
+   "publisher": "Hut 8 (press release)",
+   "published": "2025-12-17",
+   "accessed": "2026-12-08",
+   "quote": "Three 5-year renewal options increase potential contract value to approximately $17.7 billion",
+   "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
+  },
+  {
+   "id": "proj_river_bend_7",
+   "label": "River Bend: latest delivery target",
+   "category": "project",
+   "value": 0,
+   "unit": "",
+   "kind": "sourced",
+   "scope": "project",
+   "text": "Initial data hall still targeted for Q2 2027, as of the Q3 2026 results",
+   "source_title": "Hut 8 Reports Third Quarter 2026 Results",
+   "source_url": "https://www.hut8.com/news-insights/press-releases/hut-8-reports-third-quarter-2026-results",
+   "publisher": "Hut 8 (press release)",
+   "published": "2026-11-04",
+   "accessed": "2026-12-08",
+   "quote": "with initial data hall delivery targeted for Q2 2027",
    "note": "A public fact about a named project, used by the long-lead register. Read from the developer's own release; the register built from it is a model, not the developer's data."
   },
   {
