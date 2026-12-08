@@ -377,7 +377,10 @@ export function levers(pack, rawInp, base) {
   tryIt(inp.levers?.lptEarly ? "Reserve transformer slots after the study" : "Reserve transformer slots at project start", "Customer-side units, or a funded reservation of the utility's; at risk of a spec change after the study.", { lever: "lptEarly" });
   if (inp.power === "grid") tryIt("Add onsite bridge power", `Run the first phase on ${genLabel(inp.bridge).toLowerCase()} while the grid connection catches up.`, { inp: { power: "bridge" } });
   else tryIt("Grid only, no onsite generation", "Drop the onsite plant and wait for the utility.", { inp: { power: "grid" } });
-  if (inp.power === "grid") tryIt("Hybrid: part onsite, part grid", "A smaller onsite plant carries the first tranche of racks for good; the grid serves the rest once energized.", { inp: { power: "hybrid" } });
+  if (inp.power === "grid") tryIt("Hybrid: part onsite, part grid", `A smaller onsite plant (${genLabel(inp.bridge).toLowerCase()}) carries the first tranche of racks for good; the grid serves the rest once energized.`, { inp: { power: "hybrid" } });
+  // the plant type changes the answer: new turbines take years, gas engines about 15 months, so offer engines too
+  if (inp.power === "grid" && inp.bridge !== "recip") tryIt("Hybrid on reciprocating engines", "The same hybrid plan on gas engines, which arrive far sooner than new turbines; the building and permits then set the date.", { inp: { power: "hybrid", bridge: "recip" } });
+  if (inp.power === "grid" && inp.bridge !== "recip") tryIt("Bridge power on reciprocating engines", "Run the whole first phase on gas engines until the grid connection arrives.", { inp: { power: "bridge", bridge: "recip" } });
   tryIt(inp.levers?.phase ? "Install all racks before first token" : "First token on a first phase of racks", "Serve the first token from a first tranche of racks, then keep installing.", { lever: "phase" });
   if (inp.cool === "liquid_tower") tryIt("Dry coolers instead of towers", "No cooling-water permit and far less water, at a PUE cost.", { inp: { cool: "liquid" } });
   if (inp.cool === "liquid") tryIt("Cooling towers instead of dry coolers", "Lower PUE, but a water permit and a water bill.", { inp: { cool: "liquid_tower" } });

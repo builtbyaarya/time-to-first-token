@@ -28,7 +28,7 @@ async function boot() {
   const hasPlan = Object.keys(URLKEYS).some(k => q.has(k)) || q.has("l") || q.has("m") || q.has("proj") || q.has("view") || q.has("tab") || q.get("v") === "longlead";
   mode = q.get("m") === "e" ? "engineer" : q.get("m") === "b" ? "beginner" : (store("ttft-mode") || "beginner");
   inp = readUrl({ ...DEFAULT_INPUTS, ...(pack.json.defaults || {}) });
-  fillInputs(); bindChrome(); bindOutputs(); renderData(); { const sv = $("#side-ver"); if (sv) sv.textContent = `Version 3.0.0 · data ${pack.json.version}`; }
+  fillInputs(); bindChrome(); bindOutputs(); renderData(); { const sv = $("#side-ver"); if (sv) sv.textContent = `Version 3.0.1 · data ${pack.json.version}`; }
   setMode(mode, true);
   recompute();
   if (hasPlan) { await enterApp(); build(false); const tab = q.get("tab") || (q.has("proj") || q.get("v") === "longlead" || location.hash === "#orders" ? "longlead" : ""); if (tab === "longlead" || tab === "data") { const go = () => showTab(tab, true); if (tab === "data" || (window.TTFT.longlead && window.TTFT.longlead.ready)) go(); else document.addEventListener("ttft:longlead", go, { once: true }); } }

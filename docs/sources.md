@@ -143,7 +143,7 @@ Data pack 2026.12.06, read dates of the sourced and derived values: 146 values o
 | 137 | Time to First Token (assumption) | Mitigation, gpu | 2026.12.06 | `risk_gpu_mitigation` |
 | 138 | Time to First Token (assumption) | Mitigation, labour | 2026.12.06 | `risk_labour_mitigation` |
 | 139 | Time to First Token (assumption) | PV capacity per kW of served load | 2026.12.06 | `solar_bess_pv_ratio` |
-| 140 | Time to First Token (assumption) | GPU racks per MW, Vera Rubin NVL144 | 2026.12.06 | `compute_capex_per_mw__rubin` |
+| 140 | Time to First Token (assumption) | GPU racks per MW, Vera Rubin NVL72 | 2026.12.06 | `compute_capex_per_mw__rubin` |
 
 ## Assumptions
 

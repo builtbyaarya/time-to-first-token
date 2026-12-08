@@ -473,7 +473,7 @@
   },
   {
    "id": "rubin",
-   "name": "Vera Rubin NVL144"
+   "name": "Vera Rubin NVL72"
   },
   {
    "id": "dgxb200",
@@ -3144,7 +3144,7 @@
   },
   {
    "id": "gpu_rubin",
-   "label": "Rack power, Vera Rubin NVL144",
+   "label": "Rack power, Vera Rubin NVL72",
    "category": "compute",
    "value": 190,
    "unit": "kW per rack",
@@ -3152,7 +3152,7 @@
    "scope": "Global",
    "low": 120,
    "high": 230,
-   "text": "144 GPU dies per rack, liquid cooled. Rack power uncertain: NVIDIA has not published a figure and second-hand reports range from 120 to 230 kW",
+   "text": "72 Rubin GPUs (144 GPU dies) per rack, liquid cooled; NVIDIA first called it NVL144 and now calls it NVL72. Rack power uncertain: NVIDIA has not published a figure and second-hand reports range from 120 to 230 kW",
    "source_title": "NVIDIA Vera Rubin reference architecture",
    "source_url": "https://hashrateindex.com/blog/nvidia-vera-rubin-reference-architecture/",
    "publisher": "Hashrate Index (secondary)",
@@ -3231,7 +3231,7 @@
   },
   {
    "id": "compute_capex_per_mw__rubin",
-   "label": "GPU racks per MW, Vera Rubin NVL144",
+   "label": "GPU racks per MW, Vera Rubin NVL72",
    "category": "compute",
    "value": 32.3,
    "unit": "USD million per MW IT",
@@ -3637,7 +3637,7 @@
   },
   {
    "id": "liquid_only__rubin",
-   "label": "Sold liquid cooled only, Vera Rubin NVL144",
+   "label": "Sold liquid cooled only, Vera Rubin NVL72",
    "category": "cooling",
    "value": 1,
    "unit": "flag",

@@ -8,7 +8,7 @@ Location (state and nearest metro, which fixes the grid region through `iso__<st
 
 Input rules, applied by `normalizeInputs` in `js/model.js` before every plan (so old share links and study requests are brought inside them, with a note on screen and in the study):
 
-- Rack density stays inside the published range of the chosen rack, `gpu_<gpu>` low to high (GB200 NVL72 120 to 132 kW, GB300 NVL72 135 to 155 kW, Vera Rubin NVL144 120 to 130 kW).
+- Rack density stays inside the published range of the chosen rack, `gpu_<gpu>` low to high (GB200 NVL72 120 to 132 kW, GB300 NVL72 135 to 155 kW, Vera Rubin NVL72 120 to 130 kW).
 - Air cooling can be chosen only when the rack is at or under `air_cooling_max_kw_per_rack` (50 kW, Uptime Institute) and is not sold liquid-only. GB200, GB300 and Vera Rubin are liquid-only (`liquid_only__<gpu>`, from NVIDIA's own product pages for GB200 and GB300, and a trade report of NVIDIA's OCP talk for Vera Rubin). The DGX B200, NVIDIA's air-cooled eight-GPU system (14.3 kW each, NVIDIA), is in the pack at 2 to 4 systems a rack (28.6 to 57.2 kW), so air can be picked at 50 kW or less. A plan that asks for air on a liquid-only rack is switched to liquid with dry coolers.
 - Vera Rubin rack power is marked uncertain. NVIDIA's own Vera Rubin page gives no rack figure; second-hand reports run from 120 kW (Introl, from GTC 2025) to 190 to 230 kW (Hashrate Index). The pack uses 190 kW with the full 120 to 230 kW range.
 

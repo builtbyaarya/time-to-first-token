@@ -227,7 +227,7 @@ function renderKpis(reg, calc) {
 function renderBoard(reg) {
   $("#ll-reg-card").hidden = false; const pub = reg.kind === "public";
   $("#ll-allow").hidden = !pub;
-  if (pub) { $("#ll-al").value = reg.al; $("#ll-al-v").textContent = wk(reg.al); $("#ll-al-note").textContent = `Equipment has to be on site, installed and tested before handover. With ${wk(reg.al)} allowed, it is required on site by ${fd(reg.ros)}. Twelve weeks is an assumption; move it to match the project.`; }
+  if (pub) { $("#ll-al").value = reg.al; $("#ll-al-v").textContent = wk(reg.al); $("#ll-al-note").textContent = `Equipment has to be on site, installed and tested before handover. With ${wk(reg.al)} allowed, it is required on site by ${fd(reg.ros)}. The default, ${wk(defaultAllowance())}, is the planner's own Level 3 to Level 5 testing time for a 100 MW hall; move it to match the project.`; }
   let rows = [...reg.rows].sort((a, b) => (a.bigDate ? 0 : 1) - (b.bigDate ? 0 : 1) || (a.bigDate || 0) - (b.bigDate || 0));
   const hidden = S.view === "exec" ? rows.filter(r => r.rag === "green" || r.rag === "grey").length : 0; if (S.view === "exec") rows = rows.filter(r => r.rag === "red" || r.rag === "amber");
   const dated = reg.rows.filter(r => r.bigDate); const lo = Math.min(reg.today, ...dated.map(r => +r.b0)), hi = Math.max(+reg.today, ...dated.map(r => +r.b2), +reg.delivery); const t0 = lo - (hi - lo) * 0.03, t1 = hi + (hi - lo) * 0.03;
