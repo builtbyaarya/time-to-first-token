@@ -208,12 +208,14 @@ export function plan(pack, rawInp) {
   for (const k of Object.keys(ef)) delete ef[k]; order.length = 0;
   for (const t of T) visit(t);
   const end = ef.bringup;
-  // backward pass against first token (the utility energization after first token has float by definition)
+  // backward pass against first token (the utility energization after first token has float by definition).
+  // The utility wait is a floor, not a task that starts when the works finish: the substation and transformers only have to be
+  // done by the time the utility is ready, so their latest finish is the end of the wait, and the wait itself carries the path.
   const lf = {}, ls = {};
   for (const tid of [...order].reverse()) { const t = byId.get(tid);
     const succ = T.filter(x => !x.after && x.pred.some(pr => (Array.isArray(pr) ? pr[0] : pr) === t.id));
     // latest start so that no successor is late: a successor that starts when this task is frac done gives ls = succ.ls - frac*months
-    ls[t.id] = succ.length ? Math.min(...succ.map(x => { const pr = x.pred.find(pr => (Array.isArray(pr) ? pr[0] : pr) === t.id); const frac = Array.isArray(pr) ? pr[1] : 1; return ls[x.id] - frac * t.months; })) : (t.after || ef[t.id] > end + 1e-9 ? ef[t.id] : end) - t.months;
+    ls[t.id] = succ.length ? Math.min(...succ.map(x => { const pr = x.pred.find(pr => (Array.isArray(pr) ? pr[0] : pr) === t.id); const frac = Array.isArray(pr) ? pr[1] : 1; return (x.wait ? lf[x.id] : ls[x.id]) - frac * t.months; })) : (t.after || ef[t.id] > end + 1e-9 ? ef[t.id] : end) - t.months;
     lf[t.id] = ls[t.id] + t.months;
   }
   // ancestors of first token: only those can be critical

@@ -44,10 +44,20 @@
     <div class="bar-in">
       <a class="brand" href="./" id="brand">Time to First Token</a>
       <nav class="tabs" role="tablist" aria-label="Views">
-        <button type="button" role="tab" id="tab-planner" aria-controls="view-planner" aria-selected="true" data-tab="planner">Planner</button>
-        <button type="button" role="tab" id="tab-data" aria-controls="view-data" aria-selected="false" data-tab="data">Data &amp; Sources</button>
+        <button type="button" role="tab" id="tab-planner" aria-controls="view-planner" aria-selected="true" data-tab="planner"><svg class="nav-i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h7M2.5 11.5h9"/></svg><span>Planner</span></button>
+        <button type="button" role="tab" id="tab-longlead" aria-controls="view-longlead" aria-selected="false" data-tab="longlead"><svg class="nav-i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5h8.5v6H2zM10.5 6.5h2.2l1.3 1.8v2.2h-3.5"/><circle cx="5" cy="11.5" r="1.2"/><circle cx="11.5" cy="11.5" r="1.2"/></svg><span>Long-lead<i> equipment</i></span></button>
+        <button type="button" role="tab" id="tab-data" aria-controls="view-data" aria-selected="false" data-tab="data"><svg class="nav-i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="8" cy="4" rx="5" ry="1.8"/><path d="M3 4v4c0 1 2.2 1.8 5 1.8s5-.8 5-1.8V4M3 8v4c0 1 2.2 1.8 5 1.8s5-.8 5-1.8V8"/></svg><span>Data<i> &amp; Sources</i></span></button>
       </nav>
+      <div class="side-more">
+        <p class="side-h">Resources</p>
+        <a href="docs.html">Docs</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="https://github.com/builtbyaarya/time-to-first-token">Source on GitHub</a>
+      </div>
+      <div class="side-foot"><b id="side-ver">Version 3.0.0</b><span>An independent project, built to be licensed.</span></div>
+
       <div class="bar-r">
+        <p class="crumb" aria-hidden="true"><span>Time to First Token</span><b id="crumb">Planner</b></p>
         <div class="seg seg-mode" id="mode" role="group" aria-label="View mode">
           <button type="button" data-mode="beginner" aria-pressed="true">Beginner</button>
           <button type="button" data-mode="engineer" aria-pressed="false">Engineer</button>
@@ -58,12 +68,16 @@
             <span>Share</span>
           </button>
           <div class="menu" id="share-menu" role="menu" hidden>
-            <button type="button" role="menuitem" id="b-link"><b>Copy link</b><span>The link carries every input</span></button>
-            <button type="button" role="menuitem" id="b-csv"><b>CSV</b><span>Inputs, results and the data pack</span></button>
-            <button type="button" role="menuitem" id="b-json"><b>JSON</b><span>The same, for code</span></button>
+            <button type="button" role="menuitem" id="b-link"><b>Copy link</b><span>Reopens this exact project, view, filters and orders</span></button>
+            <button type="button" role="menuitem" id="b-native" hidden><b>Share from this device</b><span>Messages, mail and the rest of the share sheet</span></button>
+            <div class="menu-sep" role="separator"></div>
+            <button type="button" role="menuitem" id="b-xlsx"><b>Excel workbook (.xlsx)</b><span>Tidy tables, ready for Power BI or SQL</span></button>
+            <button type="button" role="menuitem" id="b-csv"><b>CSV</b><span>One flat file: plan, packages, orders, sources</span></button>
+            <button type="button" role="menuitem" id="b-json"><b>JSON</b><span>The same tables, for code</span></button>
+            <button type="button" role="menuitem" id="b-status"><b>One-page status (PDF)</b><span>A printable status for the project on screen</span></button>
             <button type="button" role="menuitem" id="b-card"><b>Share card</b><span>A PNG of the finished site and the numbers</span></button>
             <div class="menu-sep" role="separator"></div>
-            <button type="button" role="menuitem" id="b-study" class="menu-study"><b>Feasibility study for this exact project</b><span>A cited PDF, emailed within a day</span></button>
+            <button type="button" role="menuitem" id="b-study" class="menu-study"><b>Feasibility study for this exact plan</b><span>A finished, cited PDF, made in your browser now</span></button>
           </div>
         </div>
       </div>
@@ -232,7 +246,7 @@
 
           <section class="card eng" id="schedule">
             <div class="card-h"><div><p class="eyebrow">Schedule</p><h3>Critical path</h3></div>
-              <div class="legend"><span><i class="k-crit"></i>Critical</span><span><i class="k-float"></i>Has float</span><span><i class="k-slip"></i>Stress slip</span><span><i class="k-target"></i>Target</span></div></div>
+              <div class="legend gantt-legend"><span><i class="k-crit"></i>Sets the date (critical path)</span><span><i class="k-work"></i>Other work</span><span><i class="k-equip"></i>Equipment on order</span><span><i class="k-wait"></i>Waiting on the utility</span><span><i class="k-floatline"></i>Spare time (float)</span><span><i class="k-slip"></i>Stress-test delay</span><span><i class="k-target"></i>Target</span></div></div>
             <svg class="gantt" id="gantt" viewBox="0 0 720 400" role="img" aria-label="Gantt chart of the plan"></svg>
           </section>
 
@@ -251,66 +265,10 @@
             <p class="note">Order dates come from the same plan as the date above. Engineer view lists every package, tracks each order against the date the site needs it, and does the same for public projects.</p>
           </article>
 
-          <section class="orders eng" id="orders" data-view="supply" aria-labelledby="orders-t">
-            <div class="orders-head">
-              <div class="card-h"><div><p class="eyebrow">Long-lead equipment</p><h3 class="orders-t" id="orders-t">What has to be ordered, and when</h3></div><span class="count" id="ll-asof"></span></div>
-              <p class="sub">The plan above sets the dates. This part follows the equipment against them: one row per package, one row per order, and a warning before a late delivery reaches the schedule.</p>
-              <p class="note" id="ll-error" hidden>The long-lead data could not be read from the data pack. The rest of the plan is unaffected.</p>
-              <div class="ll-tools">
-                <div class="ll-pick"><label class="lbl" for="ll-proj">Project</label><select id="ll-proj"></select></div>
-                <div class="ll-pick"><span class="lbl" id="ll-view-l">View</span>
-                  <div class="seg" id="ll-view" role="group" aria-labelledby="ll-view-l">
-                    <button type="button" data-v="supply" aria-pressed="true">Supply chain</button>
-                    <button type="button" data-v="project" aria-pressed="false">Project team</button>
-                    <button type="button" data-v="exec" aria-pressed="false">Executive</button>
-                  </div>
-                </div>
-                <button type="button" class="btn-quiet ll-link" id="ll-link">Copy link to this view</button>
-              </div>
-              <p class="note ll-viewnote">Each view is a link, so a project team can be sent its own project and nothing else. On a public page that is a convenience, not security: in a company system the same views sit behind sign-in, with access set per project.</p>
-            </div>
-
-            <section class="card ll-kpi-card"><div class="dev-grid ll-kpis" id="ll-kpis"></div></section>
-
-            <section class="card" id="ll-facts" data-ll="supply project"></section>
-
-            <section class="card" id="ll-reg-card" data-ll="supply project exec">
-              <div class="card-h"><div><p class="eyebrow">Register</p><h3>Long-lead packages</h3></div>
-                <div class="ll-actions"><div class="legend"><span><i class="k-red"></i>Act now</span><span><i class="k-amber"></i>Watch</span><span><i class="k-green"></i>Clear</span></div><button type="button" class="pill" id="ll-x-reg">CSV</button></div></div>
-              <div class="ll-allow" id="ll-allow" hidden>
-                <label class="lbl" for="ll-al">Commissioning allowance before handover</label>
-                <div class="range-row"><input id="ll-al" type="range" min="0" max="52" step="1"><b id="ll-al-v"></b></div>
-                <p class="hint" id="ll-al-note"></p>
-              </div>
-              <div class="ll-timeline" id="ll-timeline" hidden></div>
-              <div id="ll-regwrap"><div class="tbl-wrap"><table class="tbl ll-tbl"><thead id="ll-reg-head"></thead><tbody id="ll-reg"></tbody></table></div>
-              <p class="note" id="ll-reg-note"></p></div>
-            </section>
-
-            <section class="card" id="ll-lines-card" data-ll="supply project">
-              <div class="card-h"><div><p class="eyebrow">Tracker</p><h3>Order lines</h3></div>
-                <div class="ll-actions"><button type="button" class="pill" data-ll-pick>Load CSV</button><button type="button" class="pill" id="ll-x-lines">Save CSV</button><button type="button" class="pill" id="ll-ex">Example rows</button><button type="button" class="pill" id="ll-clear">Clear</button><input type="file" id="ll-file" accept=".csv,text/csv" hidden></div></div>
-              <p class="ll-banner" id="ll-ex-banner" hidden>Example rows. The suppliers, orders and dates below are invented to show how the tracker works. They are not real orders from any company.</p>
-              <div class="empty" id="ll-lines-empty"><p id="ll-lines-empty-t"></p></div>
-              <div id="ll-lines-wrap" hidden>
-                <div class="tbl-wrap"><table class="tbl ll-tbl ll-lines"><thead><tr><th>Line</th><th>Supplier</th><th>Stage</th><th>Promised ex-works</th><th>Forecast ex-works</th><th>Need on site</th><th>Float</th><th class="r">Rent at risk</th></tr></thead><tbody id="ll-lines"></tbody></table></div>
-                <p class="note" id="ll-lines-note"></p>
-              </div>
-            </section>
-
-            <section class="card" id="ll-sup-card" data-ll="supply" hidden>
-              <div class="card-h"><div><p class="eyebrow">Suppliers</p><h3>Delivery performance</h3></div></div>
-              <div class="tbl-wrap"><table class="tbl ll-tbl"><thead><tr><th>Supplier</th><th class="r">Lines</th><th class="r">On or ahead of promise</th><th class="r">Average slip</th><th class="r">Worst line</th></tr></thead><tbody id="ll-sup"></tbody></table></div>
-              <p class="note">Slip is the forecast ex-works date less the promised one. Worked out from the order lines above, so it is only as real as they are.</p>
-            </section>
-
-            <section class="card" id="ll-brief-card" data-ll="supply project exec">
-              <div class="card-h"><div><p class="eyebrow">Report</p><h3>This week's brief</h3></div>
-                <div class="ll-actions"><button type="button" class="pill" id="ll-copy">Copy brief</button><button type="button" class="pill" id="ll-prompt">Copy as AI prompt</button><button type="button" class="pill" id="ll-x-json">JSON</button></div></div>
-              <pre class="ll-brief" id="ll-brief"></pre>
-              <p class="note">Written by fixed rules from the tables above, so it never says more than the data. "Copy as AI prompt" copies the same data with instructions, ready to paste into an AI assistant for a longer report. The register, the order lines and this data download as CSV and JSON in one layout, set out with its SQL in <a href="https://github.com/builtbyaarya/time-to-first-token/blob/main/docs/long-lead-data-model.md">the data model</a>.</p>
-            </section>
-          </section>
+          <article class="card eng ll-jump" id="ll-jump">
+            <div class="card-h"><div><p class="eyebrow">Long-lead equipment</p><h3>What has to be ordered, and when</h3></div><button type="button" class="btn-quiet" id="ll-open">Open the Long-lead tab</button></div>
+            <p class="sub" id="ll-jump-t">Every package for this plan, each order tracked against the date the site needs it, and the same for four public projects.</p>
+          </article>
 
           <section class="card eng" id="more">
             <div class="card-h"><div><p class="eyebrow">Explore</p><h3>Look anything up</h3></div></div>
@@ -336,6 +294,107 @@
   </main>
 
   <!-- ---------------- data and sources ---------------- -->
+  <main class="view ll-view" id="view-longlead" role="tabpanel" aria-labelledby="tab-longlead" hidden>
+    <section class="orders" id="orders" data-view="supply" aria-labelledby="orders-t">
+      <header class="ll-top">
+        <div class="ll-top-t">
+          <p class="eyebrow">Long-lead equipment</p>
+          <h2 class="orders-t" id="orders-t">What has to be ordered, and when</h2>
+          <p class="sub" id="ll-asof"></p>
+        </div>
+        <div class="ll-top-a">
+          <button type="button" class="btn-quiet ll-link" id="ll-link">Copy link</button>
+          <button type="button" class="btn-quiet" id="ll-share" hidden>Share</button>
+          <div class="share ll-export">
+            <button type="button" class="btn-dark" id="ll-export" aria-haspopup="menu" aria-expanded="false" aria-controls="ll-export-menu">Export</button>
+            <div class="menu" id="ll-export-menu" role="menu" hidden>
+              <button type="button" role="menuitem" id="ll-x-xlsx"><b>Excel workbook (.xlsx)</b><span>projects, packages, order_lines, sources</span></button>
+              <button type="button" role="menuitem" id="ll-x-reg"><b>CSV: packages</b><span>One row per package per project</span></button>
+              <button type="button" role="menuitem" id="ll-x-lines"><b>CSV: order lines</b><span>One row per order, or a blank template</span></button>
+              <button type="button" role="menuitem" id="ll-x-json"><b>JSON</b><span>The same tables, for code</span></button>
+              <div class="menu-sep" role="separator"></div>
+              <button type="button" role="menuitem" id="ll-x-pdf" class="menu-study"><b>One-page status (PDF)</b><span>Printable, for the project on screen</span></button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <p class="note" id="ll-error" hidden>The long-lead data could not be read from the data pack. The rest of the plan is unaffected.</p>
+      <div class="ll-tools">
+        <div class="ll-pick"><label class="lbl" for="ll-proj">Project</label><select id="ll-proj"></select></div>
+        <div class="ll-pick"><span class="lbl" id="ll-view-l">Team view</span>
+          <div class="seg" id="ll-view" role="group" aria-labelledby="ll-view-l">
+            <button type="button" data-v="supply" aria-pressed="true">Supply chain</button>
+            <button type="button" data-v="project" aria-pressed="false">Project team</button>
+            <button type="button" data-v="exec" aria-pressed="false">Executive</button>
+            <button type="button" data-v="finance" aria-pressed="false">Finance</button>
+          </div>
+        </div>
+      </div>
+      <p class="ll-viewnote" id="ll-viewnote"></p>
+
+      <section class="card ll-kpi-card"><div class="dev-grid ll-kpis" id="ll-kpis"></div></section>
+
+      <section class="card" id="ll-port-card" hidden>
+        <div class="card-h"><div><p class="eyebrow">Portfolio</p><h3>Four projects, one screen</h3></div></div>
+        <div class="ll-port" id="ll-port"></div>
+        <p class="note" id="ll-port-note"></p>
+      </section>
+
+      <section class="card" id="ll-reg-card" data-ll="supply project exec">
+        <div class="card-h"><div><p class="eyebrow">Order-by board</p><h3 id="ll-board-t">One line per package</h3></div>
+          <div class="legend"><span><i class="k-red"></i>Act now</span><span><i class="k-amber"></i>Watch</span><span><i class="k-green"></i>On track</span><span><i class="k-today"></i>Today</span></div></div>
+        <div class="ll-allow" id="ll-allow" hidden>
+          <details><summary>Commissioning allowance: <b id="ll-al-v"></b> before handover</summary>
+          <div class="range-row"><input id="ll-al" type="range" min="0" max="52" step="1" aria-label="Commissioning allowance in weeks"></div>
+          <p class="hint" id="ll-al-note"></p></details>
+        </div>
+        <div class="ll-board" id="ll-board"></div>
+        <p class="note" id="ll-reg-note"></p>
+      </section>
+
+      <section class="card" id="ll-lines-card" data-ll="supply project finance">
+        <div class="card-h"><div><p class="eyebrow">Delivery performance</p><h3>Each order: promised, now expected, needed by</h3></div>
+          <div class="ll-actions"><button type="button" class="pill" data-ll-pick>Load CSV</button><button type="button" class="pill" id="ll-ex">Example rows</button><button type="button" class="pill" id="ll-clear">Clear</button><input type="file" id="ll-file" accept=".csv,text/csv" hidden></div></div>
+        <p class="ll-banner" id="ll-ex-banner" hidden>Example rows. The suppliers, orders and dates below are invented to show how the tracker works. Load a CSV to replace them.</p>
+        <div class="empty" id="ll-lines-empty"><p id="ll-lines-empty-t"></p></div>
+        <div id="ll-lines-wrap" hidden>
+          <div class="dp-legend"><span><i class="dp-m dp-promised"></i>Promised</span><span><i class="dp-m dp-expected"></i>Now expected</span><span><i class="dp-m dp-need"></i>Needed by</span><span><i class="dp-seg dp-slip"></i>Slip: promised to expected</span><span><i class="dp-seg dp-float"></i>Float: expected to needed</span></div>
+          <div class="dp" id="ll-lines"></div>
+          <p class="note" id="ll-lines-note"></p>
+        </div>
+      </section>
+
+      <section class="card" id="ll-fin-card" data-ll="finance exec">
+        <div class="card-h"><div><p class="eyebrow">Money</p><h3>What a late delivery costs</h3></div></div>
+        <div id="ll-fin"></div>
+      </section>
+
+      <section class="card ll-fold" id="ll-sup-card" data-ll="supply" hidden>
+        <details><summary><span class="eyebrow">Suppliers</span><b>Supplier scorecard</b></summary>
+        <div class="tbl-wrap"><table class="tbl ll-tbl"><thead><tr><th>Supplier</th><th class="r">Lines</th><th class="r">On or ahead of promise</th><th class="r">Average slip</th><th class="r">Worst line</th></tr></thead><tbody id="ll-sup"></tbody></table></div>
+        <p class="note">Slip is the forecast ex-works date less the promised one. Worked out from the order lines above, so it is only as real as they are.</p></details>
+      </section>
+
+      <section class="card ll-fold" id="ll-facts-card" data-ll="supply project exec finance">
+        <details><summary><span class="eyebrow">Project</span><b id="ll-facts-t">Public facts</b></summary><div id="ll-facts"></div></details>
+      </section>
+
+      <section class="card ll-fold" id="ll-brief-card" data-ll="supply project exec">
+        <details><summary><span class="eyebrow">Report</span><b>This week's brief</b></summary>
+        <div class="ll-actions ll-brief-a"><button type="button" class="pill" id="ll-copy">Copy brief</button><button type="button" class="pill" id="ll-prompt">Copy as AI prompt</button></div>
+        <pre class="ll-brief" id="ll-brief"></pre>
+        <p class="note">Written by fixed rules from the tables above, so it never says more than the data. The exports use one layout, set out with its SQL in <a href="https://github.com/builtbyaarya/time-to-first-token/blob/main/docs/long-lead-data-model.md">the data model</a>.</p></details>
+      </section>
+
+      <aside class="ll-vision" id="ll-vision">
+        <p class="eyebrow">Where this is going</p>
+        <p class="ll-vision-t">One shared system for data center builds.</p>
+        <p>The goal is a tool companies can actually use: like Power BI or Power Automate, but built for data centers, where supply chain teams on different projects, project teams, finance and executives all work from the same data, like a common ERP layer for data center builds. Today it is an independent student project that runs on public data.</p>
+        <p class="note"><b>Team views are a convenience, not security.</b> On a public site anyone with the link can switch views and see everything. In a company system the same views would sit behind sign-in, with each team's access set by its role.</p>
+      </aside>
+    </section>
+  </main>
+
   <main class="view data" id="view-data" role="tabpanel" aria-labelledby="tab-data" hidden>
     <div class="data-head">
       <div>
@@ -369,6 +428,7 @@
 
 
   <footer class="foot">
+    <p class="foot-links"><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a><a href="https://github.com/builtbyaarya/time-to-first-token">Source</a><span>An independent project, built to be licensed.</span></p>
     <div class="foot-in">
       <p>Built by Aarya. Code MIT, data CC BY 4.0. Also built by Aarya: <a href="https://github.com/builtbyaarya/solar-factory-game">Solar Factory: Survive to 2030</a> and <a href="https://github.com/builtbyaarya/us-solar-trade-tracker">US Solar Trade Tracker</a>. Source: <a href="https://github.com/builtbyaarya/time-to-first-token">github.com/builtbyaarya/time-to-first-token</a>.</p>
       <p class="muted">A planning tool, not a quote and not engineering, legal or investment advice. Every figure comes from the dated data pack, with its source; assumptions are labelled. Verify before relying on it.</p>
@@ -379,14 +439,17 @@
 <dialog class="dlg" id="study-dlg" aria-labelledby="study-t">
   <form method="dialog" class="dlg-x"><button aria-label="Close" value="close">&times;</button></form>
   <p class="eyebrow">Feasibility study</p>
-  <h3 id="study-t">A written study for this exact project</h3>
-  <p class="sub">Built from the same data pack and your inputs: site and grid, power strategy, permits, design basis, schedule, capex and opex, sensitivities and risks, every figure cited. It is generated once a day and emailed as a PDF.</p>
+  <h3 id="study-t">Your study is ready</h3>
+  <p class="sub" id="study-sub">A finished PDF for this exact plan: the date and what sets it, the schedule, the cost, the equipment to order, the levers, the risks, and the sources behind the numbers.</p>
+  <div class="study-row"><button class="btn-primary" id="b-study-dl" type="button">Download the PDF</button><span class="note" id="study-meta"></span></div>
+  <details class="study-more"><summary>Also want the longer written version by email?</summary>
   <form class="emailrow" id="report-form" novalidate>
     <input type="email" id="f-email" placeholder="you@company.com" autocomplete="email" aria-label="Email address">
     <button class="btn-primary" id="b-report" type="submit">Email me the study</button>
   </form>
   <p class="note" id="report-sent" hidden></p>
-  <p class="note">The address is used once, to send the study, and is not kept. The study is not a quote; check each figure against its source before relying on it.</p>
+  <p class="note">The address is used once, to send the study, and is not kept.</p></details>
+  <p class="note">A planning study, not a quote; check each figure against its source before relying on it.</p>
 </dialog>
 
 <div class="tip" id="tip" role="tooltip" hidden></div>

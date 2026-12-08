@@ -4,6 +4,15 @@ A speed-to-market planner for AI data centers. It tells you how many months it t
 
 In AI, time to first token is how long a model takes to start answering. Here it is how long a site takes to go from bare land to a data center serving its first token.
 
+## What is in version 3.0
+
+- **Planner.** Seven choices give a schedule, its critical path, the build cost and a 3D site drawn from a real site plan (separate yards, three data halls, no overlapping footprints).
+- **Long-lead equipment.** An order-by board with one line per package, each order tracked as promised, now expected and needed by, a portfolio view across four public projects, and team views for supply chain, project team, executive and finance.
+- **Share and export.** Links reopen the same project, view and loaded orders. Excel, CSV and JSON in one tidy layout for Power BI or SQL, a one-page status PDF and a feasibility study PDF, all made in the browser.
+- **Data & Sources.** Every value with its publisher, source and read date, or labelled as an assumption.
+
+Short guide: [docs.html](https://builtbyaarya.github.io/time-to-first-token/docs.html). Releases: [changelog.html](https://builtbyaarya.github.io/time-to-first-token/changelog.html). An independent project, built to be licensed.
+
 ![The share card: the finished site with the headline numbers](docs/assets/share-card.png)
 
 ## Who it is for
@@ -94,7 +103,7 @@ The page posts the email address and the inputs to a form; a scheduled job reads
 
 ## What is real and what is a model
 
-The pack holds 284 values, read from 122 source pages, from the Lawrence Berkeley National Laboratory, the US Energy Information Administration, the EPA, ERCOT, PJM, MISO, SPP, FERC, Dominion, state and county permitting pages, the Uptime Institute, Cushman & Wakefield, Turner & Townsend, JLL, Hut 8's lease and financing releases, Lenovo and Vertiv product documents, Wood Mackenzie, Terrapin Construction Group, NVIDIA and vendor spec sheets, company filings and the trade press. Where a figure exists only in a secondary source, the pack says so. Where no public figure exists at all (eighteen values: a civil-works duration, a bring-up month, the construction scaling exponent, a GPU allocation delay and a few sizing ratios), the pack labels it an assumption and the UI shows the label.
+The pack holds 289 values, read from 124 source pages, from the Lawrence Berkeley National Laboratory, the US Energy Information Administration, the EPA, ERCOT, PJM, MISO, SPP, FERC, Dominion, state and county permitting pages, the Uptime Institute, Cushman & Wakefield, Turner & Townsend, JLL, Hut 8's lease and financing releases, Lenovo and Vertiv product documents, Wood Mackenzie, Terrapin Construction Group, NVIDIA and vendor spec sheets, company filings and the trade press. Where a figure exists only in a secondary source, the pack says so. Where no public figure exists at all (eighteen values: a civil-works duration, a bring-up month, the construction scaling exponent, a GPU allocation delay and a few sizing ratios), the pack labels it an assumption and the UI shows the label.
 
 The model is a planning model. It does not know your utility's queue position, your county's board, or your turbine slot. It is meant to show what sets the date and the money, and to be re-run as the real figures come in.
 
